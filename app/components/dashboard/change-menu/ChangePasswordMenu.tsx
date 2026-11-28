@@ -1,6 +1,6 @@
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
-import { changePassword } from "@/app/lib/calls";
+import {changePassword, getUser} from "@/app/lib/calls";
 import { Account } from "@/app/lib/types";
 import { Dispatch, SetStateAction, useState } from "react";
 import Tooltip from "@/app/components/tooltip/Tooltip";
@@ -11,6 +11,7 @@ const passwordSendRegex = /^(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\p{Nd})(?=.*[\p{P}\p{S}
 export default function ChangePasswordMenu(
     {
         user,
+        setUser,
         editingPassword,
         setEditingPassword,
         page,
@@ -19,6 +20,7 @@ export default function ChangePasswordMenu(
     }:
     {
         user: Account,
+        setUser: Dispatch<SetStateAction<Account | null>>,
         editingPassword: boolean,
         setEditingPassword: Dispatch<SetStateAction<boolean>>,
         page: number,
@@ -43,9 +45,10 @@ export default function ChangePasswordMenu(
         if (request.success) {
 
             setPage(1);
-            toast.success("Email sent successfully.");
+            toast.success("Password set successfully!");
             setOldPassword("");
             setNewPassword("");
+            setUser(await getUser());
 
         } else {
 

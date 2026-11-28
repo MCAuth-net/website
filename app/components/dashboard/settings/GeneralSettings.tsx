@@ -364,6 +364,7 @@ export default function GeneralSettings({ user, setUser, open, saving, setSaving
 
             <ChangePasswordMenu
                 user={user}
+                setUser={setUser}
                 editingPassword={editingPassword}
                 setEditingPassword={setEditingPassword}
                 page={page}
