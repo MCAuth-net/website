@@ -16,11 +16,11 @@ export default function LoginForm() {
 
         setPending(true);
 
-        const ok = await login(email, password);
+        const loginRequest = await login(email, password);
 
         setPending(false);
 
-        if (ok) {
+        if (loginRequest.success) {
 
             toast.success("Logged in successfully!")
 
@@ -32,7 +32,7 @@ export default function LoginForm() {
 
         } else {
 
-            toast.error("Invalid username or password")
+            toast.error(loginRequest.error || "Invalid username or password");
 
         }
 
