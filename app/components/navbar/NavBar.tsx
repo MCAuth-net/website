@@ -65,8 +65,8 @@ export default function NavBar() {
                         <div className={"hidden md:flex flex-row gap-8 items-center text-sm select-none"}>
 
                             <Link href={"/features"}>Features</Link>
-                            <Link href={"/docs"}>Docs</Link>
                             <Link href={"/faq"}>FAQ</Link>
+                            <Link href={"/docs"}>Docs</Link>
                             <Link href={"https://dc.mcauth.net"}>Discord</Link>
 
                         </div>
@@ -147,8 +147,8 @@ export default function NavBar() {
                                     <div className={"absolute top-30 flex flex-col gap-2 w-screen h-[160vw] z-2 p-9"}>
 
                                         <Link className={"text-3xl font-semibold"} href={"/features"}>Features</Link>
-                                        <Link className={"text-3xl font-semibold"} href={"/docs"}>Docs</Link>
                                         <Link className={"text-3xl font-semibold"} href={"/faq"}>FAQ</Link>
+                                        <Link className={"text-3xl font-semibold"} href={"/docs"}>Docs</Link>
                                         <Link className={"text-3xl font-semibold"} href={"https://dc.mcauth.net"} target={"_blank"}>Discord</Link>
 
                                     </div>
