@@ -2,6 +2,7 @@
 
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import { useState } from "react";
+import ToMarkdown from "@/app/components/markdown/Markdown";
 
 export default function FAQElement({ question, answer }: { question: string, answer: string }) {
 
@@ -31,9 +32,9 @@ export default function FAQElement({ question, answer }: { question: string, ans
 
                 <div className={"overflow-hidden"}>
 
-                    <div className={"bg-[#101010] border border-t-0 border-[#ffffff22] rounded-b-2xl px-5 py-4"}>
+                    <div className={"bg-[#101010] border border-t-0 border-[#ffffff22] rounded-b-2xl px-5 py-4 pt-6"}>
 
-                        <p className={"text-md w-full break-words"}>{answer}</p>
+                        <div className={"text-md w-full break-words"}><ToMarkdown text={answer} /></div>
 
                     </div>
 
