@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import toast from "react-hot-toast";
-import {login} from "@/app/lib/calls";
+import {getUser, login} from "@/app/lib/calls";
 
 export default function LoginForm() {
 
     const [pending, setPending] = useState(false);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [sudoMenu, setSudoMenu] = useState(false);
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
 
@@ -17,6 +18,12 @@ export default function LoginForm() {
         setPending(true);
 
         const loginRequest = await login(email, password);
+
+        if (loginRequest.sudo) {
+
+            setSudoMenu(true);
+
+        }
 
         setPending(false);
 
