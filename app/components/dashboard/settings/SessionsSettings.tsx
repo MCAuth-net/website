@@ -5,7 +5,8 @@ import { getAccentColor } from "@/app/lib/settings";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import {Account, Session} from "@/app/lib/types";
 import { UAParser } from "ua-parser-js";
-import {getCountry, getSessions} from "@/app/lib/calls";
+import {deleteSession, getCountry, getSessions} from "@/app/lib/calls";
+import toast from "react-hot-toast";
 
 export default function SessionsSettings({ user, setUser, open, saving, setSaving, siteColor = getAccentColor(user) }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>>, open: boolean, saving: boolean, setSaving: Dispatch<SetStateAction<boolean>>, siteColor: string }) {
 
@@ -37,6 +38,28 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
         };
 
     }, []);
+
+    const removeSession = async (id: number): Promise<void> => {
+
+        const removeRequest = await deleteSession(id);
+
+        if (removeRequest.success) {
+
+            toast.success("Session deleted!");
+
+            getSessions().then((s) => {
+
+                if (!("success" in s)) setSessions(s);
+
+            });
+
+        } else {
+
+            toast.error(removeRequest.error || "Internal server error");
+
+        }
+
+    }
 
     return (
 
@@ -116,7 +139,14 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
 
                                 </div>
 
-                                <div className={"flex flex-row"}>
+                                <div
+                                    className={"flex flex-row"}
+                                    onClick={async () => {
+
+                                        await removeSession(session.id);
+
+                                    }}
+                                >
 
                                     <GoogleIcon icon={"close"} className={"select-none text-white/70 hover:bg-[#2e2e2e] rounded-full p-1 cursor-pointer duration-200"} />
 
