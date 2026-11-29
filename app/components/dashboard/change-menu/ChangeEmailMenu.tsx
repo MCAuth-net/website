@@ -40,14 +40,14 @@ export default function ChangeEmailMenu(
     const [passwordError, setPasswordError] = useState(false);
     const [codeError, setCodeError] = useState(false);
 
+    const requiresPassword = !!user.password;
     const hasPassword = !!emailPassword && emailPassword.length > 0;
-    const noDefaultEmail = defaultEmail == null || defaultEmail === "";
 
     const isDataEntered =
         !!email &&
         emailCheck.test(email) &&
-        defaultEmail.toLowerCase() !== email.toLowerCase() &&
-        (hasPassword || noDefaultEmail);
+        (defaultEmail ?? "").toLowerCase() !== email.toLowerCase() &&
+        (!requiresPassword || hasPassword);
 
     const isCodeEntered = code.length >= 6;
     const split = email?.split("@")
