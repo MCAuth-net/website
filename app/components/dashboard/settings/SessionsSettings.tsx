@@ -5,14 +5,18 @@ import { getAccentColor } from "@/app/lib/settings";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import {Account, Session} from "@/app/lib/types";
 import { UAParser } from "ua-parser-js";
-import {deleteSession, getCountry, getSessions} from "@/app/lib/calls";
+import {deleteSession, getCountry, getSessions, getUser} from "@/app/lib/calls";
 import toast from "react-hot-toast";
+import SavingMenu from "@/app/components/saving/SavingMenu";
+import Menu2fa from "@/app/components/2fa-menu/2fa";
 
 export default function SessionsSettings({ user, setUser, open, saving, setSaving, siteColor = getAccentColor(user) }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>>, open: boolean, saving: boolean, setSaving: Dispatch<SetStateAction<boolean>>, siteColor: string }) {
 
     const { browser, os } = new UAParser().getResult();
     const [country, setCountry] = useState<string | null>(null);
     const [sessions, setSessions] = useState<Session[] | null>(null);
+    const [sudoMenu, setSudoMenu] = useState(false);
+    const [clickedId, setClickedId] = useState(-1);
 
     useEffect(() => {
 
@@ -41,6 +45,11 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
 
     const removeSession = async (id: number): Promise<void> => {
 
+        setClickedId(id);
+
+        const isSudo = await MFACheck();
+        if (!isSudo) return;
+
         const removeRequest = await deleteSession(id);
 
         if (removeRequest.success) {
@@ -60,6 +69,22 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
         }
 
     }
+
+    const MFACheck = async (): Promise<boolean> => {
+
+        const currentUser = await getUser();
+
+        if (!currentUser) return false;
+        if (!user["2fa"].includes("email")) return true;
+        if (!user.email) return false;
+
+        if (currentUser.sudo) return true;
+
+        setSudoMenu(true);
+
+        return false;
+
+    };
 
     return (
 
@@ -163,6 +188,27 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
                 </div>
 
             </div>
+
+            { sudoMenu && <Menu2fa user={user} setUser={setUser} siteColor={siteColor} onClose={() => {
+
+                setTimeout(() => {
+
+                    setSudoMenu(false);
+
+                }, 200);
+
+            }}
+            onSuccess={async () => {
+
+                await removeSession(clickedId);
+
+                setTimeout(() => {
+
+                    setSudoMenu(false);
+
+                }, 200);
+
+            }} /> }
 
         </>
 
