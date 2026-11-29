@@ -3,6 +3,7 @@ import { Account } from "@/app/lib/types";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { getAccentColor } from "@/app/lib/settings";
 import toast from "react-hot-toast";
+import GoogleIcon from "@/app/components/icons/GoogleIcon";
 
 export default function PrivacySettings({ user, setUser, open, saving, setSaving, siteColor = getAccentColor(user) }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>>, open: boolean, saving: boolean, setSaving: Dispatch<SetStateAction<boolean>>, siteColor: string }) {
 
@@ -128,6 +129,14 @@ export default function PrivacySettings({ user, setUser, open, saving, setSaving
                         </div>
 
                     </div>
+
+                </div>
+
+                <div className={"flex flex-row gap-1 select-none"}>
+
+                    <GoogleIcon icon={"error"} className={"text-red-500"} />
+
+                    <p className={"text-red-500"}>These settings are currently <span className={"font-semibold"}>not functional</span>, as the backend doesn&#39;t handle them <span className={"font-semibold"}>yet</span>.</p>
 
                 </div>
 

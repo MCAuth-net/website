@@ -6,6 +6,7 @@ import { getAccentColor } from "@/app/lib/settings";
 import {change2FAMethods, getUser} from "@/app/lib/calls";
 import Menu2fa from "@/app/components/2fa-menu/2fa";
 import Tooltip from "@/app/components/tooltip/Tooltip";
+import GoogleIcon from "@/app/components/icons/GoogleIcon";
 
 export default function MFASettings({ user, setUser, open, saving, setSaving, siteColor = getAccentColor(user) }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>>, open: boolean, saving: boolean, setSaving: Dispatch<SetStateAction<boolean>>, siteColor: string }) {
 
@@ -119,6 +120,14 @@ export default function MFASettings({ user, setUser, open, saving, setSaving, si
                         </div>
 
                     </div>
+
+                </div>
+
+                <div className={"flex flex-row gap-1 select-none"}>
+
+                    <GoogleIcon icon={"error"} className={"text-red-500"} />
+
+                    <p className={"text-red-500"}>2FA/MFA currently <span className={"font-semibold"}>only asks for sudo mode</span>, logging in logic is not ready yet.</p>
 
                 </div>
 
