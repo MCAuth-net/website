@@ -1,4 +1,4 @@
-import type { Account, ServerResponse } from "./types.ts";
+import type {Account, ServerResponse, Session} from "./types.ts";
 
 export const requireUser = async () => {
 
@@ -732,6 +732,96 @@ export async function updateClientSecret(body: Record<string, unknown>): Promise
             error: res.statusText,
             sudo: false,
         };
+
+    }
+
+}
+
+export async function getSessions(): Promise<Session[] | ServerResponse> {
+
+    const res = await fetch("https://api.mcauth.net/v1/profile/sessions", {
+        method: "GET",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json",
+            accept: "application/json",
+        }
+    });
+
+    try {
+
+        return await res.json();
+
+    } catch {
+
+        return {
+            success: false,
+            error: res.statusText,
+            sudo: false,
+        };
+
+    }
+
+}
+
+export async function deleteSession(id: number): Promise<ServerResponse> {
+
+    const res = await fetch("https://api.mcauth.net/v1/profile/sessions", {
+        method: "DELETE",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json",
+            accept: "application/json",
+        },
+        body: JSON.stringify({ id })
+    });
+
+    try {
+
+        return await res.json();
+
+    } catch {
+
+        return {
+            success: false,
+            error: res.statusText,
+            sudo: false,
+        };
+
+    }
+
+}
+
+export async function getCountry(): Promise<string | null> {
+
+    try {
+
+        const res = await fetch("https://api.country.is/");
+
+        if (!res.ok) return null;
+
+        const data: { ip: string; country: string } = await res.json();
+
+        return getCountryName(data.country) || "";
+
+    } catch {
+
+        return null;
+
+    }
+
+}
+
+export function getCountryName(code: string, locale: string = "en"): string | undefined {
+
+    try {
+
+        const displayNames = new Intl.DisplayNames([locale], { type: "region" });
+        return displayNames.of(code.toUpperCase());
+
+    } catch {
+
+        return undefined;
 
     }
 

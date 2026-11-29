@@ -17,3 +17,13 @@ export type ServerResponse = {
     error?: string;
     sudo: boolean;
 }
+
+export interface Session {
+    id: number;
+    ip: string;
+    browser: string;
+    browser_version: string;
+    os: string;
+    os_version: string;
+    device: string;
+}

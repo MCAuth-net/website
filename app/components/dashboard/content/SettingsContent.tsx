@@ -7,6 +7,7 @@ import MFASettings from "@/app/components/dashboard/settings/MFASettings";
 import { Account } from "@/app/lib/types";
 import {Dispatch, SetStateAction, useState} from "react";
 import { getAccentColor } from "@/app/lib/settings";
+import SessionsSettings from "@/app/components/dashboard/settings/SessionsSettings";
 
 export default function SettingsContent({ user, setUser }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>> }) {
 
@@ -71,6 +72,7 @@ export default function SettingsContent({ user, setUser }: { user: Account, setU
                     <AppearanceSettings user={user} setUser={setUser} open={id === 1} saving={saving} setSaving={setSaving} siteColor={siteColor} setSiteColor={setSiteColor} />
                     <PrivacySettings user={user} setUser={setUser} open={id === 2} saving={saving} setSaving={setSaving} siteColor={siteColor} />
                     <MFASettings user={user} setUser={setUser} open={id === 3} saving={saving} setSaving={setSaving} siteColor={siteColor} />
+                    <SessionsSettings user={user} setUser={setUser} open={id === 4} saving={saving} setSaving={setSaving} siteColor={siteColor} />
 
                 </div>
 
