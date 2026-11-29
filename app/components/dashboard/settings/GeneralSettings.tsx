@@ -1,11 +1,11 @@
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
 import SavingMenu from "@/app/components/saving/SavingMenu";
-import Menu2fa from "@/app/components/2fa-menu/2fa";
 import ChangeEmailMenu from "@/app/components/dashboard/change-menu/ChangeEmailMenu";
 import ChangePasswordMenu from "@/app/components/dashboard/change-menu/ChangePasswordMenu";
 import { Account } from "@/app/lib/types";
-import {changeEmail, changeName, changePfp, confirmEmail, getUser, logout} from "@/app/lib/calls";
+import DeleteAccountMenu from "@/app/components/dashboard/change-menu/DeleteAccountMenu";
+import { changeName, changePfp, getUser, logout } from "@/app/lib/calls";
 import { getAccentColor } from "@/app/lib/settings";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 
@@ -21,6 +21,8 @@ export default function GeneralSettings({ user, setUser, open, saving, setSaving
     const [emailPassword, setEmailPassword] = useState("");
 
     const [editingPassword, setEditingPassword] = useState(false);
+
+    const [deleteOpen, setDeleteOpen] = useState(false);
 
     const [page, setPage] = useState(0);
 
@@ -265,7 +267,7 @@ export default function GeneralSettings({ user, setUser, open, saving, setSaving
                                 setEditingEmail(true);
                                 setEmail("");
                                 setEmailPassword("");
-                                setPage(0)
+                                setPage(0);
 
                             }}
                         >
@@ -330,7 +332,8 @@ export default function GeneralSettings({ user, setUser, open, saving, setSaving
                         className={"flex flex-row gap-1 items-center bg-[#c83030dd] hover:bg-[#c83030] border border-[#ffffff22] rounded-md p-1 pr-2 duration-200 cursor-pointer"}
                         onClick={async () => {
 
-
+                            setDeleteOpen(true);
+                            setPage(0);
 
                         }}
                     >
@@ -345,7 +348,15 @@ export default function GeneralSettings({ user, setUser, open, saving, setSaving
 
             </div>
 
-            { /*<Menu2fa user={user} siteColor={siteColor} /> */ }
+            <DeleteAccountMenu
+                user={user}
+                setUser={setUser}
+                page={page}
+                deleteOpen={deleteOpen}
+                setDeleteOpen={setDeleteOpen}
+                setPage={setPage}
+                siteColor={siteColor}
+            />
 
             <ChangeEmailMenu
                 user={user}
