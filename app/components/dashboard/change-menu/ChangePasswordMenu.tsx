@@ -4,6 +4,7 @@ import {changePassword, getUser} from "@/app/lib/calls";
 import { Account } from "@/app/lib/types";
 import { Dispatch, SetStateAction, useState } from "react";
 import Tooltip from "@/app/components/tooltip/Tooltip";
+import Menu2fa from "@/app/components/2fa-menu/2fa";
 
 const passwordRegex = /^[A-Za-z0-9!"#$%&'()*+,\-.\/:;<=>?@\[\\\]^_`{|}~]*$/;
 const passwordSendRegex = /^(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\p{Nd})(?=.*[\p{P}\p{S}])[\s\S]{8,64}$/u;
@@ -31,6 +32,7 @@ export default function ChangePasswordMenu(
     const [oldPassword, setOldPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
     const [passwordError, setPasswordError] = useState(false);
+    const [sudoMenu, setSudoMenu] = useState(false);
 
     const isDataEntered =
         passwordSendRegex.test(newPassword) &&
@@ -39,6 +41,10 @@ export default function ChangePasswordMenu(
     const changePasswordHandler = async () => {
 
         setPage(-1);
+
+        const isSudo = await MFACheck();
+
+        if (!isSudo) return false;
 
         const request = await changePassword(oldPassword, newPassword);
 
@@ -74,6 +80,22 @@ export default function ChangePasswordMenu(
         }, 200);
 
     }
+
+    const MFACheck = async (): Promise<boolean> => {
+
+        const currentUser = await getUser();
+
+        if (!currentUser) return false;
+        if (!user["2fa"].includes("email")) return true;
+        if (!user.email) return false;
+
+        if (currentUser.sudo) return true;
+
+        setSudoMenu(true);
+
+        return false;
+
+    };
 
     return (
 
@@ -244,6 +266,27 @@ export default function ChangePasswordMenu(
                 </div>
 
             </div>
+
+            { sudoMenu && <Menu2fa user={user} setUser={setUser} siteColor={siteColor} onClose={() => {
+
+                handleClose();
+                setTimeout(() => {
+
+                    setSudoMenu(false);
+
+                }, 200);
+
+            }}
+            onSuccess={async () => {
+
+                handleClose();
+                setTimeout(() => {
+
+                    setSudoMenu(false);
+
+                    }, 200);
+
+            }} /> }
 
         </>
 
