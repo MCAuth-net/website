@@ -27,10 +27,7 @@ export default function DeleteAccountMenu(
 
     const [sudoMenu, setSudoMenu] = useState(false);
 
-    const deleteHandler = async () => {
-
-        const isSudo = await MFACheck();
-        if (!isSudo) return false;
+    const performDelete = async () => {
 
         const deleteRequest = await deleteAccount();
 
@@ -41,9 +38,20 @@ export default function DeleteAccountMenu(
 
         }
 
+        window.location.href = "/auth";
         return true;
 
-    }
+    };
+
+    const deleteHandler = async () => {
+
+        const isSudo = await MFACheck();
+
+        if (!isSudo) return false;
+
+        return performDelete();
+
+    };
 
     const MFACheck = async (): Promise<boolean> => {
 
