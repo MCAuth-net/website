@@ -182,7 +182,7 @@ export default function ChangePasswordMenu(
                                 type={"password"}
                                 className={`input ${passwordError ? "!border-[#ff7777] !active:border-[#ffffff66]" : "!border-[#ffffff22] !active:border-[#ffffff66]"} !p-2 !pl-3 !pr-3 !rounded-lg`}
                                 value={newPassword || ""}
-                                placeholder={"Your Current password"}
+                                placeholder={"Your New password"}
                                 onChange={(e) => {
 
                                     const value = e.target.value;
