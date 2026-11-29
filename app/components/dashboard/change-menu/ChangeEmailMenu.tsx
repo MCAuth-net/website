@@ -150,7 +150,7 @@ export default function ChangeEmailMenu(
 
                             <input
                                 type={"email"}
-                                className={`input ${email.toLowerCase() === defaultEmail.toLowerCase() ? "!border-[#ff7777] !active:border-[#ffffff66]" : "!border-[#ffffff22] !active:border-[#ffffff66]"} !p-2 !pl-3 !pr-3 !rounded-lg`}
+                                className={`input ${(email.toLowerCase() == defaultEmail.toLowerCase()) && email != "" ? "!border-[#ff7777] !active:border-[#ffffff66]" : "!border-[#ffffff22] !active:border-[#ffffff66]"} !p-2 !pl-3 !pr-3 !rounded-lg`}
                                 value={email || ""}
                                 placeholder={"example@mcauth.net"}
                                 onChange={(e) => { setEmail(e.target.value); }}
