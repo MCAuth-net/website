@@ -126,7 +126,7 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
                                         {
 
                                             <GoogleIcon
-                                                icon={["windows", "linux", "macos"].includes(session.os.toLowerCase()) ? "monitor" : "phone"}
+                                                icon={["windows", "linux", "macos"].includes(session.os.toLowerCase()) ? "monitor" : "mobile"}
                                                 className={"select-none scale-200 text-transparent bg-clip-text bg-[linear-gradient(to_bottom,white,#3e3e3e)]"}
                                             />
 
