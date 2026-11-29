@@ -158,7 +158,7 @@ export default function ChangeEmailMenu(
 
                         </div>
 
-                        { !defaultEmail || user.password && <div className={"relative flex flex-col"}>
+                        { user.password && <div className={"relative flex flex-col"}>
 
                             <div className={"flex flex-row gap-2 items-center justify-between"}>
 
