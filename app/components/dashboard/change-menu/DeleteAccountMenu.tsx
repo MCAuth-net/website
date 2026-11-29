@@ -2,7 +2,8 @@ import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
 import {changePassword, deleteAccount, getUser} from "@/app/lib/calls";
 import { Account } from "@/app/lib/types";
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
+import Menu2fa from "@/app/components/2fa-menu/2fa";
 
 export default function DeleteAccountMenu(
     {
@@ -24,23 +25,41 @@ export default function DeleteAccountMenu(
         siteColor: string
     }) {
 
+    const [sudoMenu, setSudoMenu] = useState(false);
+
     const deleteHandler = async () => {
 
-        const request = await deleteAccount();
-        setDeleteOpen(false);
+        const isSudo = await MFACheck();
+        if (!isSudo) return false;
 
-        if (request.success) {
+        const deleteRequest = await deleteAccount();
 
-            toast.success("");
-            setUser(await getUser());
+        if (!deleteRequest.success) {
 
-        } else {
-
-            toast.error(request.error || "Failed to delete account, please try again later");
+            toast.error(deleteRequest.error || "Internal server error");
+            return false;
 
         }
 
+        return true;
+
     }
+
+    const MFACheck = async (): Promise<boolean> => {
+
+        const currentUser = await getUser();
+
+        if (!currentUser) return false;
+        if (!user["2fa"].includes("email")) return true;
+        if (!user.email) return false;
+
+        if (currentUser.sudo) return true;
+
+        setSudoMenu(true);
+
+        return false;
+
+    };
 
     return (
 
@@ -114,6 +133,27 @@ export default function DeleteAccountMenu(
                 </div>
 
             </div>
+
+            { sudoMenu && <Menu2fa user={user} setUser={setUser} siteColor={siteColor} onClose={() => {
+
+                setDeleteOpen(true);
+                setTimeout(() => {
+
+                    setSudoMenu(false);
+
+                }, 200);
+
+            }}
+            onSuccess={async () => {
+
+                setDeleteOpen(true);
+                setTimeout(() => {
+
+                    setSudoMenu(false);
+
+                    }, 200);
+
+            }} /> }
 
         </>
 
