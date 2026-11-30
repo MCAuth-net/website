@@ -33,7 +33,11 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
 
         getSessions().then((s) => {
 
-            if (!cancelled && !("success" in s)) setSessions(s);
+            if (!cancelled && !("success" in s)) setSessions(
+                s
+                    .sort((a, b) => b.last_use - a.last_use)
+                    .filter((session, _) => session.id !== user.id)
+            );
 
         });
 
@@ -140,7 +144,7 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
 
                     <h2 className={"font-semibold text-white/70"}>Other Devices</h2>
 
-                    {sessions && sessions.toSorted((a, b) => b.last_use - a.last_use).map((session) => (
+                    {sessions && sessions.map((session) => (
 
                             <div
                                 className={"flex flex-row items-center justify-between p-2 pr-5 pl-7 border border-[#ffffff22] rounded-md w-full h-20 hover:bg-[#232323] duration-200 cursor-pointer"}
