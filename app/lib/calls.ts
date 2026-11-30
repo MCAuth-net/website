@@ -748,6 +748,7 @@ export async function getSessions(): Promise<Session[] | ServerResponse> {
             os: "Linux",
             os_version: "",
             device: "",
+            current: false,
             last_use: Date.now() - 1000 * 60 * 2,
             country: "DE"
         },
@@ -759,6 +760,7 @@ export async function getSessions(): Promise<Session[] | ServerResponse> {
             os: "Windows",
             os_version: "11",
             device: "",
+            current: false,
             last_use: Date.now() - 1000 * 60 * 45,
             country: "ES"
         },
@@ -770,6 +772,7 @@ export async function getSessions(): Promise<Session[] | ServerResponse> {
             os: "iOS",
             os_version: "18.2",
             device: "iPhone",
+            current: false,
             last_use: Date.now() - 1000 * 60 * 60 * 6,
             country: "US"
         },
@@ -781,6 +784,7 @@ export async function getSessions(): Promise<Session[] | ServerResponse> {
             os: "macOS",
             os_version: "14.6",
             device: "MacBook Pro",
+            current: false,
             last_use: Date.now() - 1000 * 60 * 60 * 24 * 2,
             country: "GB"
         },
@@ -792,6 +796,7 @@ export async function getSessions(): Promise<Session[] | ServerResponse> {
             os: "Android",
             os_version: "15",
             device: "Pixel 9a",
+            current: true,
             last_use: Date.now() - 1000 * 60 * 60 * 24 * 9,
             country: "FR"
         }
