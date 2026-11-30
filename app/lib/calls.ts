@@ -739,6 +739,64 @@ export async function updateClientSecret(body: Record<string, unknown>): Promise
 
 export async function getSessions(): Promise<Session[] | ServerResponse> {
 
+    if (process.env.NEXT_PUBLIC_PRODUCTION === "false") return [
+        {
+            id: 22,
+            ip: "192.168.1.14",
+            browser: "Firefox",
+            browser_version: "159.0",
+            os: "Linux",
+            os_version: "",
+            device: "",
+            last_use: Date.now() - 1000 * 60 * 2,
+            country: "DE"
+        },
+        {
+            id: 23,
+            ip: "84.23.117.9",
+            browser: "Chrome",
+            browser_version: "131.0",
+            os: "Windows",
+            os_version: "11",
+            device: "",
+            last_use: Date.now() - 1000 * 60 * 45,
+            country: "ES"
+        },
+        {
+            id: 24,
+            ip: "203.0.113.57",
+            browser: "Safari",
+            browser_version: "18.2",
+            os: "iOS",
+            os_version: "18.2",
+            device: "iPhone",
+            last_use: Date.now() - 1000 * 60 * 60 * 6,
+            country: "US"
+        },
+        {
+            id: 25,
+            ip: "198.51.100.3",
+            browser: "Edge",
+            browser_version: "131.0",
+            os: "macOS",
+            os_version: "14.6",
+            device: "MacBook Pro",
+            last_use: Date.now() - 1000 * 60 * 60 * 24 * 2,
+            country: "GB"
+        },
+        {
+            id: 26,
+            ip: "10.0.0.42",
+            browser: "Chrome",
+            browser_version: "130.0",
+            os: "Android",
+            os_version: "15",
+            device: "Pixel 9a",
+            last_use: Date.now() - 1000 * 60 * 60 * 24 * 9,
+            country: "FR"
+        }
+    ];
+
     const res = await fetch("https://api.mcauth.net/v1/profile/sessions", {
         method: "GET",
         credentials: "include",

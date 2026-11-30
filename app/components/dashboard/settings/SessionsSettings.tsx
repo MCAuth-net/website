@@ -1,14 +1,14 @@
 "use client"
 
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
+import toast from "react-hot-toast";
+import Menu2fa from "@/app/components/2fa-menu/2fa";
 import { getAccentColor } from "@/app/lib/settings";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import {Account, Session} from "@/app/lib/types";
+import { Account, Session } from "@/app/lib/types";
+import { deleteSession, getCountry, getSessions, getUser } from "@/app/lib/calls";
 import { UAParser } from "ua-parser-js";
-import {deleteSession, getCountry, getSessions, getUser} from "@/app/lib/calls";
-import toast from "react-hot-toast";
-import SavingMenu from "@/app/components/saving/SavingMenu";
-import Menu2fa from "@/app/components/2fa-menu/2fa";
+import SessionInfoMenu from "@/app/components/dashboard/change-menu/SessionInfoMenu";
 
 export default function SessionsSettings({ user, setUser, open, saving, setSaving, siteColor = getAccentColor(user) }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>>, open: boolean, saving: boolean, setSaving: Dispatch<SetStateAction<boolean>>, siteColor: string }) {
 
@@ -16,6 +16,7 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
     const [country, setCountry] = useState<string | null>(null);
     const [sessions, setSessions] = useState<Session[] | null>(null);
     const [sudoMenu, setSudoMenu] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
     const [clickedId, setClickedId] = useState(-1);
 
     useEffect(() => {
@@ -140,7 +141,13 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
                     {sessions && sessions.map((session) => (
 
                             <div
-                                className={"flex flex-row items-center justify-between p-2 pr-5 pl-7 border border-[#ffffff22] rounded-md w-full h-20"}
+                                className={"flex flex-row items-center justify-between p-2 pr-5 pl-7 border border-[#ffffff22] rounded-md w-full h-20 hover:bg-[#232323] duration-200 cursor-pointer"}
+                                onClick={() => {
+
+                                    setClickedId(session.id);
+                                    setMenuOpen(true);
+
+                                }}
                                 key={session.id}
                             >
 
@@ -170,8 +177,9 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
 
                                 <div
                                     className={"flex flex-row"}
-                                    onClick={async () => {
+                                    onClick={async (e) => {
 
+                                        e.stopPropagation();
                                         await removeSession(session.id);
 
                                     }}
@@ -209,6 +217,15 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
                 }, 200);
 
             }} /> }
+
+            <SessionInfoMenu
+                user={user}
+                setUser={setUser}
+                session={sessions?.find((s) => s.id === clickedId)}
+                menuOpen={menuOpen}
+                setMenuOpen={setMenuOpen}
+                siteColor={siteColor}
+            />
 
         </>
 

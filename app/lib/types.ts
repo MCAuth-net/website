@@ -26,4 +26,6 @@ export interface Session {
     os: string;
     os_version: string;
     device: string;
+    last_use: number;
+    country: string;
 }
