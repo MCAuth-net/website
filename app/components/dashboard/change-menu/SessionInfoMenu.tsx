@@ -1,9 +1,10 @@
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
-import {changePassword, deleteAccount, deleteSession, getUser} from "@/app/lib/calls";
-import {Account, Session} from "@/app/lib/types";
-import { Dispatch, SetStateAction, useState } from "react";
 import Menu2fa from "@/app/components/2fa-menu/2fa";
+import getTimeAgo from "@/app/lib/settings";
+import { Account, Session } from "@/app/lib/types";
+import { Dispatch, SetStateAction, useState } from "react";
+import { changePassword, deleteAccount, deleteSession, getUser } from "@/app/lib/calls";
 
 export default function SessionInfoMenu(
     {
@@ -24,6 +25,8 @@ export default function SessionInfoMenu(
     }) {
 
     const [sudoMenu, setSudoMenu] = useState(false);
+
+    const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 
     const performDeauth = async () => {
 
@@ -179,11 +182,11 @@ export default function SessionInfoMenu(
 
                                 <div className={"flex flex-col items-start w-full"}>
 
-                                    <p className={"font-semibold text-lg"}>IP Address</p>
+                                    <p className={"font-semibold text-lg"}>Country</p>
 
                                     <div className={"flex flex-row items-center w-full h-10 bg-[#1a1a1a] rounded-sm border border-[#ffffff22] p-2"}>
 
-                                        <p className={"font-mono"}>{ session.ip || "Unavailable" }</p>
+                                        <p className={"font-mono"}>{ regionNames.of(session.country) || "Unavailable" }</p>
 
                                     </div>
 
@@ -193,9 +196,9 @@ export default function SessionInfoMenu(
 
                                     <p className={"font-semibold text-lg"}>Last used</p>
 
-                                    <div className={"flex flex-row items-center w-full h-10 bg-[#1a1a1a] rounded-sm border border-[#ffffff22] p-2"}>
+                                    <div className={"flex flex-row items-center w-full h-10 bg-[#1a1a1a] rounded-sm border border-[#ffffff22] p-2 overflow-x-scroll"}>
 
-                                        <p className={"font-mono"}>{ session.last_use || "Unavailable" }</p>
+                                        <p className={"font-mono"}>{ getTimeAgo(session.last_use) || "Unavailable" }</p>
 
                                     </div>
 

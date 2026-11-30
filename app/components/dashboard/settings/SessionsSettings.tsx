@@ -3,7 +3,7 @@
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
 import Menu2fa from "@/app/components/2fa-menu/2fa";
-import { getAccentColor } from "@/app/lib/settings";
+import getTimeAgo, { getAccentColor } from "@/app/lib/settings";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Account, Session } from "@/app/lib/types";
 import { deleteSession, getCountry, getSessions, getUser } from "@/app/lib/calls";
@@ -18,6 +18,8 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
     const [sudoMenu, setSudoMenu] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
     const [clickedId, setClickedId] = useState(-1);
+
+    const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 
     useEffect(() => {
 
@@ -169,7 +171,7 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
                                     <div className={"flex flex-col pr-2 pl-2 select-none"}>
 
                                         <p className={"font-semibold"}>{ session.os } <span className={"text-white/70"}>• { session.browser }</span></p>
-                                        <p className={"text-sm text-white/70"}>{ session.ip } { /* · 2 minutes ago */ }</p>
+                                        <p className={"text-sm text-white/70"}>{ regionNames.of(session.country) } · { getTimeAgo(session.last_use) }  </p>
 
                                     </div>
 

@@ -71,3 +71,28 @@ export function getColorName(color: string) {
     }
 
 }
+
+export default function getTimeAgo(source: number): string {
+
+    const seconds = Math.round((Date.now() - source) / 1000);
+
+    const minutes = Math.floor(seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+    const weeks = Math.floor(days / 7);
+    const months = Math.floor(days / 30);
+    const years = Math.floor(days / 365);
+
+    let result;
+    if (seconds < 60) result = `${seconds} seconds ago`;
+    else if (minutes < 60) result = `${minutes} minutes ago`;
+    else if (hours < 24) result = `${hours} hours ago`;
+    else if (days < 7) result = `${days} days ago`;
+    else if (days < 30) result = `${weeks} weeks ago`;
+    else if (days < 365) result = `${months} months ago`;
+
+    else result = `${years} years ago`;
+
+    return result;
+
+}
