@@ -112,7 +112,7 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
                                 <div className={"flex flex-col items-center"}>
 
                                     <GoogleIcon
-                                        icon={"monitor"}
+                                        icon={["windows", "linux", "macos"].includes(os.name != null ? os.name.toLowerCase() : "") ? "monitor" : "mobile"}
                                         className={"select-none scale-200 text-transparent bg-clip-text bg-[linear-gradient(to_bottom,white,#3e3e3e)]"}
                                     />
 
