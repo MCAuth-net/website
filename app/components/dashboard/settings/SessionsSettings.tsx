@@ -140,7 +140,7 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
 
                     <h2 className={"font-semibold text-white/70"}>Other Devices</h2>
 
-                    {sessions && sessions.map((session) => (
+                    {sessions && sessions.toSorted((a, b) => b.last_use - a.last_use).map((session) => (
 
                             <div
                                 className={"flex flex-row items-center justify-between p-2 pr-5 pl-7 border border-[#ffffff22] rounded-md w-full h-20 hover:bg-[#232323] duration-200 cursor-pointer"}
