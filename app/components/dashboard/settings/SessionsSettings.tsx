@@ -35,7 +35,7 @@ export default function SessionsSettings({ user, setUser, open, saving, setSavin
 
             if (!cancelled && !("success" in s)) setSessions(
                 s
-                    .filter((session) => session.id !== user.id)
+                    .filter((session) => !session.current)
                     .sort((a, b) => b.last_use - a.last_use)
             );
 
