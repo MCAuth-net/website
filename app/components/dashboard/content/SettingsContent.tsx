@@ -22,7 +22,7 @@ export default function SettingsContent({ user, setUser }: { user: Account, setU
             <div className={"lg:p-8 p-4 pr-5 pl-5 mt-6"}>
 
                 <h1 className={"lg:text-5xl text-4xl font-semibold"}>Account <span className={`text-[#${siteColor}]`}>settings</span></h1>
-                <p className={"text-white/70"}>Manage your account settings, and appearance</p>
+                <p className={"text-white/70"}>Manage your account, and appearance settings</p>
 
             </div>
 
