@@ -14,8 +14,6 @@ export const getIfUser = async () => {
 
     const user = await getUser();
 
-    if (user && !user.activated) location.href = "/auth?mfa=true";
-
     return user;
 
 }
