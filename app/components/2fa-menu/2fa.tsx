@@ -17,7 +17,7 @@ export default function Menu2fa(
             user: Account,
             setUser: Dispatch<SetStateAction<Account | null>>,
             siteColor?: string,
-            onClose: () => void,
+            onClose: (() => void) | (() => Promise<void>)
             onSuccess: () => void
         }
     ) {

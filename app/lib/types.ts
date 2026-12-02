@@ -4,6 +4,7 @@ export type Account = {
     uuid: string | null;
     name: string | null;
     password: boolean;
+    activated: boolean;
     pfp: boolean | null;
     uuids: Record<string, string>;
     "2fa": string[];

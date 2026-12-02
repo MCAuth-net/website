@@ -1,9 +1,10 @@
 "use client"
 
-import { useState } from "react";
 import toast from "react-hot-toast";
-import {login} from "@/app/lib/calls";
 import Menu2fa from "@/app/components/2fa-menu/2fa";
+import { useState } from "react";
+import {getIfUser, login, logout} from "@/app/lib/calls";
+import { Account } from "@/app/lib/types";
 
 export default function LoginForm() {
 
@@ -11,6 +12,7 @@ export default function LoginForm() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [mfaMenu, setMfaMenu] = useState(false);
+    const [user, setUser] = useState<Account | null>(null);
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
 
@@ -30,15 +32,7 @@ export default function LoginForm() {
 
         if (loginRequest.success) {
 
-            if (loginRequest.sudo) {
-
-                setMfaMenu(true);
-                toast.error("MFA Required!");
-                return;
-
-            }
-
-            toast.success("Logged in successfully!")
+            toast.success("Logged in successfully!");
 
             setTimeout(() => {
 
@@ -48,13 +42,46 @@ export default function LoginForm() {
 
         } else {
 
+            if (loginRequest.sudo) {
+
+                setUser(await getIfUser());
+
+                if (user) {
+
+                    setMfaMenu(true);
+                    toast.error("MFA Required!");
+                    return;
+
+                }
+
+            }
+
             toast.error(loginRequest.error || "Invalid username or password");
 
         }
 
     };
 
+    const handleClose = async () => {
+
+        setUser(await getIfUser());
+
+        if (!user?.activated) {
+
+            toast.error("Logging out...");
+            await logout();
+
+            setTimeout(() => window.location.href = "/auth", 2000);
+
+            return;
+
+        }
+
+    };
+
     return (
+
+        <>
 
         <form className={"flex flex-col gap-2 items-center"} onSubmit={handleSubmit}>
 
@@ -97,6 +124,29 @@ export default function LoginForm() {
             </button>
 
         </form>
+
+            { mfaMenu && user && <Menu2fa user={user} setUser={setUser} onClose={async () => {
+
+                await handleClose();
+                setTimeout(() => {
+
+                    setMfaMenu(false);
+
+                }, 200);
+
+            }}
+            onSuccess={async () => {
+
+                await handleClose();
+                setTimeout(() => {
+
+                    setMfaMenu(false);
+
+                }, 200);
+
+            }} /> }
+
+        </>
 
     )
 
