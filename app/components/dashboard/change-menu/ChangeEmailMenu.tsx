@@ -39,7 +39,7 @@ export default function ChangeEmailMenu(
     const [code, setCode] = useState("");
     const [passwordError, setPasswordError] = useState(false);
     const [codeError, setCodeError] = useState(false);
-    const [canRefresh, setCanRefresh] = useState(false);
+    const [canRefresh, setCanRefresh] = useState(true);
 
     const requiresPassword = !!user.password;
     const hasPassword = !!emailPassword && emailPassword.length > 0;
@@ -273,7 +273,7 @@ export default function ChangeEmailMenu(
                             />
 
                             <div
-                                className={"flex flex-col items-center justify-center bg-[#262626] hover:bg-[#2e2e2e] border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full cursor-pointer duration-200"}
+                                className={`flex flex-col items-center justify-center bg-[#262626] hover:bg-[#2e2e2e] border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full ${canRefresh ? "cursor-pointer" : "cursor-not-allowed"} duration-200`}
                                 onClick={async () => {
 
                                     if (!canRefresh) return;

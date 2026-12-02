@@ -28,7 +28,7 @@ export default function Menu2fa(
     const [page, setPage] = useState(0);
     const [code, setCode] = useState("");
     const [codeError, setCodeError] = useState(false);
-    const [canRefresh, setCanRefresh] = useState(false);
+    const [canRefresh, setCanRefresh] = useState(true);
 
     const isCodeEntered = code.length >= 6;
 
