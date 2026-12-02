@@ -64,14 +64,15 @@ export default function LoginForm() {
 
     const handleClose = async () => {
 
-        setUser(await requireUser());
+        const freshUser = await requireUser();
+        setUser(freshUser);
 
-        if (!user || !user.activated) {
+        if (!freshUser || !freshUser.activated) {
 
             toast.error("Logging out...");
             await logout();
 
-            // setTimeout(() => window.location.href = "/auth", 2000);
+            setTimeout(() => window.location.href = "/auth", 2000);
 
             return;
 
