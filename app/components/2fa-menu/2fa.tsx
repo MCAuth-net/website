@@ -28,6 +28,7 @@ export default function Menu2fa(
     const [page, setPage] = useState(0);
     const [code, setCode] = useState("");
     const [codeError, setCodeError] = useState(false);
+    const [canRefresh, setCanRefresh] = useState(false);
 
     const isCodeEntered = code.length >= 6;
 
@@ -55,6 +56,25 @@ export default function Menu2fa(
             setOpen(false);
             setUser(await getUser());
             onSuccess();
+
+        }
+
+    }
+
+    const resendEmail = async () => {
+
+        const res = await auth2FAEmailStart();
+
+        if (res && !res.success) {
+
+            toast.error(res.error || "Internal server error");
+
+        } else {
+
+            toast.success("Email resent successfully!")
+
+            setCanRefresh(false);
+            setTimeout(() => setCanRefresh(true), 30 * 1000);
 
         }
 
@@ -131,7 +151,14 @@ export default function Menu2fa(
                                 />
 
                                 <div
-                                    className={"flex flex-col items-center justify-center bg-[#262626] hover:bg-[#2e2e2e] border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full cursor-pointer duration-200"}
+                                    className={`flex flex-col items-center justify-center bg-[#262626] hover:bg-[#2e2e2e] border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full ${canRefresh ? "cursor-pointer" : "cursor-not-allowed"} duration-200`}
+                                    onClick={async () => {
+
+                                        if (!canRefresh) return;
+
+                                        await resendEmail();
+
+                                    }}
                                 >
 
                                     <p className={"text-[16px] select-none"}>Resend email?</p>

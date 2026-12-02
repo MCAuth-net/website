@@ -30,6 +30,14 @@ export default function LoginForm() {
 
         if (loginRequest.success) {
 
+            if (loginRequest.sudo) {
+
+                setMfaMenu(true);
+                toast.error("MFA Required!");
+                return;
+
+            }
+
             toast.success("Logged in successfully!")
 
             setTimeout(() => {
