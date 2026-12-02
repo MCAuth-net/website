@@ -120,7 +120,7 @@ export default function Menu2fa(
 
                     <div className={`absolute ${ page == 0 ? "top-0 opacity-100" : "top-150 opacity-0 pointer-events-none"} flex flex-col gap-5 items-center md:items-start md:p-8 md:pl-7 md:pr-7 md:mt-2 p-7 w-full h-full transition-[top,opacity] duration-300`}>
 
-                        <div className={"flex flex-col gap-2"}>
+                        <div className={"flex flex-col gap-2 text-start items-start"}>
 
                             <h1 className={"text-4xl md:text-[27px] font-semibold"}>Confirm your email</h1>
                             <p className={"text-[17px] font-semibold"}>We&#39;ve sent an email to <span className={`text-white/90`}>{ `${split[0].at(0)}${"*".repeat(Math.min(Math.max(split[0].length - 1, 0), 8))}@${split[1]}` }</span>. <br/> Please enter the code you received.</p>

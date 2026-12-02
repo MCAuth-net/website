@@ -36,7 +36,7 @@ export async function getUser(): Promise<Account | null> {
         id: 1,
         name: "Polokalap",
         password: true,
-        activated: false,
+        activated: true,
         pfp: false,
         uuid: "5248a0e1-a069-45e9-9885-215d88334438",
         uuids: {
