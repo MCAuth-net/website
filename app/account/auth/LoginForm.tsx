@@ -3,7 +3,7 @@
 import toast from "react-hot-toast";
 import Menu2fa from "@/app/components/2fa-menu/2fa";
 import { useState } from "react";
-import {getIfUser, login, logout} from "@/app/lib/calls";
+import {getIfUser, login, logout, requireUser} from "@/app/lib/calls";
 import { Account } from "@/app/lib/types";
 
 export default function LoginForm() {
@@ -64,9 +64,9 @@ export default function LoginForm() {
 
     const handleClose = async () => {
 
-        setUser(await getIfUser());
+        setUser(await requireUser());
 
-        if (!user?.activated) {
+        if (!user || !user.activated) {
 
             toast.error("Logging out...");
             await logout();
@@ -76,6 +76,8 @@ export default function LoginForm() {
             return;
 
         }
+
+        setTimeout(() => window.location.href = "/dashboard", 2000);
 
     };
 
