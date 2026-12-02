@@ -71,7 +71,7 @@ export default function LoginForm() {
             toast.error("Logging out...");
             await logout();
 
-            setTimeout(() => window.location.href = "/auth", 2000);
+            // setTimeout(() => window.location.href = "/auth", 2000);
 
             return;
 
