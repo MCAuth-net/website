@@ -100,7 +100,7 @@ export default function ChangeEmailMenu(
 
     const resendEmail = async () => {
 
-        const res = await resendChangeEmail();
+        const res = await resendChangeEmail(email, emailPassword);
 
         if (res && !res.success) {
 

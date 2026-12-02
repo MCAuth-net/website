@@ -140,7 +140,7 @@ export async function changeEmail(email: string, password: string): Promise<Serv
 
 }
 
-export async function resendChangeEmail(): Promise<ServerResponse> {
+export async function resendChangeEmail(email: string, password: string): Promise<ServerResponse> {
 
     const res = await fetch("https://api.mcauth.net/v1/profile/change/email/resend", {
         method: "POST",
@@ -149,6 +149,7 @@ export async function resendChangeEmail(): Promise<ServerResponse> {
             "Content-Type": "application/json",
             accept: "application/json",
         },
+        body: JSON.stringify({ new_email: email, password }),
     });
 
     try {
