@@ -14,8 +14,6 @@ export const getIfUser = async () => {
 
     const user = await getUser();
 
-    if (user && !user.activated) return null;
-
     return user;
 
 }
