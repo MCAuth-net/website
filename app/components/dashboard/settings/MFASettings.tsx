@@ -123,13 +123,13 @@ export default function MFASettings({ user, setUser, open, saving, setSaving, si
 
                 </div>
 
-                <div className={"flex flex-row gap-1 select-none"}>
+                { /* <div className={"flex flex-row gap-1 select-none"}>
 
                     <GoogleIcon icon={"error"} className={"text-red-500"} />
 
                     <p className={"text-red-500"}>2FA/MFA currently <span className={"font-semibold"}>only asks for sudo mode</span>, logging in logic is not ready yet.</p>
 
-                </div>
+                </div> */ }
 
             </div>
 
