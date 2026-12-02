@@ -1,8 +1,8 @@
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
-import { changeEmail, confirmEmail } from "@/app/lib/calls";
-import {Account} from "@/app/lib/types";
-import {Dispatch, SetStateAction, useState} from "react";
+import { changeEmail, confirmEmail, resendChangeEmail } from "@/app/lib/calls";
+import { Account } from "@/app/lib/types";
+import { Dispatch, SetStateAction, useState } from "react";
 
 const emailCheck = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
@@ -39,6 +39,7 @@ export default function ChangeEmailMenu(
     const [code, setCode] = useState("");
     const [passwordError, setPasswordError] = useState(false);
     const [codeError, setCodeError] = useState(false);
+    const [canRefresh, setCanRefresh] = useState(false);
 
     const requiresPassword = !!user.password;
     const hasPassword = !!emailPassword && emailPassword.length > 0;
@@ -96,6 +97,25 @@ export default function ChangeEmailMenu(
         }
 
     };
+
+    const resendEmail = async () => {
+
+        const res = await resendChangeEmail();
+
+        if (res && !res.success) {
+
+            toast.error(res.error || "Internal server error");
+
+        } else {
+
+            toast.success("Email resent successfully!")
+
+            setCanRefresh(false);
+            setTimeout(() => setCanRefresh(true), 30 * 1000);
+
+        }
+
+    }
 
     return (
 
@@ -254,6 +274,13 @@ export default function ChangeEmailMenu(
 
                             <div
                                 className={"flex flex-col items-center justify-center bg-[#262626] hover:bg-[#2e2e2e] border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full cursor-pointer duration-200"}
+                                onClick={async () => {
+
+                                    if (!canRefresh) return;
+
+                                    await resendEmail();
+
+                                }}
                             >
 
                                 <p className={"text-[16px] select-none"}>Resend email?</p>
