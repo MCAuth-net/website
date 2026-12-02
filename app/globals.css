@@ -5,6 +5,8 @@
 @source inline("{!bg,!hover:bg,!text}-[#{3c8527,3c5ccc,1f9c8f,7a3cc8,e05c9c,f0c020,c83030,8a8a8a}]");
 @source inline("{bg,hover:bg,text}-[#{3c8527dd,3c5cccdd,1f9c8fdd,7a3cc8dd,e05c9cdd,f0c020dd,c83030dd,8a8a8add}]");
 @source inline("{!bg,!hover:bg,!text}-[#{3c8527dd,3c5cccdd,1f9c8fdd,7a3cc8dd,e05c9cdd,f0c020dd,c83030dd,8a8a8add}]");
+@source inline("{bg,hover:bg,text}-[#{3c8527aa,3c5cccaa,1f9c8faa,7a3cc8aa,e05c9caa,f0c020aa,c83030aa,8a8a8aaa}]");
+@source inline("{!bg,!hover:bg,!text}-[#{3c8527aa,3c5cccaa,1f9c8faa,7a3cc8aa,e05c9caa,f0c020aa,c83030aa,8a8a8aaa}]");
 
 :root {
   --background: #111111;
