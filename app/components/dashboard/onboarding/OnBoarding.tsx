@@ -485,7 +485,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
                     <div className={"flex flex-col gap-2"}>
 
                         <h1 className={"text-4xl md:text-[27px] font-semibold"}>You are all set!</h1>
-                        <p className={"text-[17px] font-semibold"}>Go back to see if you've missed anything. <br /> You can always change these in the Settings.</p>
+                        <p className={"text-[17px] font-semibold"}>Go back to see if you&#39;ve missed anything. <br /> You can always change these in the Settings.</p>
 
                     </div>
 
