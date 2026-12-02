@@ -44,9 +44,10 @@ export default function LoginForm() {
 
             if (loginRequest.sudo) {
 
-                setUser(await getIfUser());
+                const freshUser = await getIfUser();
+                setUser(freshUser);
 
-                if (user) {
+                if (freshUser) {
 
                     setMfaMenu(true);
                     toast.error("MFA Required!");
