@@ -4,7 +4,7 @@ import {Dispatch, SetStateAction, useState} from "react";
 import {getAccentColor, getColorName} from "@/app/lib/settings";
 import {allowedDisplayValues} from "next/dist/compiled/@next/font/dist/constants";
 import toast from "react-hot-toast";
-import {changeColor, changeName} from "@/app/lib/calls";
+import {changeColor, changeName, getIfUser} from "@/app/lib/calls";
 import ChangeEmailMenu from "@/app/components/dashboard/change-menu/ChangeEmailMenu";
 import ChangePasswordMenu from "@/app/components/dashboard/change-menu/ChangePasswordMenu";
 
@@ -64,7 +64,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
 
     const handlePageOne = async () => {
 
-        if (displayName !== "") {
+        if (displayName !== "" && displayName !== user.display_name) {
 
             const displayNameChange = await changeName(displayName);
 
@@ -78,6 +78,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
 
         }
 
+        setUser(await getIfUser());
         setPage(2);
 
     }
