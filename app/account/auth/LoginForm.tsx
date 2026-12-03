@@ -32,11 +32,15 @@ export default function LoginForm() {
 
         if (loginRequest.success) {
 
+            const freshUser = await getIfUser();
+            setUser(freshUser);
+
             toast.success("Logged in successfully!");
 
             setTimeout(() => {
 
-                window.location.href = "/dashboard";
+                if (freshUser?.pfp || freshUser?.display_name || freshUser?.email || freshUser?.password) window.location.href = "/dashboard";
+                window.location.href = "/dashboard?onboarding=true";
 
             }, 3000);
 
