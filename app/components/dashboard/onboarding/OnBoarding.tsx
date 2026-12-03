@@ -1,7 +1,7 @@
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import { Account } from "@/app/lib/types";
 import {Dispatch, SetStateAction, useState} from "react";
-import { getAccentColor } from "@/app/lib/settings";
+import {getAccentColor, getColorName} from "@/app/lib/settings";
 import {allowedDisplayValues} from "next/dist/compiled/@next/font/dist/constants";
 import toast from "react-hot-toast";
 import {changeColor, changeName} from "@/app/lib/calls";
@@ -66,7 +66,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
 
         if (displayName !== "") {
 
-            const displayNameChange = await changeName(displayName);
+            const displayNameChange = await changeName(getColorName(displayName));
 
             if (!displayNameChange.success) {
 
