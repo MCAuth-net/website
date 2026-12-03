@@ -2,7 +2,7 @@ import { Account } from "@/app/lib/types";
 
 export function getAccentColor(user: Account | null) {
 
-    if (!user) return "3c8527";
+    if (!user || !user.activated) return "3c8527";
 
     switch (user.color) {
 

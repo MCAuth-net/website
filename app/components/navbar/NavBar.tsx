@@ -75,7 +75,7 @@ export default function NavBar() {
 
                             {
 
-                                user ?
+                                user && user.activated ?
 
                                     (
 
