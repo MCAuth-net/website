@@ -138,7 +138,7 @@ export default function ChangePasswordMenu(
 
                     </div>
 
-                    <div className={"flex flex-col gap-2 items-center mt-13 md:mt-1 mb-10 md:mb-3 scale-125 md:scale-100"}>
+                    <div className={"flex flex-col gap-2 items-center mt-13 md:mt-1 mb-10 md:mb-3 text-lg w-full"}>
 
                         { user.password && <div className={"flex flex-col"}>
 

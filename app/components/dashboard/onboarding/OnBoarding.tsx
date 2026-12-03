@@ -4,7 +4,7 @@ import {Dispatch, SetStateAction, useState} from "react";
 import {getAccentColor, getColorName} from "@/app/lib/settings";
 import {allowedDisplayValues} from "next/dist/compiled/@next/font/dist/constants";
 import toast from "react-hot-toast";
-import {changeColor, changeName, getIfUser} from "@/app/lib/calls";
+import {changeColor, changeName, changePfp, getIfUser} from "@/app/lib/calls";
 import ChangeEmailMenu from "@/app/components/dashboard/change-menu/ChangeEmailMenu";
 import ChangePasswordMenu from "@/app/components/dashboard/change-menu/ChangePasswordMenu";
 
@@ -72,6 +72,18 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
 
                 setPage(1);
                 toast.error(displayNameChange.error || "Error changing display name.");
+                return;
+
+            }
+
+        }
+
+        if (pfpFile !== null) {
+
+            const pfpChange = await changePfp(pfpFile);
+            if (!pfpChange.success) {
+
+                toast.error(pfpChange.error || "Internal server error");
                 return;
 
             }
