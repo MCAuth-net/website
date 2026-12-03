@@ -122,12 +122,12 @@ export default function Menu2fa(
 
                         <div className={"flex flex-col gap-2 text-start items-start"}>
 
-                            <h1 className={"text-4xl md:text-[27px] font-semibold"}>Confirm your email</h1>
+                            <h1 className={"text-4xl md:text-[27px] font-semibold"}>Verify your identity</h1>
                             <p className={"text-[17px] font-semibold"}>We&#39;ve sent an email to <span className={`text-white/90`}>{ `${split[0].at(0)}${"*".repeat(Math.min(Math.max(split[0].length - 1, 0), 8))}@${split[1]}` }</span>. <br/> Please enter the code you received.</p>
 
                         </div>
 
-                        <div className={"flex flex-col gap-2 items-center mt-13 md:mt-1 mb-10 md:mb-3 text-lg w-full"}>
+                        <div className={"flex flex-col gap-1 w-full"}>
 
                             <div className={"flex flex-row gap-2 items-center justify-between"}>
 
@@ -137,7 +137,7 @@ export default function Menu2fa(
 
                             </div>
 
-                            <div className={"flex flex-row gap-2"}>
+                            <div className={"flex flex-col gap-2 items-center md:items-start mt-13 md:mt-1 mb-10 md:mb-3 text-lg md:text-[16px] w-full"}>
 
                                 <input
                                     type={"text"}
