@@ -31,7 +31,7 @@ export default function Dashboard() {
 
                 <Sidebar user={user} open={open} setOpen={setOpen} />
 
-                <div className={`flex flex-col w-full`}>
+                <div className={`flex flex-col w-full overflow-y-auto`}>
 
                     <Topbar text={"Settings"} open={open} setOpen={setOpen} />
 
