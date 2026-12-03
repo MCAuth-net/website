@@ -257,7 +257,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
                                 </div>
 
                                 <input
-                                    type={"password"}
+                                    type={"text"}
                                     className={`input !border-[#ffffff22] !active:border-[#ffffff66] !p-2 !pl-3 !pr-3 !rounded-lg`}
                                     value={displayName || ""}
                                     placeholder={"What should we call you?"}
