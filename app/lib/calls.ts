@@ -4,7 +4,7 @@ export const requireUser = async () => {
 
     const user = await getUser();
 
-    if (!user || !user.activated) location.href = "/auth?mfa=true";
+    if (!user || !user.activated) location.href = "/auth";
 
     return user;
 
