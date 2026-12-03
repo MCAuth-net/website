@@ -195,7 +195,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
 
                     </div>
 
-                    <div className={"flex flex-col gap-2 items-center mt-13 md:mt-1 mb-10 md:mb-3 scale-125 md:scale-100"}>
+                    <div className={"flex flex-col gap-2 items-center mt-13 md:mt-1 mb-10 md:mb-3 text-lg w-full"}>
 
                         <div className={"flex flex-col gap-1 items-start"}>
 
@@ -315,7 +315,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
 
                     </div>
 
-                    <div className={"flex flex-col gap-2 items-center mt-13 md:mt-1 mb-10 md:mb-3 scale-125 md:scale-100"}>
+                    <div className={"flex flex-col gap-2 items-center mt-13 md:mt-1 mb-10 md:mb-3 text-lg w-full"}>
 
                         <div className={"flex flex-row md:justify-between justify-evenly overflow-x-scroll md:w-full w-90"}>
 
@@ -392,7 +392,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
 
                     </div>
 
-                    <div className={"flex flex-col gap-2 items-center mt-13 md:mt-1 mb-10 md:mb-3 scale-100 text-lg w-full"}>
+                    <div className={"flex flex-col gap-2 items-center mt-13 md:mt-1 mb-10 md:mb-3 text-lg w-full"}>
 
                         <div className={"flex flex-row justify-between items-center w-full"}>
 
