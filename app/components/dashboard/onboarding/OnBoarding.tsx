@@ -32,7 +32,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
 
     const split = defaultEmail ? defaultEmail.split("@") : null;
 
-    if (process.env.NEXT_PUBLIC_PRODUCTION === "true") return null;
+    // if (process.env.NEXT_PUBLIC_PRODUCTION === "true") return null;
 
     const handlePfpChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 
