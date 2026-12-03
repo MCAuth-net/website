@@ -13,7 +13,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
     const [open, setOpen] = useState(true);
     const [page, setPage] = useState(0);
 
-    const [displayName, setDisplayName] = useState("");
+    const [displayName, setDisplayName] = useState(user.display_name || "");
 
     const [pfpFile, setPfpFile] = useState<File | null>(null);
     const [pfpPreview, setPfpPreview] = useState<string | null>(null);
