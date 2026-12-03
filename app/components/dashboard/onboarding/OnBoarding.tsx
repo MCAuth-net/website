@@ -66,7 +66,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
 
         if (displayName !== "") {
 
-            const displayNameChange = await changeName(getColorName(displayName));
+            const displayNameChange = await changeName(displayName);
 
             if (!displayNameChange.success) {
 
@@ -86,7 +86,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
 
         if (selected !== defaultColor) {
 
-            const displayNameChange = await changeColor(selected);
+            const displayNameChange = await changeColor(getColorName(selected));
 
             if (!displayNameChange.success) {
 
