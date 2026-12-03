@@ -136,6 +136,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
                 className={`block fixed top-0 left-0 w-screen h-screen bg-black/50 z-100 cursor-pointer ${open ? "opacity-100" : "opacity-0 pointer-events-none"} transition-[opacity,h] duration-200 z-101`}
                 onClick={() => {
 
+                    localStorage.setItem(`onboarding_done_${user.id}`, "true");
                     setOpen(false);
 
                 }}
@@ -149,6 +150,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
                     className={"hidden md:flex flex-col items-center justify-center absolute top-3 right-3 rounded-full bg-transparent hover:bg-[#2e2e2e] h-10 w-10 duration-200 z-100"}
                     onClick={() => {
 
+                        localStorage.setItem(`onboarding_done_${user.id}`, "true");
                         setOpen(false);
 
                     }}
@@ -173,6 +175,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
                             className={`flex flex-col items-center justify-center bg-[#262626] hover:bg-[#2e2e2e] border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full cursor-pointer duration-200`}
                             onClick={() => {
 
+                                localStorage.setItem(`onboarding_done_${user.id}`, "true");
                                 setOpen(false);
 
                             }}
@@ -521,6 +524,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
                             className={`flex flex-col items-center justify-center bg-[#${siteColor}dd] hover:bg-[#${siteColor}] cursor-pointer border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full duration-200`}
                             onClick={async () => {
 
+                                localStorage.setItem(`onboarding_done_${user.id}`, "true");
                                 setOpen(false);
                                 setPage(0);
 

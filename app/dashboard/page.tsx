@@ -17,6 +17,7 @@ function OnboardingGate({ user, setUser, siteColor, setSiteColor }: { user: Acco
     const onboarding = searchParams.get("onboarding") === "true";
 
     if (!onboarding) return null;
+    if (localStorage.getItem(`onboarding_done_${user.id}`) === "true") return null;
 
     return <OnBoarding user={user} setUser={setUser} siteColor={siteColor} setSiteColor={setSiteColor} />;
 
