@@ -38,7 +38,7 @@ export default function SettingsContent({ user, setUser }: { user: Account, setU
 
             </div> */ }
 
-            <div className={"relative flex md:flex-row flex-col gap-1 m-8 mt-5 h-full"}>
+            <div className={"relative flex md:flex-row flex-col gap-1 m-8 mt-5"}>
 
                 <div className={"flex flex-col gap-3 p-2 pt-1 pb-1 rounded-md"}>
 
