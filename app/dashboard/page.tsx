@@ -69,7 +69,7 @@ export default function Dashboard() {
 
             </Suspense>
 
-            <Loading seconds={1} />
+            <Loading seconds={0.75} />
 
         </>
 

@@ -41,7 +41,7 @@ export default function Dashboard() {
 
             </div>
 
-            <Loading seconds={1} />
+            <Loading seconds={0.3} />
 
         </>
 
