@@ -82,7 +82,7 @@ export default function AppearanceSettings({ user, setUser, open, saving, setSav
 
                     <p className={"text-lg font-semibold"}>Accent color</p>
 
-                    <div className={"flex flex-row gap-1"}>
+                    <div className={"flex flex-wrap md:flex-row gap-1 w-full justify-center md:justify-start"}>
 
                         {
 
