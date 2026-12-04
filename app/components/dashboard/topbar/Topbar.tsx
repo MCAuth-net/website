@@ -7,7 +7,9 @@ export default function Topbar({ text, open, setOpen }: { text: string, open: bo
 
         <>
 
-            <div className={"relative flex flex-row justify-between items-center w-full h-13 p-2 lg:p-5 border-b border-[#1a1a1a] text-white/70 select-none"}>
+            <div className={"md:hidden w-full h-15"}></div>
+
+            <div className={"fixed md:relative flex flex-row justify-between items-center w-full h-13 p-2 lg:p-5 border-b bg-[#111111] border-[#1a1a1a] text-white/70 select-none z-99"}>
 
                 <div className={"flex flex-row gap-2 items-center"}>
 
