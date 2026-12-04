@@ -53,7 +53,7 @@ export default function Dashboard() {
 
                 <Sidebar user={user} open={open} setOpen={setOpen} />
 
-                <div className={`flex flex-col w-full h-screen overflow-y-auto`}>
+                <div className={`flex flex-col w-full h-full`}>
 
                     <Topbar text={"Dashboard"} open={open} setOpen={setOpen} />
 
