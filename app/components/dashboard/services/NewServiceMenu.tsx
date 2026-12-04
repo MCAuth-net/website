@@ -31,7 +31,7 @@ export default function NewServiceMenu(
 
     const isDataEntered =
         serviceName != "" &&
-        serviceName.length > 3 && 
+        serviceName.length > 3 &&
         agreement;
 
     const handlePfpChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -163,11 +163,11 @@ export default function NewServiceMenu(
                             <input
                                 type={"checkbox"}
                                 className={`input !border-[#ffffff22] !active:border-[#ffffff66] !p-2 !pl-3 !pr-3 !rounded-lg scale-125`}
-                                value={`${agreement}`}
-                                onChange={(e) => { setAgreement(Boolean(e.target.value)); }}
+                                checked={agreement}
+                                onChange={(e) => { setAgreement(!agreement); }}
                             />
 
-                            <p>
+                            <p className={"select-none"}>
                                 By clicking Create, you agree to { "the " }
                                 <a href={"/docs/developer-tos"} className={`text-[#${getAccentColor(user)}dd] hover:text-[#${getAccentColor(user)}] hover:underline duration-200`}>MCAuth Developer Terms of Service</a>
                                 { " and " }
@@ -194,10 +194,10 @@ export default function NewServiceMenu(
                         </div>
 
                         <div
-                            className={`flex flex-col items-center justify-center ${isDataEntered ? `bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}]` : "bg-[#262626] hover:bg-[#2e2e2e]"} cursor-pointer border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full duration-200`}
+                            className={`flex flex-col items-center justify-center ${isDataEntered ? `bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] cursor-pointer` : "bg-[#262626] cursor-not-allowed"} border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full duration-200`}
                             onClick={async () => {
 
-
+                                if (!isDataEntered) return;
 
                             }}
                         >
