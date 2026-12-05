@@ -1,5 +1,5 @@
 import type {
-    Account,
+    Account, CreateServiceResponse,
     OAuthError,
     OAuthTokenResponse,
     OAuthUserInfo,
@@ -711,6 +711,39 @@ export async function createClient(body: Record<string, unknown>): Promise<Serve
     try {
 
         return await res.json();
+
+    } catch {
+
+        return {
+            success: false,
+            error: res.statusText,
+            sudo: false,
+        };
+
+    }
+
+}
+
+
+export async function createService(name: string, description: string = ""): Promise<CreateServiceResponse> {
+
+    const res = await fetch("https://api.mcauth.net/v1/client", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json",
+            accept: "application/json",
+        },
+        body: JSON.stringify({ name, description }),
+    });
+
+    try {
+
+        const data = await res.json();
+
+        if (res.ok) return { ...data, success: true, error: "", sudo: false };
+
+        return data;
 
     } catch {
 

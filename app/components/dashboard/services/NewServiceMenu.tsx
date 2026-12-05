@@ -1,10 +1,10 @@
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
-import Menu2fa from "@/app/components/2fa-menu/2fa";
-import { getUser } from "@/app/lib/calls";
 import { Account } from "@/app/lib/types";
 import { Dispatch, SetStateAction, useState } from "react";
-import {getAccentColor} from "@/app/lib/settings";
+import { getAccentColor } from "@/app/lib/settings";
+import { createService } from "@/app/lib/calls";
+import { useRouter } from "next/navigation";
 
 export default function NewServiceMenu(
     {
@@ -23,6 +23,8 @@ export default function NewServiceMenu(
         page: number,
         setPage: Dispatch<SetStateAction<number>>
     }) {
+
+    const router = useRouter();
 
     const [serviceName, setServiceName] = useState("");
     const [agreement, setAgreement] = useState(false);
@@ -62,9 +64,25 @@ export default function NewServiceMenu(
 
     };
 
-    const handleSave = () => {
+    const handleSave = async () => {
 
-        
+        const createRequest = await createService(serviceName, "");
+
+        if (!createRequest.success) {
+
+            toast.error(createRequest.error || "Couldn't create service.");
+
+        } else {
+
+            toast.success("Service created successfully!");
+
+            setTimeout(() => {
+
+                router.push(`/dashboard/services/${createRequest.id}`);
+
+            }, 2000);
+
+        }
 
     };
 
@@ -204,6 +222,8 @@ export default function NewServiceMenu(
                             onClick={async () => {
 
                                 if (!isDataEntered) return;
+
+                                await handleSave();
 
                             }}
                         >

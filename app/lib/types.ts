@@ -59,3 +59,8 @@ export type OAuthError = {
     error: string;
     error_description?: string;
 };
+
+export type CreateServiceResponse = ServerResponse & {
+    id?: number;
+    secret?: string;
+};
