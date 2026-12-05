@@ -3,12 +3,12 @@
 import Sidebar from "@/app/components/dashboard/sidebar/Sidebar";
 import Loading from "@/app/components/loading/Loading";
 import Topbar from "@/app/components/dashboard/topbar/Topbar";
+import RouteTopbar from "@/app/components/dashboard/topbar/RouteTopbar";
 import { Account } from "@/app/lib/types";
-import {Suspense, useEffect, useState} from "react";
-import {getUser, requireUser} from "@/app/lib/calls";
+import { Suspense, useEffect, useState } from "react";
+import { requireUser } from "@/app/lib/calls";
 import { DashboardProvider } from "@/app/components/context/DashboardContext";
 import { getAccentColor } from "@/app/lib/settings";
-import RouteTopbar from "@/app/components/dashboard/topbar/RouteTopbar";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
 
@@ -22,7 +22,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         (async () => {
 
-            const freshUser = await getUser();
+            const freshUser = await requireUser();
 
             setUser(freshUser);
             setSiteColor(getAccentColor(freshUser));
