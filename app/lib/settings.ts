@@ -96,3 +96,15 @@ export default function getTimeAgo(source: number): string {
     return result;
 
 }
+
+export function getInitials(str: string) {
+
+    return str
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(word => word[0].toUpperCase())
+        .slice(0, 2)
+        .join('');
+
+}

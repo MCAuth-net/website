@@ -4,12 +4,15 @@ import { useEffect, useState } from "react";
 import { Account, Service } from "@/app/lib/types";
 import { getService, requireUser } from "@/app/lib/calls";
 import { useRouter } from "next/navigation";
+import {getInitials} from "@/app/lib/settings";
+import GoogleIcon from "@/app/components/icons/GoogleIcon";
 
 export default function ServiceContent({ id }: { id: number }) {
 
     const router = useRouter();
 
     const [service, setService] = useState<Service | null>(null);
+    const [name, setName] = useState("");
 
     useEffect(() => {
 
@@ -25,13 +28,91 @@ export default function ServiceContent({ id }: { id: number }) {
 
     }, [])
 
+    useEffect(() => {
+
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setName(service ? service.name : "");
+
+    }, [service]);
+
     if (!service) return null;
 
     return (
 
         <>
 
+            <div className={"relative lg:p-8 p-4 pr-5 pl-5 mt-6"}>
 
+                <h1 className={"lg:text-5xl text-4xl font-semibold"}>General information</h1>
+                <p className={"text-white/70"}>What should we call your creation? What icon should it represent? Tell us here!</p>
+
+                <div className={"flex flex-row gap-10 justify-between w-full mt-10"}>
+
+                    <div className={"flex flex-col gap-1"}>
+
+                        <p>Service icon</p>
+
+                        <div className={"relative flex flex-col items-center justify-center w-40 h-40 bg-[#1e1e1e] border border-[#ffffff22] rounded-md shadow-md overflow-hidden"}>
+
+                            <p className={"font-mono text-4xl select-none"}>{ getInitials(service.name) }</p>
+
+                            <div className={"absolute flex flex-col items-center justify-center w-full h-full bg-black/50 cursor-pointer opacity-0 hover:opacity-100 duration-200"}>
+
+                                <GoogleIcon icon={"upload"} className={"select-none scale-300 text-white/75"} />
+
+                            </div>
+
+                        </div>
+
+                        <div className={"text-[12px] text-white/50"}>
+
+                            <p><span className={"font-semibold"}>File Types:</span> PNG, JPG, WEBP</p>
+                            <p><span className={"font-semibold"}>Max Size:</span> 2MB</p>
+
+                        </div>
+
+                    </div>
+
+                    <div className={"flex flex-col gap-2 w-full"}>
+
+                        <div className={"flex flex-col gap-1"}>
+
+                            <p>Name</p>
+
+                            <input
+                                type={"text"}
+                                className={"input border !border-white/10 !active:border-white/30"}
+                                placeholder={""}
+                                value={name || ""}
+                                onChange={(e) => setName(e.target.value)}
+                            />
+
+                        </div>
+
+                        <div className={"flex flex-col gap-1"}>
+
+                            <div className={"flex flex-col"}>
+
+                                <p>Description</p>
+
+                                <p className={"text-sm text-white/75"}>Your description will appear on the authentication page.</p>
+
+                            </div>
+
+                            <textarea
+                                className={"input border !border-white/10 !active:border-white/30 resize-none min-h-30"}
+                                placeholder={""}
+                                value={name || ""}
+                                onChange={(e) => setName(e.target.value)}
+                            />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </>
 
