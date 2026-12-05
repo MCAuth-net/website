@@ -61,7 +61,7 @@ export default function ServiceContent({ id }: { id: number }) {
             description !== defaultDescription
         );
 
-    }, [name, description, defaultName, description, defaultDescription]);
+    }, [name, description, defaultName, defaultDescription]);
 
     const handlePfpChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 

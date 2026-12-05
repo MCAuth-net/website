@@ -1,4 +1,12 @@
-import type {Account, ServerResponse, Service, Session} from "./types.ts";
+import type {
+    Account,
+    OAuthError,
+    OAuthTokenResponse,
+    OAuthUserInfo,
+    ServerResponse,
+    Service,
+    Session
+} from "./types.ts";
 
 export const requireUser = async () => {
 
@@ -598,7 +606,45 @@ export async function auth2FAEmailEnd(code: string): Promise<ServerResponse> {
 
 }
 
-export async function listClients(): Promise<ServerResponse> {
+export async function listClients(): Promise<Service[] | ServerResponse> {
+
+    if (process.env.NEXT_PUBLIC_PRODUCTION === "false") return [
+        {
+            id: 1,
+            name: "Sample Service",
+            description: "This is a sample description ara ara",
+            owner: 1,
+            redirect_uris: ["https://mcauth.net/callback"]
+        },
+        {
+            id: 2,
+            name: "Cool Minecraft Network",
+            description: "Single sign-on for the forums and the web store",
+            owner: 1,
+            redirect_uris: ["https://forums.coolmc.net/auth/callback", "https://store.coolmc.net/callback"]
+        },
+        {
+            id: 3,
+            name: "Realm Dashboard",
+            description: "Manage your realm from the browser",
+            owner: 1,
+            redirect_uris: ["http://localhost:3000/callback"]
+        },
+        {
+            id: 4,
+            name: "Speedrun Leaderboard",
+            description: "Verified Minecraft usernames for submitted runs",
+            owner: 1,
+            redirect_uris: ["https://speedrun.example.com/oauth/mcauth"]
+        },
+        {
+            id: 5,
+            name: "Unfinished Bot",
+            description: "",
+            owner: 1,
+            redirect_uris: []
+        }
+    ];
 
     const res = await fetch("https://api.mcauth.net/v1/clients", {
         method: "GET",
@@ -939,5 +985,116 @@ export async function getService(id: number): Promise<Service | null> {
     if (!res.ok) return null;
 
     return await res.json() as Service;
+
+}
+
+const base64Url = (bytes: Uint8Array): string =>
+    btoa(String.fromCharCode(...Array.from(bytes)))
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+
+export function generateCodeVerifier(): string {
+
+    const bytes = new Uint8Array(32);
+    crypto.getRandomValues(bytes);
+
+    return base64Url(bytes);
+
+}
+
+export async function generateCodeChallenge(verifier: string): Promise<string> {
+
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+
+    return base64Url(new Uint8Array(digest));
+
+}
+
+export async function getOAuth2AuthorizeUrl(params: {
+    client_id: string | number;
+    redirect_uri: string;
+    code_verifier: string;
+    scope?: string;
+    state?: string;
+}): Promise<string> {
+
+    const query = new URLSearchParams({
+        client_id: String(params.client_id),
+        response_type: "code",
+        redirect_uri: params.redirect_uri,
+        code_challenge: await generateCodeChallenge(params.code_verifier),
+        code_challenge_method: "S256",
+    });
+
+    if (params.scope) query.set("scope", params.scope);
+    if (params.state) query.set("state", params.state);
+
+    return `https://api.mcauth.net/v1/oauth2/authorize?${query.toString()}`;
+
+}
+
+export async function exchangeOAuth2Code(params: {
+    client_id: string | number;
+    client_secret: string;
+    code: string;
+    redirect_uri: string;
+    code_verifier: string;
+}): Promise<OAuthTokenResponse | OAuthError> {
+
+    const res = await fetch("https://api.mcauth.net/v1/oauth2/token", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            accept: "application/json",
+        },
+        body: new URLSearchParams({
+            grant_type: "authorization_code",
+            client_id: String(params.client_id),
+            client_secret: params.client_secret,
+            code: params.code,
+            redirect_uri: params.redirect_uri,
+            code_verifier: params.code_verifier,
+        }).toString(),
+    });
+
+    try {
+
+        return await res.json();
+
+    } catch {
+
+        return {
+            error: "server_error",
+            error_description: res.statusText,
+        };
+
+    }
+
+}
+
+export async function getOAuth2UserInfo(accessToken: string): Promise<OAuthUserInfo | OAuthError> {
+
+    const res = await fetch("https://api.mcauth.net/v1/oauth2/userinfo", {
+        method: "GET",
+        headers: {
+            Authorization: `Bearer ${accessToken}`,
+            accept: "application/json",
+        },
+        cache: "no-store",
+    });
+
+    try {
+
+        return await res.json();
+
+    } catch {
+
+        return {
+            error: "server_error",
+            error_description: res.statusText,
+        };
+
+    }
 
 }

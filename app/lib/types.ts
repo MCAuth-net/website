@@ -39,3 +39,23 @@ export type Service = {
     redirect_uris: string[];
     owner: number;
 }
+
+export type OAuthTokenResponse = {
+    access_token: string;
+    token_type: string;
+    expires_in: number;
+    scope?: string;
+};
+
+export type OAuthUserInfo = {
+    id: number;
+    display_name: string | null;
+    uuid?: string;
+    name?: string;
+    email?: string | null;
+};
+
+export type OAuthError = {
+    error: string;
+    error_description?: string;
+};
