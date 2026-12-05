@@ -4,17 +4,12 @@ import Sidebar from "@/app/components/dashboard/sidebar/Sidebar";
 import Loading from "@/app/components/loading/Loading";
 import Topbar from "@/app/components/dashboard/topbar/Topbar";
 import { Account } from "@/app/lib/types";
-import { useEffect, useState } from "react";
+import {Suspense, useEffect, useState} from "react";
 import {getUser, requireUser} from "@/app/lib/calls";
 import { usePathname } from "next/navigation";
 import { DashboardProvider } from "@/app/components/context/DashboardContext";
 import { getAccentColor } from "@/app/lib/settings";
-
-const titles: Record<string, string> = {
-    "/dashboard": "Dashboard",
-    "/dashboard/settings": "Settings",
-    "/dashboard/services": "Services",
-};
+import RouteTopbar from "@/app/components/dashboard/topbar/RouteTopbar";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
 
@@ -52,7 +47,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
                     <div className={`flex flex-col w-full h-full`}>
 
-                        <Topbar text={titles[pathname] ?? "Dashboard"} open={open} setOpen={setOpen} />
+                        <Suspense fallback={<Topbar text="Dashboard" open={open} setOpen={setOpen} />}>
+
+                            <RouteTopbar open={open} setOpen={setOpen} />
+
+                        </Suspense>
 
                         { children }
 
