@@ -1,3 +1,5 @@
+"use client"
+
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import { Account } from "@/app/lib/types";
 import { getAccentColor } from "@/app/lib/settings";

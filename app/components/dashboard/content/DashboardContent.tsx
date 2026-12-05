@@ -1,7 +1,26 @@
-import { Account } from "@/app/lib/types";
-import { getAccentColor } from "@/app/lib/settings";
+"use client"
 
-export default function DashboardContent({ user, siteColor }: { user: Account, siteColor: string }) {
+import OnBoarding from "@/app/components/dashboard/onboarding/OnBoarding";
+import { Account } from "@/app/lib/types";
+import { useDashboard } from "@/app/components/context/DashboardContext";
+import { useSearchParams } from "next/navigation";
+import { Dispatch, SetStateAction, Suspense } from "react";
+
+function OnboardingGate({ user, setUser, siteColor, setSiteColor }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>>, siteColor: string, setSiteColor: Dispatch<SetStateAction<string>> }) {
+
+    const searchParams = useSearchParams();
+    const onboarding = searchParams.get("onboarding") === "true";
+
+    if (!onboarding) return null;
+    if (localStorage.getItem(`onboarding_done_${user.id}`) === "true") return null;
+
+    return <OnBoarding user={user} setUser={setUser} siteColor={siteColor} setSiteColor={setSiteColor} />;
+
+}
+
+export default function DashboardContent() {
+
+    const { user, setUser, siteColor, setSiteColor } = useDashboard();
 
     return (
 
@@ -35,6 +54,12 @@ export default function DashboardContent({ user, siteColor }: { user: Account, s
                 </div>
 
             </div>
+
+            <Suspense fallback={null}>
+
+                <OnboardingGate user={user} setUser={setUser} siteColor={siteColor} setSiteColor={setSiteColor} />
+
+            </Suspense>
 
         </>
 

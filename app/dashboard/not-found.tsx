@@ -27,26 +27,13 @@ export default function NotFound() {
 
         <>
 
-            <div className={"flex flex-row"}>
+            <div className={"lg:p-8 p-4 pr-5 pl-5 mt-6"}>
 
-                <Sidebar user={user} open={open} setOpen={setOpen} />
-
-                <div className={`flex flex-col w-full`}>
-
-                    <Topbar text={"Page not found"} open={open} setOpen={setOpen} />
-
-                    <div className={"lg:p-8 p-4 pr-5 pl-5 mt-6"}>
-
-                        <h1 className={"lg:text-5xl text-4xl font-semibold"}>Page not <span className={`text-[#${getAccentColor(user)}]`}>found</span></h1>
-                        <p className={"text-white/70"}>This page does not exist, or is still under development. Check back soon!</p>
-
-                    </div>
-
-                </div>
+                <h1 className={"lg:text-5xl text-4xl font-semibold"}>Page not <span className={`text-[#${getAccentColor(user)}]`}>found</span></h1>
+                <p className={"text-white/70"}>This page does not exist, or is still under development. Check back soon!</p>
 
             </div>
 
-            <Loading seconds={1} />
 
         </>
 

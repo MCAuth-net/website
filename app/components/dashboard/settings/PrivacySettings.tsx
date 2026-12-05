@@ -1,3 +1,5 @@
+"use client"
+
 import SavingMenu from "@/app/components/saving/SavingMenu";
 import { Account } from "@/app/lib/types";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";

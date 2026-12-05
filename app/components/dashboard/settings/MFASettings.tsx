@@ -1,3 +1,5 @@
+"use client"
+
 import SavingMenu from "@/app/components/saving/SavingMenu";
 import toast from "react-hot-toast";
 import { Account } from "@/app/lib/types";

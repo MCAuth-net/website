@@ -31,3 +31,11 @@ export interface Session {
     last_use: number;
     country: string;
 }
+
+export type Service = {
+    id: number;
+    name: string;
+    description: string;
+    redirect_uris: string[];
+    owner: number;
+}

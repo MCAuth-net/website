@@ -6,8 +6,12 @@ import { getAccentColor } from "@/app/lib/settings";
 import { useEffect, useState } from "react";
 import { Dispatch, SetStateAction } from "react";
 import NewServiceMenu from "@/app/components/dashboard/services/NewServiceMenu";
+import {useDashboard} from "@/app/components/context/DashboardContext";
 
-export default function ServicesContent({ user, setUser }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>> }) {
+export default function ServicesContent() {
+
+
+    const { user, setUser, siteColor, setSiteColor } = useDashboard();
 
     const [minimalIcons, setMinimalIcons] = useState(false);
     const [hydrated, setHydrated] = useState(false);

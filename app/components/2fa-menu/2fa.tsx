@@ -1,9 +1,11 @@
+"use client"
+
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react";
 import { Account } from "@/app/lib/types";
 import { getAccentColor } from "@/app/lib/settings";
-import {auth2FAEmailEnd, auth2FAEmailStart, getUser} from "@/app/lib/calls";
+import { auth2FAEmailEnd, auth2FAEmailStart, getUser } from "@/app/lib/calls";
 
 export default function Menu2fa(
         {

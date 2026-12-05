@@ -1,4 +1,4 @@
-import type {Account, ServerResponse, Session} from "./types.ts";
+import type {Account, ServerResponse, Service, Session} from "./types.ts";
 
 export const requireUser = async () => {
 
@@ -912,5 +912,32 @@ export function getCountryName(code: string, locale: string = "en"): string | un
         return undefined;
 
     }
+
+}
+
+export async function getService(id: number): Promise<Service | null> {
+
+    if (process.env.NEXT_PUBLIC_PRODUCTION === "false") if (id === 1) return {
+        id: 1,
+        name: "Sample Service",
+        description: "This is a sample description ara ara",
+        owner: 1,
+        redirect_uris: ["https://mcauth.net/callback"]
+    };
+    else return null;
+
+    const res = await fetch(`https://api.mcauth.net/v1/client`, {
+        method: "GET",
+        credentials: "include",
+        headers: {
+            accept: "application/json",
+        },
+        cache: "no-store",
+        body: JSON.stringify({ id })
+    });
+
+    if (!res.ok) return null;
+
+    return await res.json() as Service;
 
 }
