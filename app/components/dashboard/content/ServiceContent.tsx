@@ -6,13 +6,19 @@ import { getService, requireUser } from "@/app/lib/calls";
 import { useRouter } from "next/navigation";
 import {getInitials} from "@/app/lib/settings";
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
+import toast from "react-hot-toast";
 
 export default function ServiceContent({ id }: { id: number }) {
 
     const router = useRouter();
 
     const [service, setService] = useState<Service | null>(null);
+
+    const [pfpFile, setPfpFile] = useState<File | null>(null);
+    const [pfpPreview, setPfpPreview] = useState<string | null>(null);
+
     const [name, setName] = useState("");
+    const [description, setDescription] = useState("");
 
     useEffect(() => {
 
@@ -35,6 +41,34 @@ export default function ServiceContent({ id }: { id: number }) {
 
     }, [service]);
 
+    const handlePfpChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+
+            toast.error("Please select an image file.");
+            return;
+
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+
+            toast.error("Image must be smaller than 2 MB.");
+            return;
+
+        }
+
+        if (pfpPreview) URL.revokeObjectURL(pfpPreview);
+
+        setPfpFile(file);
+        setPfpPreview(URL.createObjectURL(file));
+
+        e.target.value = "";
+
+    };
+
     if (!service) return null;
 
     return (
@@ -52,9 +86,26 @@ export default function ServiceContent({ id }: { id: number }) {
 
                         <p>Service icon</p>
 
-                        <div className={"relative flex flex-col items-center justify-center w-40 h-40 bg-[#1e1e1e] border border-[#ffffff22] rounded-md shadow-md overflow-hidden"}>
+                        <input
+                            id={"service-picture-upload"}
+                            type={"file"}
+                            accept={"image/*"}
+                            className={"hidden"}
+                            onChange={handlePfpChange}
+                        />
 
-                            <p className={"font-mono text-4xl select-none"}>{ getInitials(service.name) }</p>
+                        <label
+                            className={"relative flex flex-col items-center justify-center w-40 h-40 bg-[#1e1e1e] border border-[#ffffff22] rounded-md shadow-md overflow-hidden"}
+                            htmlFor={"service-picture-upload"}
+                        >
+
+                            {
+
+                                pfpPreview === null ? <p className={"font-mono text-4xl select-none"}>{ getInitials(service.name) }</p> :
+
+                                    <img src={pfpPreview} alt={"Service profile picture"} className={"select-none w-full h-full"} />
+
+                            }
 
                             <div className={"absolute flex flex-col items-center justify-center w-full h-full bg-black/50 cursor-pointer opacity-0 hover:opacity-100 duration-200"}>
 
@@ -62,7 +113,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
                             </div>
 
-                        </div>
+                        </label>
 
                         <div className={"text-[12px] text-white/50"}>
 
@@ -102,8 +153,8 @@ export default function ServiceContent({ id }: { id: number }) {
                             <textarea
                                 className={"input border !border-white/10 !active:border-white/30 resize-none min-h-30"}
                                 placeholder={""}
-                                value={name || ""}
-                                onChange={(e) => setName(e.target.value)}
+                                value={description || ""}
+                                onChange={(e) => setDescription(e.target.value)}
                             />
 
                         </div>

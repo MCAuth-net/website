@@ -53,7 +53,7 @@ export default function NewServiceMenu(
 
         }
 
-        // if (pfpPreview) URL.revokeObjectURL(pfpPreview);
+        if (pfpPreview) URL.revokeObjectURL(pfpPreview);
 
         setPfpFile(file);
         setPfpPreview(URL.createObjectURL(file));
