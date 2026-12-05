@@ -6,7 +6,6 @@ import Topbar from "@/app/components/dashboard/topbar/Topbar";
 import { Account } from "@/app/lib/types";
 import {Suspense, useEffect, useState} from "react";
 import {getUser, requireUser} from "@/app/lib/calls";
-import { usePathname } from "next/navigation";
 import { DashboardProvider } from "@/app/components/context/DashboardContext";
 import { getAccentColor } from "@/app/lib/settings";
 import RouteTopbar from "@/app/components/dashboard/topbar/RouteTopbar";
@@ -16,7 +15,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     const [user, setUser] = useState<Account | null>(null);
     const [siteColor, setSiteColor] = useState(getAccentColor(user));
     const [open, setOpen] = useState(false);
-    const pathname = usePathname();
 
     useEffect(() => {
 
