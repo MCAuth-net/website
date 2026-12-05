@@ -7,18 +7,25 @@ import { useRouter } from "next/navigation";
 import {getInitials} from "@/app/lib/settings";
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
+import SavingMenu from "@/app/components/saving/SavingMenu";
+import {useDashboard} from "@/app/components/context/DashboardContext";
 
 export default function ServiceContent({ id }: { id: number }) {
 
+    const { user, setUser, siteColor, setSiteColor } = useDashboard();
     const router = useRouter();
 
     const [service, setService] = useState<Service | null>(null);
+    const [saving, setSaving] = useState(false);
 
     const [pfpFile, setPfpFile] = useState<File | null>(null);
     const [pfpPreview, setPfpPreview] = useState<string | null>(null);
 
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
+
+    const [defaultName, setDefaultName] = useState("");
+    const [defaultDescription, setDefaultDescription] = useState("");
 
     useEffect(() => {
 
@@ -36,10 +43,25 @@ export default function ServiceContent({ id }: { id: number }) {
 
     useEffect(() => {
 
-        // eslint-disable-next-line react-hooks/set-state-in-effect
+        /* eslint-disable react-hooks/set-state-in-effect */
         setName(service ? service.name : "");
+        setDefaultName(service ? service.name : "");
+
+        setDescription(service ? service.description : "");
+        setDefaultDescription(service ? service.description : "");
+        /* eslint-enable react-hooks/set-state-in-effect */
 
     }, [service]);
+
+    useEffect(() => {
+
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setSaving(
+            name !== defaultName ||
+            description !== defaultDescription
+        );
+
+    }, [name, description, defaultName, description, defaultDescription]);
 
     const handlePfpChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 
@@ -69,6 +91,18 @@ export default function ServiceContent({ id }: { id: number }) {
 
     };
 
+    const handleReset = () => {
+
+
+
+    };
+
+    const handleSave = () => {
+
+
+
+    };
+
     if (!service) return null;
 
     return (
@@ -80,7 +114,7 @@ export default function ServiceContent({ id }: { id: number }) {
                 <h1 className={"lg:text-5xl text-4xl font-semibold"}>General information</h1>
                 <p className={"text-white/70"}>What should we call your creation? What icon should it represent? Tell us here!</p>
 
-                <div className={"flex flex-row gap-10 justify-between w-full mt-10"}>
+                <div className={"flex flex-row gap-10 justify-between w-full min-h-100 mt-10"}>
 
                     <div className={"flex flex-col gap-1"}>
 
@@ -144,7 +178,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
                             <div className={"flex flex-col"}>
 
-                                <p>Description</p>
+                                <p>Description (maximum 400 characters)</p>
 
                                 <p className={"text-sm text-white/75"}>Your description will appear on the authentication page.</p>
 
@@ -159,11 +193,41 @@ export default function ServiceContent({ id }: { id: number }) {
 
                         </div>
 
+                        <div className={"flex flex-col gap-1"}>
+
+                            <div className={"flex flex-col"}>
+
+                                <p>Authorization count</p>
+
+                                <p className={"text-sm text-white/75"}>This is an approximated number of users that have OAuth2 authorizations for your service. These numbers are updated every 6 hours.</p>
+
+                            </div>
+
+                            <p className={"flex flex-row gap-1 items-center mt-1"}><GoogleIcon icon={"person"} className={"select-none text-white/70"} /> 0 Individual Users</p>
+
+                        </div>
+
+                        <div className={"absolute bottom-2 right-10 flex flex-row gap-2 p-2 bg-[#c83030dd] hover:bg-[#c83030] rounded-md shadow-md duration-200 cursor-pointer"}>
+
+                            <GoogleIcon icon={"delete"} />
+
+                            <p>Delete Service</p>
+
+                        </div>
+
                     </div>
 
                 </div>
 
             </div>
+
+            <SavingMenu
+                user={user}
+                onReset={() => handleReset()}
+                onSave={() => handleSave()}
+                saving={saving}
+                setSaving={setSaving}
+            />
 
         </>
 
