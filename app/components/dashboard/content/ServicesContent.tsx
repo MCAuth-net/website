@@ -7,10 +7,11 @@ import { useEffect, useState } from "react";
 import { useDashboard } from "@/app/components/context/DashboardContext";
 import { Service } from "@/app/lib/types";
 import { listClients } from "@/app/lib/calls";
+import { useRouter } from "next/navigation";
 
 export default function ServicesContent() {
 
-
+    const router = useRouter();
     const { user, setUser, siteColor, setSiteColor } = useDashboard();
 
     const [newServiceOpen, setNewServiceOpen] = useState(false);
@@ -78,6 +79,11 @@ export default function ServicesContent() {
 
                             <div
                                 className={`relative group flex flex-row justify-between w-40 h-47.5 cursor-pointer hover:bg-[#262626] duration-200 rounded-xl bg-[#1a1a1a] border border-[#ffffff22] overflow-hidden`}
+                                onClick={() => {
+
+                                    router.replace(`/dashboard/services/${service.id}`)
+
+                                }}
                                 key={service.id}
                             >
 

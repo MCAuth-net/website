@@ -963,14 +963,47 @@ export function getCountryName(code: string, locale: string = "en"): string | un
 
 export async function getService(id: number): Promise<Service | null> {
 
-    if (process.env.NEXT_PUBLIC_PRODUCTION === "false") if (id === 1) return {
-        id: 1,
-        name: "Sample Service",
-        description: "This is a sample description ara ara",
-        owner: 1,
-        redirect_uris: ["https://mcauth.net/callback"]
-    };
-    else return null;
+    const services = [
+        {
+            id: 1,
+            name: "Sample Service",
+            description: "This is a sample description ara ara",
+            owner: 1,
+            redirect_uris: ["https://mcauth.net/callback"]
+        },
+        {
+            id: 2,
+            name: "Cool Minecraft Network",
+            description: "Single sign-on for the forums and the web store",
+            owner: 1,
+            redirect_uris: ["https://forums.coolmc.net/auth/callback", "https://store.coolmc.net/callback"]
+        },
+        {
+            id: 3,
+            name: "Realm Dashboard",
+            description: "Manage your realm from the browser",
+            owner: 1,
+            redirect_uris: ["http://localhost:3000/callback"]
+        },
+        {
+            id: 4,
+            name: "Speedrun Leaderboard",
+            description: "Verified Minecraft usernames for submitted runs",
+            owner: 1,
+            redirect_uris: ["https://speedrun.example.com/oauth/mcauth"]
+        },
+        {
+            id: 5,
+            name: "Unfinished Bot",
+            description: "",
+            owner: 1,
+            redirect_uris: []
+        }
+    ];
+
+    if (process.env.NEXT_PUBLIC_PRODUCTION === "false") {
+        return services.find((s) => s.id === id) ?? null;
+    }
 
     const res = await fetch(`https://api.mcauth.net/v1/client`, {
         method: "GET",
