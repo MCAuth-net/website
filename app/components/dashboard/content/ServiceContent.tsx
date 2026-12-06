@@ -90,8 +90,9 @@ export default function ServiceContent({ id }: { id: number }) {
         setDescription(service ? service.description : "");
         setDefaultDescription(service ? service.description : "");
 
-        const raw = sessionStorage.getItem(`${service.id}_secret_token`);
-        sessionStorage.remove(`${service.id}_secret_token`);
+        const key = `${service.id}_secret_token`;
+        const raw = sessionStorage.getItem(key);
+        sessionStorage.removeItem(key);
 
         if (raw) {
 
