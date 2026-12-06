@@ -317,7 +317,14 @@ export default function ServiceContent({ id }: { id: number }) {
 
                                     :
 
-                                    <div className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}>
+                                    <div
+                                        className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}
+                                        onClick={async () => {
+
+                                            await handleResetSecret();
+
+                                        }}
+                                    >
 
                                         <p className={"select-none"}>Reset token</p>
 
