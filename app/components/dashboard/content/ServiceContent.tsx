@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Account, Service } from "@/app/lib/types";
-import { getService, requireUser } from "@/app/lib/calls";
+import {getService, requireUser, updateClient} from "@/app/lib/calls";
 import { useRouter } from "next/navigation";
 import {getInitials} from "@/app/lib/settings";
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
@@ -93,13 +93,27 @@ export default function ServiceContent({ id }: { id: number }) {
 
     const handleReset = () => {
 
-
+        setName(defaultName || "");
+        setDescription(defaultDescription || "");
 
     };
 
-    const handleSave = () => {
+    const handleSave = async () => {
 
+        const updateRequest = await updateClient({ id: service?.id, name, description });
 
+        if (!updateRequest.success) {
+
+            toast.error(updateRequest.error || "Could not update service.");
+
+        } else {
+
+            toast.success("Updated successfully!");
+
+            setDefaultName(name);
+            setDefaultDescription(description);
+
+        }
 
     };
 

@@ -696,34 +696,6 @@ export async function readClient(id: string): Promise<ServerResponse> {
 
 }
 
-export async function createClient(body: Record<string, unknown>): Promise<ServerResponse> {
-
-    const res = await fetch("https://api.mcauth.net/v1/client", {
-        method: "POST",
-        credentials: "include",
-        headers: {
-            "Content-Type": "application/json",
-            accept: "application/json",
-        },
-        body: JSON.stringify(body),
-    });
-
-    try {
-
-        return await res.json();
-
-    } catch {
-
-        return {
-            success: false,
-            error: res.statusText,
-            sudo: false,
-        };
-
-    }
-
-}
-
 
 export async function createService(name: string, description: string = ""): Promise<CreateServiceResponse> {
 
