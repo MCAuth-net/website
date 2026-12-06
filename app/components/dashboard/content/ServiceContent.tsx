@@ -29,17 +29,41 @@ export default function ServiceContent({ id }: { id: number }) {
 
     useEffect(() => {
 
+        if (!user) return;
+
+        let cancelled = false;
+
         (async () => {
 
-            const freshService = await getService(Number(id));
+            try {
 
-            if (!freshService || freshService.owner !== user.id) router.replace("/dashboard/services");
+                const freshService = await getService(Number(id));
 
-            setService(freshService);
+                if (cancelled) return;
+
+                if (!freshService || String(freshService.owner) !== String(user.id)) {
+                    router.replace("/dashboard/services");
+                    return;
+                }
+
+                setService(freshService);
+
+            } catch (err) {
+
+                console.error("Failed to load service", err);
+                if (!cancelled) router.replace("/dashboard/services");
+
+            }
 
         })();
 
-    }, [])
+        return () => {
+
+            cancelled = true;
+
+        };
+
+    }, [id, user.id]);
 
     useEffect(() => {
 
