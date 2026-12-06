@@ -9,8 +9,11 @@ import { Suspense, useEffect, useState } from "react";
 import { requireUser } from "@/app/lib/calls";
 import { DashboardProvider } from "@/app/components/context/DashboardContext";
 import { getAccentColor } from "@/app/lib/settings";
+import { usePathname } from "next/navigation";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+
+    const pathname = usePathname();
 
     const [user, setUser] = useState<Account | null>(null);
     const [siteColor, setSiteColor] = useState(getAccentColor(null));
@@ -56,7 +59,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
             </div>
 
-            <Loading seconds={0.4} />
+            <Loading key={pathname} seconds={0.4} />
 
         </DashboardProvider>
 
