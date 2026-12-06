@@ -71,7 +71,7 @@ export default function ServicesContent() {
 
                 </div>
 
-                <div className={"flex flex-wrap items-start gap-3 mt-10 p-1 w-full"}>
+                <div className={"flex flex-wrap items-start justify-center md:justify-start gap-3 mt-10 p-1 w-full"}>
 
                     {
 
