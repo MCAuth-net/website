@@ -128,7 +128,7 @@ export default function ServiceContent({ id }: { id: number }) {
                 <h1 className={"lg:text-5xl text-4xl font-semibold"}>General information</h1>
                 <p className={"text-white/70"}>What should we call your creation? What icon should it represent? Tell us here!</p>
 
-                <div className={"flex flex-row gap-10 justify-between w-full min-h-100 mt-10"}>
+                <div className={"flex flex-col md:flex-row gap-10 justify-between w-full min-h-100 mt-10"}>
 
                     <div className={"flex flex-col gap-1"}>
 
@@ -221,7 +221,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
                         </div>
 
-                        <div className={"absolute bottom-2 right-10 flex flex-row gap-2 p-2 bg-[#c83030dd] hover:bg-[#c83030] rounded-md shadow-md duration-200 cursor-pointer"}>
+                        <div className={"absolute -bottom-10 right-10 flex flex-row gap-2 p-2 bg-[#c83030dd] hover:bg-[#c83030] rounded-md shadow-md duration-200 cursor-pointer"}>
 
                             <GoogleIcon icon={"delete"} />
 
