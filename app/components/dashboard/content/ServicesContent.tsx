@@ -40,8 +40,6 @@ export default function ServicesContent() {
 
     }, []);
 
-    if (!services) return null;
-
     return (
 
         <>
@@ -81,7 +79,7 @@ export default function ServicesContent() {
 
                     {
 
-                        services.map((service, index) => (
+                        services && services.map((service, index) => (
 
                             <div
                                 className={`relative group flex flex-row justify-between w-40 h-47.5 cursor-pointer hover:bg-[#262626] duration-200 rounded-xl bg-[#1a1a1a] border border-[#ffffff22] overflow-hidden`}
