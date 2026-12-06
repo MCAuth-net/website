@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Account, Service } from "@/app/lib/types";
-import {deleteClient, getService, requireUser, updateClient} from "@/app/lib/calls";
+import {deleteClient, getService, readClient, requireUser, updateClient} from "@/app/lib/calls";
 import { useRouter } from "next/navigation";
 import {getInitials} from "@/app/lib/settings";
 import GoogleIcon from "@/app/components/icons/GoogleIcon";

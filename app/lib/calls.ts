@@ -696,7 +696,6 @@ export async function readClient(id: string): Promise<ServerResponse> {
 
 }
 
-
 export async function createService(name: string, description: string = ""): Promise<CreateServiceResponse> {
 
     const res = await fetch("https://api.mcauth.net/v1/client", {
@@ -1017,10 +1016,7 @@ export async function getService(id: number): Promise<Service | null> {
         cache: "no-store",
     });
 
-    const clients = await res.json();
-    const service = clients.find((c: Session) => c.id === 1) ?? null;
-
-    return service;
+    return res.json();
 
 }
 
