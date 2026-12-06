@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Account, Service } from "@/app/lib/types";
 import {deleteClient, getService, readClient, requireUser, updateClient} from "@/app/lib/calls";
 import { useRouter } from "next/navigation";
-import {getInitials} from "@/app/lib/settings";
+import {getAccentColor, getInitials} from "@/app/lib/settings";
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
 import SavingMenu from "@/app/components/saving/SavingMenu";
@@ -230,7 +230,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
                     </div>
 
-                    <div className={"flex flex-col gap-2 w-full"}>
+                    <div className={"flex flex-col gap-3 w-full"}>
 
                         <div className={"flex flex-col gap-1"}>
 
@@ -269,6 +269,24 @@ export default function ServiceContent({ id }: { id: number }) {
 
                             <div className={"flex flex-col"}>
 
+                                <p>Token</p>
+
+                                <p className={"text-sm text-white/75"}>This is a super secret token, do not share it with anyone!</p>
+
+                            </div>
+
+                            <div className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}>
+
+                                <p className={"select-none"}>Reset token</p>
+
+                            </div>
+
+                        </div>
+
+                        <div className={"flex flex-col gap-1"}>
+
+                            <div className={"flex flex-col"}>
+
                                 <p>Authorization count</p>
 
                                 <p className={"text-sm text-white/75"}>This is an approximated number of users that have OAuth2 authorizations for your service. These numbers are updated every 6 hours.</p>
@@ -280,7 +298,7 @@ export default function ServiceContent({ id }: { id: number }) {
                         </div>
 
                         <div
-                            className={"absolute -bottom-10 right-10 flex flex-row gap-2 p-2 bg-[#c83030dd] hover:bg-[#c83030] rounded-md shadow-md duration-200 cursor-pointer"}
+                            className={"absolute -bottom-10 right-10 flex flex-row gap-2 p-2 bg-[#c83030dd] hover:bg-[#c83030] border border-[#ffffff22] rounded-md shadow-md duration-200 cursor-pointer"}
                             onClick={async () => {
 
                                 await handleDelete();
