@@ -4,7 +4,7 @@ import OnBoarding from "@/app/components/dashboard/onboarding/OnBoarding";
 import { Account } from "@/app/lib/types";
 import { useDashboard } from "@/app/components/context/DashboardContext";
 import { useSearchParams } from "next/navigation";
-import { Dispatch, SetStateAction, Suspense } from "react";
+import {Dispatch, SetStateAction, Suspense, useEffect} from "react";
 
 function OnboardingGate({ user, setUser, siteColor, setSiteColor }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>>, siteColor: string, setSiteColor: Dispatch<SetStateAction<string>> }) {
 
@@ -20,7 +20,13 @@ function OnboardingGate({ user, setUser, siteColor, setSiteColor }: { user: Acco
 
 export default function DashboardContent() {
 
-    const { user, setUser, siteColor, setSiteColor } = useDashboard();
+    const { user, setUser, siteColor, setSiteColor, setTopBar } = useDashboard();
+
+    useEffect(() => {
+
+        setTopBar("Dashboard");
+
+    }, [setTopBar]);
 
     return (
 

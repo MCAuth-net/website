@@ -1,11 +1,11 @@
 "use client"
 
 import SavingMenu from "@/app/components/saving/SavingMenu";
+import toast from "react-hot-toast";
+import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import { Account } from "@/app/lib/types";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { getAccentColor } from "@/app/lib/settings";
-import toast from "react-hot-toast";
-import GoogleIcon from "@/app/components/icons/GoogleIcon";
 
 export default function PrivacySettings({ user, setUser, open, saving, setSaving, siteColor = getAccentColor(user) }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>>, open: boolean, saving: boolean, setSaving: Dispatch<SetStateAction<boolean>>, siteColor: string }) {
 

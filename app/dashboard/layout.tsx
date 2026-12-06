@@ -15,6 +15,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     const [user, setUser] = useState<Account | null>(null);
     const [siteColor, setSiteColor] = useState(getAccentColor(user));
     const [open, setOpen] = useState(false);
+    const [topBar, setTopBar] = useState("Dashboard");
 
     useEffect(() => {
 
@@ -37,7 +38,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         <>
 
-            <DashboardProvider value={{ user, setUser, siteColor, setSiteColor }}>
+            <DashboardProvider value={{ user, setUser, siteColor, setSiteColor, setTopBar }}>
 
                 <div className={"flex flex-row"}>
 
@@ -45,9 +46,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
                     <div className={`flex flex-col w-full h-full`}>
 
-                        <Suspense fallback={<Topbar text="Dashboard" open={open} setOpen={setOpen} />}>
+                        <Suspense fallback={<Topbar text={topBar} open={open} setOpen={setOpen} />}>
 
-                            <RouteTopbar open={open} setOpen={setOpen} />
+                            <RouteTopbar open={open} setOpen={setOpen} topBar={topBar} />
 
                         </Suspense>
 

@@ -8,6 +8,7 @@ type DashboardContextType = {
     setUser: Dispatch<SetStateAction<Account | null>>;
     siteColor: string;
     setSiteColor: Dispatch<SetStateAction<string>>;
+    setTopBar: Dispatch<SetStateAction<string>>;
 };
 
 const DashboardContext = createContext<DashboardContextType | null>(null);

@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 
 export default function ServiceContent({ id }: { id: number }) {
 
-    const { user, setUser, siteColor, setSiteColor } = useDashboard();
+    const { user, setUser, siteColor, setSiteColor, setTopBar } = useDashboard();
     const router = useRouter();
 
     const [service, setService] = useState<Service | null>(null);
@@ -40,16 +40,6 @@ export default function ServiceContent({ id }: { id: number }) {
             try {
 
                 const freshService = await getService(Number(id));
-
-                console.log("DEBUG", {
-                    id,
-                    parsedId: Number(id),
-                    freshService,
-                    owner: freshService?.owner,
-                    ownerType: typeof freshService?.owner,
-                    userId: user?.id,
-                    userIdType: typeof user?.id,
-                });
 
                 if (cancelled) return;
 
@@ -90,6 +80,8 @@ export default function ServiceContent({ id }: { id: number }) {
         setDescription(service ? service.description : "");
         setDefaultDescription(service ? service.description : "");
 
+        setTopBar(`Edit ${service.name}`);
+
         const key = `${service.id}_secret_token`;
         const raw = sessionStorage.getItem(key);
         sessionStorage.removeItem(key);
@@ -103,7 +95,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
         /* eslint-enable react-hooks/set-state-in-effect */
 
-    }, [service]);
+    }, [service, setTopBar]);
 
     useEffect(() => {
 

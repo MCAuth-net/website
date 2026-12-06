@@ -6,17 +6,23 @@ import SettingsNavigation from "@/app/components/dashboard/settings/SettingsNavi
 import PrivacySettings from "@/app/components/dashboard/settings/PrivacySettings";
 import MFASettings from "@/app/components/dashboard/settings/MFASettings";
 import SessionsSettings from "@/app/components/dashboard/settings/SessionsSettings";
-import { useState } from "react";
+import {useEffect, useState} from "react";
 import { useDashboard } from "@/app/components/context/DashboardContext";
 
 export default function SettingsContent() {
 
-    const { user, setUser, siteColor, setSiteColor } = useDashboard();
-
-    if (!user) return null;
+    const { user, setUser, siteColor, setSiteColor, setTopBar } = useDashboard();
 
     const [id, setId] = useState(0);
     const [saving, setSaving] = useState(false);
+
+    useEffect(() => {
+
+        setTopBar("Settings");
+
+    }, [setTopBar]);
+
+    if (!user) return null;
 
     return (
 

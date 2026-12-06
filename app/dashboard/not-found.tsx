@@ -7,19 +7,17 @@ import { useEffect, useState } from "react";
 import { Account } from "@/app/lib/types";
 import { requireUser } from "@/app/lib/calls";
 import { getAccentColor } from "@/app/lib/settings";
+import {useDashboard} from "@/app/components/context/DashboardContext";
 
 export default function NotFound() {
 
-    const [user, setUser] = useState<Account | null>(null);
-    const [open, setOpen] = useState(false);
+    const { user, setUser, siteColor, setSiteColor, setTopBar } = useDashboard();
 
     useEffect(() => {
 
-        setOpen(localStorage.getItem("sidebar_open") === "true");
+        setTopBar("Not Found");
 
-        void requireUser().then(setUser);
-
-    }, [])
+    }, [setTopBar]);
 
     if (!user) return null;
 

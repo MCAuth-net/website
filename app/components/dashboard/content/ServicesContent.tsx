@@ -2,7 +2,7 @@
 
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import NewServiceMenu from "@/app/components/dashboard/services/NewServiceMenu";
-import {getAccentColor, getInitials} from "@/app/lib/settings";
+import { getAccentColor, getInitials } from "@/app/lib/settings";
 import { useEffect, useState } from "react";
 import { useDashboard } from "@/app/components/context/DashboardContext";
 import { Service } from "@/app/lib/types";
@@ -12,11 +12,17 @@ import { useRouter } from "next/navigation";
 export default function ServicesContent() {
 
     const router = useRouter();
-    const { user, setUser, siteColor, setSiteColor } = useDashboard();
+    const { user, setUser, siteColor, setSiteColor, setTopBar } = useDashboard();
 
     const [newServiceOpen, setNewServiceOpen] = useState(false);
     const [page, setPage] = useState(0);
     const [services, setServices] = useState<Service[]>();
+
+    useEffect(() => {
+
+        setTopBar("Services");
+
+    }, [setTopBar]);
 
     useEffect(() => {
 
