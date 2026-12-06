@@ -26,6 +26,7 @@ export default function ServiceContent({ id }: { id: number }) {
     const [description, setDescription] = useState("");
 
     const [token, setToken] = useState("");
+    const [copied, setCopied] = useState(false);
 
     const [defaultName, setDefaultName] = useState("");
     const [defaultDescription, setDefaultDescription] = useState("");
@@ -318,36 +319,72 @@ export default function ServiceContent({ id }: { id: number }) {
 
                         <div className={"flex flex-col gap-2"}>
 
-                            <div className={"flex flex-col"}>
+                            { token !== "" && <div className={"flex flex-col"}>
 
                                 <p>Token</p>
 
                                 <p className={"text-sm text-white/75"}>This is a super secret token, do not share it with anyone!</p>
 
-                            </div>
+                            </div> }
 
-                            {
+                            <div className={"flex flex-row items-center gap-2"}>
 
-                                token !== "" ?
+                                { token !== "" && <>
 
                                     <p className={"font-mono font-semibold"}>{ token }</p>
-
-                                    :
 
                                     <div
                                         className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}
                                         onClick={async () => {
 
-                                            await handleResetSecret();
+                                            if (copied) return;
+
+                                            await navigator.clipboard.writeText(token);
+                                            setCopied(true);
+                                            toast.success("Token copied successfully!");
+
+                                            setTimeout(() => {
+
+                                                setCopied(false);
+
+                                            }, 3000);
 
                                         }}
                                     >
 
-                                        <p className={"select-none"}>Reset token</p>
+                                        <p className={"select-none"}>{ !copied ? "Copy" : "Copied" }</p>
 
                                     </div>
 
-                            }
+                                    <div
+                                        className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}
+                                        onClick={() => {
+
+                                            setToken("");
+
+                                        }}
+                                    >
+
+                                        <p className={"select-none"}>Hide</p>
+
+                                    </div>
+
+                                </> }
+
+                                { token === "" && <div
+                                    className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}
+                                    onClick={async () => {
+
+                                        await handleResetSecret();
+
+                                    }}
+                                >
+
+                                    <p className={"select-none"}>Reset token</p>
+
+                                </div> }
+
+                            </div>
 
                         </div>
 
