@@ -7,3 +7,5 @@ export default async function Dashboard({ params }: { params: Promise<{ id: stri
     return <ServiceContent id={Number(id)} />;
 
 }
+
+export const instant = false

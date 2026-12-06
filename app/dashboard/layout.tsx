@@ -13,7 +13,7 @@ import { getAccentColor } from "@/app/lib/settings";
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
 
     const [user, setUser] = useState<Account | null>(null);
-    const [siteColor, setSiteColor] = useState(getAccentColor(user));
+    const [siteColor, setSiteColor] = useState(getAccentColor(null));
     const [open, setOpen] = useState(false);
     const [topBar, setTopBar] = useState("Dashboard");
 
@@ -30,39 +30,35 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         })();
 
-    }, [])
+    }, []);
 
     if (!user) return null;
 
     return (
 
-        <>
+        <DashboardProvider value={{ user, setUser, siteColor, setSiteColor, setTopBar }}>
 
-            <DashboardProvider value={{ user, setUser, siteColor, setSiteColor, setTopBar }}>
+            <div className="flex flex-row">
 
-                <div className={"flex flex-row"}>
+                {user && <Sidebar user={user} open={open} setOpen={setOpen} />}
 
-                    <Sidebar user={user} open={open} setOpen={setOpen} />
+                <div className="flex flex-col w-full h-full">
 
-                    <div className={`flex flex-col w-full h-full`}>
+                    <Suspense fallback={<Topbar text={topBar} open={open} setOpen={setOpen} />}>
 
-                        <Suspense fallback={<Topbar text={topBar} open={open} setOpen={setOpen} />}>
+                        <RouteTopbar open={open} setOpen={setOpen} topBar={topBar} />
 
-                            <RouteTopbar open={open} setOpen={setOpen} topBar={topBar} />
+                    </Suspense>
 
-                        </Suspense>
-
-                        { children }
-
-                    </div>
+                    {children}
 
                 </div>
 
-                <Loading seconds={0.4} />
+            </div>
 
-            </DashboardProvider>
+            <Loading seconds={0.4} />
 
-        </>
+        </DashboardProvider>
 
     )
 

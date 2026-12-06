@@ -1,5 +1,3 @@
-"use client"
-
 import ServicesContent from "@/app/components/dashboard/content/ServicesContent";
 
 export default function Dashboard() {
@@ -15,3 +13,5 @@ export default function Dashboard() {
     )
 
 }
+
+export const instant = false
