@@ -4,11 +4,12 @@ import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
 import SavingMenu from "@/app/components/saving/SavingMenu";
 import { useDashboard } from "@/app/components/context/DashboardContext";
-import {deleteClient, getService, updateClient, updateClientSecret} from "@/app/lib/calls";
+import {deleteClient, getService, getUser, updateClient, updateClientSecret} from "@/app/lib/calls";
 import { getAccentColor, getInitials } from "@/app/lib/settings";
 import { useRouter } from "next/navigation";
 import { Service } from "@/app/lib/types";
 import { useEffect, useState } from "react";
+import Menu2fa from "@/app/components/2fa-menu/2fa";
 
 export default function ServiceContent({ id }: { id: number }) {
 
@@ -28,6 +29,8 @@ export default function ServiceContent({ id }: { id: number }) {
 
     const [defaultName, setDefaultName] = useState("");
     const [defaultDescription, setDefaultDescription] = useState("");
+
+    const [sudoMenu, setSudoMenu] = useState(false);
 
     useEffect(() => {
 
@@ -163,6 +166,9 @@ export default function ServiceContent({ id }: { id: number }) {
 
     const handleDelete = async () => {
 
+        const isSudo = await MFACheck();
+        if (!isSudo) return false;
+
         const deleteRequest = await deleteClient({ id: service?.id });
 
         if (!deleteRequest.success) {
@@ -185,6 +191,9 @@ export default function ServiceContent({ id }: { id: number }) {
 
     const handleResetSecret = async () => {
 
+        const isSudo = await MFACheck();
+        if (!isSudo) return false;
+
         const resetRequest = await updateClientSecret({ id: service?.id });
 
         if (!resetRequest.success) {
@@ -200,6 +209,22 @@ export default function ServiceContent({ id }: { id: number }) {
         }
 
     }
+
+    const MFACheck = async (): Promise<boolean> => {
+
+        const currentUser = await getUser();
+
+        if (!currentUser) return false;
+        if (!user["2fa"].includes("email")) return true;
+        if (!user.email) return false;
+
+        if (currentUser.sudo) return true;
+
+        setSudoMenu(true);
+
+        return false;
+
+    };
 
     if (!service) return null;
 
@@ -368,6 +393,25 @@ export default function ServiceContent({ id }: { id: number }) {
                 saving={saving}
                 setSaving={setSaving}
             />
+
+            { sudoMenu && <Menu2fa user={user} setUser={setUser} siteColor={siteColor} onClose={() => {
+
+                setTimeout(() => {
+
+                    setSudoMenu(false);
+
+                }, 200);
+
+            }}
+            onSuccess={async () => {
+
+                setTimeout(() => {
+
+                    setSudoMenu(false);
+
+                }, 200);
+
+            }} /> }
 
         </>
 
