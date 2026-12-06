@@ -76,6 +76,8 @@ export default function NewServiceMenu(
 
             toast.success("Service created successfully!");
 
+            sessionStorage.setItem(`${createRequest.id}_secret_token`, JSON.stringify({ value: `${createRequest.secret}`, exp: Date.now() + 60_000 }));
+
             setTimeout(() => {
 
                 router.push(`/dashboard/services/${createRequest.id}`);

@@ -1,14 +1,14 @@
 "use client"
 
-import { useEffect, useState } from "react";
-import { Account, Service } from "@/app/lib/types";
-import {deleteClient, getService, readClient, requireUser, updateClient} from "@/app/lib/calls";
-import { useRouter } from "next/navigation";
-import {getAccentColor, getInitials} from "@/app/lib/settings";
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
 import SavingMenu from "@/app/components/saving/SavingMenu";
-import {useDashboard} from "@/app/components/context/DashboardContext";
+import { useDashboard } from "@/app/components/context/DashboardContext";
+import { deleteClient, getService, updateClient } from "@/app/lib/calls";
+import { getAccentColor, getInitials } from "@/app/lib/settings";
+import { useRouter } from "next/navigation";
+import { Service } from "@/app/lib/types";
+import { useEffect, useState } from "react";
 
 export default function ServiceContent({ id }: { id: number }) {
 
@@ -23,6 +23,8 @@ export default function ServiceContent({ id }: { id: number }) {
 
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
+
+    const [token, setToken] = useState("");
 
     const [defaultName, setDefaultName] = useState("");
     const [defaultDescription, setDefaultDescription] = useState("");
@@ -79,12 +81,24 @@ export default function ServiceContent({ id }: { id: number }) {
 
     useEffect(() => {
 
+        if (!service) return;
+
         /* eslint-disable react-hooks/set-state-in-effect */
         setName(service ? service.name : "");
         setDefaultName(service ? service.name : "");
 
         setDescription(service ? service.description : "");
         setDefaultDescription(service ? service.description : "");
+
+        const raw = sessionStorage.getItem(`${service.id}_secret_token`);
+        sessionStorage.remove(`${service.id}_secret_token`);
+
+        if (raw) {
+
+            setToken(raw);
+
+        }
+
         /* eslint-enable react-hooks/set-state-in-effect */
 
     }, [service]);
@@ -232,7 +246,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
                     <div className={"flex flex-col gap-3 w-full"}>
 
-                        <div className={"flex flex-col gap-1"}>
+                        <div className={"flex flex-col gap-2"}>
 
                             <p>Name</p>
 
@@ -246,7 +260,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
                         </div>
 
-                        <div className={"flex flex-col gap-1"}>
+                        <div className={"flex flex-col gap-2"}>
 
                             <div className={"flex flex-col"}>
 
@@ -265,7 +279,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
                         </div>
 
-                        <div className={"flex flex-col gap-1"}>
+                        <div className={"flex flex-col gap-2"}>
 
                             <div className={"flex flex-col"}>
 
@@ -275,15 +289,25 @@ export default function ServiceContent({ id }: { id: number }) {
 
                             </div>
 
-                            <div className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}>
+                            {
 
-                                <p className={"select-none"}>Reset token</p>
+                                token !== "" ?
 
-                            </div>
+                                    <p className={"font-mono font-semibold"}>{ token }</p>
+
+                                    :
+
+                                    <div className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}>
+
+                                        <p className={"select-none"}>Reset token</p>
+
+                                    </div>
+
+                            }
 
                         </div>
 
-                        <div className={"flex flex-col gap-1"}>
+                        <div className={"flex flex-col gap-2"}>
 
                             <div className={"flex flex-col"}>
 
