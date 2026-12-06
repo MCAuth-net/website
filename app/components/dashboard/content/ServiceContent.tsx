@@ -33,7 +33,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
             const freshService = await getService(Number(id));
 
-            if (!freshService) router.replace("/dashboard/services");
+            if (!freshService || freshService.owner !== user.id) router.replace("/dashboard/services");
 
             setService(freshService);
 
