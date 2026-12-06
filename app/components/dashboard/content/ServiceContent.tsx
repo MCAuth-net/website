@@ -149,7 +149,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
                             {
 
-                                pfpPreview === null ? <p className={"font-mono text-4xl select-none"}>{ getInitials(service.name) }</p> :
+                                pfpPreview === null ? <p className={"font-mono text-4xl select-none"}>{ getInitials(name) }</p> :
 
                                     <img src={pfpPreview} alt={"Service profile picture"} className={"select-none w-full h-full"} />
 
