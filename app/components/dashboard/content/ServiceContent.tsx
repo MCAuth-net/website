@@ -4,7 +4,7 @@ import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
 import SavingMenu from "@/app/components/saving/SavingMenu";
 import { useDashboard } from "@/app/components/context/DashboardContext";
-import { deleteClient, getService, updateClient } from "@/app/lib/calls";
+import {deleteClient, getService, updateClient, updateClientSecret} from "@/app/lib/calls";
 import { getAccentColor, getInitials } from "@/app/lib/settings";
 import { useRouter } from "next/navigation";
 import { Service } from "@/app/lib/types";
@@ -186,6 +186,24 @@ export default function ServiceContent({ id }: { id: number }) {
                 router.push("/dashboard/services");
 
             }, 2000);
+
+        }
+
+    }
+
+    const handleResetSecret = async () => {
+
+        const resetRequest = await updateClientSecret({ id: service?.id });
+
+        if (!resetRequest.success) {
+
+            toast.error(resetRequest.error || "Client reset failed.");
+
+        } else {
+
+            toast.success("Secret reset successfully!");
+
+            setToken(resetRequest.secret ? resetRequest.secret : "");
 
         }
 

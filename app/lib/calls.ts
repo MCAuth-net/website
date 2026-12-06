@@ -784,7 +784,7 @@ export async function deleteClient(body: Record<string, unknown>): Promise<Serve
 
 }
 
-export async function updateClientSecret(body: Record<string, unknown>): Promise<ServerResponse> {
+export async function updateClientSecret(body: Record<string, unknown>): Promise<ServerResponse & { secret?: string }> {
 
     const res = await fetch("https://api.mcauth.net/v1/client", {
         method: "PUT",
@@ -796,9 +796,18 @@ export async function updateClientSecret(body: Record<string, unknown>): Promise
         body: JSON.stringify(body),
     });
 
+    const text = await res.text();
+
+    if (res.ok) return {
+        success: true,
+        error: "",
+        sudo: false,
+        secret: text,
+    };
+
     try {
 
-        return await res.json();
+        return JSON.parse(text);
 
     } catch {
 
