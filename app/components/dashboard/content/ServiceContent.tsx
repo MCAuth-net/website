@@ -39,6 +39,16 @@ export default function ServiceContent({ id }: { id: number }) {
 
                 const freshService = await getService(Number(id));
 
+                console.log("DEBUG", {
+                    id,
+                    parsedId: Number(id),
+                    freshService,
+                    owner: freshService?.owner,
+                    ownerType: typeof freshService?.owner,
+                    userId: user?.id,
+                    userIdType: typeof user?.id,
+                });
+
                 if (cancelled) return;
 
                 if (!freshService || String(freshService.owner) !== String(user.id)) {
