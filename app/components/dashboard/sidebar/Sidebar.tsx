@@ -22,6 +22,15 @@ export default function Sidebar({ user, open, setOpen }: { user: Account, open: 
 
         <>
 
+            <div
+                className={`block md:hidden fixed top-0 left-0 w-screen h-screen bg-black/50 z-100 cursor-pointer ${open ? "opacity-100" : "opacity-0 pointer-events-none"} transition-[opacity,h] duration-200 z-99`}
+                onClick={() => {
+
+                    setOpen(false);
+
+                }}
+            ></div>
+
             <div className={`fixed lg:relative flex flex-col h-dvh bg-[#111111] ${open ? "w-60 left-0" : "w-15 lg:left-0 -left-15"} border-r border-[#1a1a1a] transition-[width,left] duration-300 ease-out overflow-clip lg:z-1 z-100`}>
 
                 <div className={`flex flex-row w-full h-15 items-center ${open ? "p-3 pb-0 pt-0" : "p-2.5 pb-0 pt-0"}`}>
