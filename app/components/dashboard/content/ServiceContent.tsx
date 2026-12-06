@@ -96,7 +96,8 @@ export default function ServiceContent({ id }: { id: number }) {
 
         if (raw) {
 
-            setToken(raw);
+            const { value, exp } = JSON.parse(raw);
+            setToken(value);
 
         }
 
