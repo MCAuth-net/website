@@ -53,7 +53,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
                 if (!freshService || String(freshService.owner) !== String(user.id)) {
 
-                    // router.replace("/dashboard/services");
+                    router.replace("/dashboard/services");
                     return;
 
                 }
