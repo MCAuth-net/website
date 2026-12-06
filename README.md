@@ -16,7 +16,7 @@ Wow! It's really convenient that you asked that! MCAuth is basically a project t
 Nope! It's still under **heavy** development. As of writing this, only a handful of pages work.
 
 ## What works currently then?
-Currently, logging in/registration **via a Minecraft account** works, and most of the account settings work as well (for like 90% of the ones that don't work yet, I'm waiting for the api dev to add the endpoints/functionality. The code is basically done).
+Currently, registration through a Minecraft account, and logging in with set credentials work, onboarding works (with some bugs I discovered last-minute, but it's probably fixed by the time you read this), almost all account settings work and the services page works partially, but I choose to not make it publicly accessible yet, so people don't get confused why it doesn't work.
 
 ## How can I register?
 You can register by joining our **authentication server in Minecraft**. You need to navigate to our [Login Page](https://mcauth.net/auth), and click the "Log in with Minecraft" button.
