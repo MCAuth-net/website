@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Account, Service } from "@/app/lib/types";
-import {getService, requireUser, updateClient} from "@/app/lib/calls";
+import {deleteClient, getService, requireUser, updateClient} from "@/app/lib/calls";
 import { useRouter } from "next/navigation";
 import {getInitials} from "@/app/lib/settings";
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
@@ -117,6 +117,28 @@ export default function ServiceContent({ id }: { id: number }) {
 
     };
 
+    const handleDelete = async () => {
+
+        const deleteRequest = await deleteClient({ id: service?.id });
+
+        if (!deleteRequest.success) {
+
+            toast.error(deleteRequest.error || "Deletion failed.");
+
+        } else {
+
+            toast.success("Service deleted successfully!");
+
+            setTimeout(() => {
+
+                router.push("/dashboard/services");
+
+            }, 2000);
+
+        }
+
+    }
+
     if (!service) return null;
 
     return (
@@ -221,7 +243,14 @@ export default function ServiceContent({ id }: { id: number }) {
 
                         </div>
 
-                        <div className={"absolute -bottom-10 right-10 flex flex-row gap-2 p-2 bg-[#c83030dd] hover:bg-[#c83030] rounded-md shadow-md duration-200 cursor-pointer"}>
+                        <div
+                            className={"absolute -bottom-10 right-10 flex flex-row gap-2 p-2 bg-[#c83030dd] hover:bg-[#c83030] rounded-md shadow-md duration-200 cursor-pointer"}
+                            onClick={async () => {
+
+                                await handleDelete();
+
+                            }}
+                        >
 
                             <GoogleIcon icon={"delete"} />
 
