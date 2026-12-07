@@ -1,7 +1,6 @@
 "use client"
 
 import Sidebar from "@/app/components/dashboard/sidebar/Sidebar";
-import Loading from "@/app/components/loading/Loading";
 import Topbar from "@/app/components/dashboard/topbar/Topbar";
 import RouteTopbar from "@/app/components/dashboard/topbar/RouteTopbar";
 import { Account } from "@/app/lib/types";
@@ -9,12 +8,9 @@ import { Suspense, useEffect, useState } from "react";
 import { requireUser } from "@/app/lib/calls";
 import { DashboardProvider } from "@/app/components/context/DashboardContext";
 import { getAccentColor } from "@/app/lib/settings";
-import { usePathname } from "next/navigation";
 import RouteLoading from "@/app/components/loading/RouteLoading";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-
-    const pathname = usePathname();
 
     const [user, setUser] = useState<Account | null>(null);
     const [siteColor, setSiteColor] = useState(getAccentColor(null));
