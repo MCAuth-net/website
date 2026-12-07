@@ -10,6 +10,7 @@ import { requireUser } from "@/app/lib/calls";
 import { DashboardProvider } from "@/app/components/context/DashboardContext";
 import { getAccentColor } from "@/app/lib/settings";
 import { usePathname } from "next/navigation";
+import RouteLoading from "@/app/components/loading/RouteLoading";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
 
@@ -59,7 +60,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
             </div>
 
-            <Loading key={pathname} seconds={0.4} />
+            <Suspense fallback={null}>
+
+                <RouteLoading seconds={0.4} />
+
+            </Suspense>
 
         </DashboardProvider>
 
