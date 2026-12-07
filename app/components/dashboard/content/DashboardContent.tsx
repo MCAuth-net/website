@@ -3,16 +3,28 @@
 import OnBoarding from "@/app/components/dashboard/onboarding/OnBoarding";
 import { Account } from "@/app/lib/types";
 import { useDashboard } from "@/app/components/context/DashboardContext";
-import { useSearchParams } from "next/navigation";
-import { Dispatch, SetStateAction, Suspense, useEffect } from "react";
+import { Dispatch, SetStateAction, Suspense, useEffect, useState } from "react";
 
 function OnboardingGate({ user, setUser, siteColor, setSiteColor }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>>, siteColor: string, setSiteColor: Dispatch<SetStateAction<string>> }) {
 
-    const searchParams = useSearchParams();
-    const onboarding = searchParams.get("onboarding") === "true";
+    const [show, setShow] = useState(false);
 
-    if (!onboarding) return null;
-    if (localStorage.getItem(`onboarding_done_${user.id}`) === "true") return null;
+    useEffect(() => {
+
+        const done = localStorage.getItem(`onboarding_done_${user.id}`) === "true";
+        const pending = localStorage.getItem(`onboarding_${user.id}`);
+
+        if (!done && pending) {
+
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setShow(true);
+            localStorage.removeItem(`onboarding_${user.id}`);
+
+        }
+
+    }, [user.id]);
+
+    if (!show) return null;
 
     return <OnBoarding user={user} setUser={setUser} siteColor={siteColor} setSiteColor={setSiteColor} />;
 

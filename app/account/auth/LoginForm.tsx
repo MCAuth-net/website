@@ -5,8 +5,11 @@ import Menu2fa from "@/app/components/2fa-menu/2fa";
 import { useState } from "react";
 import { getIfUser, login, logout, requireUser } from "@/app/lib/calls";
 import { Account } from "@/app/lib/types";
+import {useRouter} from "next/navigation";
 
 export default function LoginForm() {
+
+    const router = useRouter();
 
     const [pending, setPending] = useState(false);
     const [email, setEmail] = useState("");
@@ -39,8 +42,13 @@ export default function LoginForm() {
 
             setTimeout(() => {
 
-                if (freshUser?.pfp || freshUser?.display_name || freshUser?.email || freshUser?.password) window.location.href = "/dashboard";
-                window.location.href = "/dashboard?onboarding=true";
+                if (!freshUser?.pfp && !freshUser?.display_name && !freshUser?.email && !freshUser?.password) {
+
+                    localStorage.setItem(`onboarding_${freshUser?.id}`, "true");
+
+                }
+
+                router.push("/dashboard");
 
             }, 3000);
 
