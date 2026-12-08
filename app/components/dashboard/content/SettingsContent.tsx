@@ -3,7 +3,7 @@
 import GeneralSettings from "../settings/GeneralSettings";
 import AppearanceSettings from "@/app/components/dashboard/settings/AppearanceSettings";
 import SettingsNavigation from "@/app/components/dashboard/settings/SettingsNavigation";
-import PrivacySettings from "@/app/components/dashboard/settings/PrivacySettings";
+import StandingSettings from "@/app/components/dashboard/settings/StandingSettings";
 import MFASettings from "@/app/components/dashboard/settings/MFASettings";
 import SessionsSettings from "@/app/components/dashboard/settings/SessionsSettings";
 import {useEffect, useState} from "react";
@@ -59,7 +59,7 @@ export default function SettingsContent() {
 
                         <SettingsNavigation user={user} icon={"palette"} id={id} setId={setId} text={"Appearance"} this_element={1} saving={saving} siteColor={siteColor} />
 
-                        <SettingsNavigation user={user} icon={"visibility_off"} id={id} setId={setId} text={"Privacy"} this_element={2} saving={saving} siteColor={siteColor} />
+                        <SettingsNavigation user={user} icon={"check_circle"} id={id} setId={setId} text={"Standing"} this_element={2} saving={saving} siteColor={siteColor} />
 
                     </div>
 
@@ -79,7 +79,7 @@ export default function SettingsContent() {
 
                     <GeneralSettings user={user} setUser={setUser} open={id === 0} saving={saving} setSaving={setSaving} siteColor={siteColor} />
                     <AppearanceSettings user={user} setUser={setUser} open={id === 1} saving={saving} setSaving={setSaving} siteColor={siteColor} setSiteColor={setSiteColor} />
-                    <PrivacySettings user={user} setUser={setUser} open={id === 2} saving={saving} setSaving={setSaving} siteColor={siteColor} />
+                    <StandingSettings user={user} setUser={setUser} open={id === 2} saving={saving} setSaving={setSaving} siteColor={siteColor} />
                     <MFASettings user={user} setUser={setUser} open={id === 3} saving={saving} setSaving={setSaving} siteColor={siteColor} />
                     <SessionsSettings user={user} setUser={setUser} open={id === 4} saving={saving} setSaving={setSaving} siteColor={siteColor} />
 

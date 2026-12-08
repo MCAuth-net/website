@@ -156,7 +156,7 @@ export default function DashboardContent() {
                             <div className={"flex flex-col gap-0"}>
 
                                 <p>{ score < 7 ? "Your account is not complete!" : "Your account is in good shape!" }</p>
-                                { score < 7 && <p>Fix it with <a className={`text-[#${borderColor}] hover:underline`} href={"/dashvoard/settings#instructions"}>these instructions</a>.</p> }
+                                { score < 7 && <p>See you account standing <a className={`text-[#${borderColor}] hover:underline`} href={"/dashvoard/settings/instructions"}>here</a>.</p> }
 
                             </div>
 
