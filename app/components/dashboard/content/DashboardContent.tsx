@@ -35,12 +35,7 @@ export default function DashboardContent() {
 
     const { user, setUser, siteColor, setSiteColor, setTopBar } = useDashboard();
 
-    const score =
-        (user.email ? 3.3 : 0) +
-        (user.password ? 3.3 : 0) +
-        (user["2fa"] ? 3.4 : 0);
-
-    const borderColor = score < 4 ? "c83030" : score < 7 ? "f0c020" : "3c8527";
+    const standing: number = 1;
 
     useEffect(() => {
 
@@ -142,21 +137,23 @@ export default function DashboardContent() {
 
                         <div
                             className={`flex flex-col items-center justify-center w-22 h-22 bg-[#202020] border-5 rounded-full shadow-md`}
-                            style={{ borderColor: `#${borderColor}` }}
+                            style={{ borderColor: `#${standing === 0 ? "f0c020" : standing === 1 ? "3c8527" : standing === 2 ? "f0c020" : standing === 3 ? "c83030" : standing === 4 ? "c83030" : ""}` }}
                         >
 
-                            <p className={"font-bold text-2xl"}>{ score }/10</p>
+                            <GoogleIcon
+                                icon={ standing === 0 ? "star" : standing === 1 ? "thumb_up" : standing === 2 ? "error" : standing === 3 ? "do_not_disturb_on" : standing === 4 ? "cancel" : "" }
+                                className={`select-none scale-200 text-[#${standing === 0 ? "f0c020" : standing === 1 ? "3c8527" : standing === 2 ? "f0c020" : standing === 3 ? "c83030" : standing === 4 ? "c83030" : ""}]`}
+                            />
 
                         </div>
 
                         <div className={"flex flex-col gap-1"}>
 
-                            <h1 className={"font-semibold text-2xl"}>Account</h1>
+                            <h1 className={"font-semibold text-2xl"}>Account standing</h1>
 
                             <div className={"flex flex-col gap-0"}>
 
-                                <p>{ score < 7 ? "Your account is not complete!" : "Your account is in good shape!" }</p>
-                                { score < 7 && <p>See you account standing <a className={`text-[#${borderColor}] hover:underline`} href={"/dashvoard/settings/instructions"}>here</a>.</p> }
+                                { standing !== null && <p>See you account standing <a className={`text-[#${standing === 0 ? "f0c020" : standing === 1 ? "3c8527" : standing === 2 ? "f0c020" : standing === 3 ? "c83030" : standing === 4 ? "c83030" : ""}] hover:underline`} href={"/dashvoard/settings/instructions"}>here</a>.</p> }
 
                             </div>
 
