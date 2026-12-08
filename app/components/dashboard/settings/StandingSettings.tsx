@@ -2,12 +2,12 @@
 
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import { Account } from "@/app/lib/types";
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction } from "react";
 import { getAccentColor } from "@/app/lib/settings";
 
 export default function StandingSettings({ user, setUser, open, saving, setSaving, siteColor = getAccentColor(user) }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>>, open: boolean, saving: boolean, setSaving: Dispatch<SetStateAction<boolean>>, siteColor: string }) {
 
-    const standing: number = 0;
+    const standing: number = 1;
 
     return (
 
@@ -111,6 +111,71 @@ export default function StandingSettings({ user, setUser, open, saving, setSavin
                         </div>
 
                     </div>
+
+                    { standing === 0 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-30 p-3 pb-6 bg-[#f0c02044] border border-[#ffffff22] rounded-xl shadow-md`}>
+
+                        <p className={"font-semibold"}>Your account is in perfect condition!</p>
+                        <p>Only reputable people get this role, who meaningfully impacted the community! Thank you for helping improve MCAuth!</p>
+
+                        <div className={"absolute bottom-1 right-2"}>
+
+                            <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
+
+                        </div>
+
+                    </div> }
+
+                    { standing === 1 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-30 p-3 pb-6 bg-[#3c852744] border border-[#ffffff22] rounded-xl shadow-md`}>
+
+                        <p className={"font-semibold"}>Your account is in good condition!</p>
+                        <p>Your account hasn&#39;t been involved in any drama recently. This is the role that people get by default.</p>
+
+                        <div className={"absolute bottom-1 right-2"}>
+
+                            <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
+
+                        </div>
+
+                    </div> }
+
+                    { standing === 2 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-30 p-3 pb-6 bg-[#f0c02044] border border-[#ffffff22] rounded-xl shadow-md`}>
+
+                        <p className={"font-semibold"}>Your account is limited!</p>
+                        <p>Your account has been limited by staff! This limit will go away, but you are not allowed to create any services.</p>
+
+                        <div className={"absolute bottom-1 right-2"}>
+
+                            <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
+
+                        </div>
+
+                    </div> }
+
+                    { standing === 3 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-30 p-3 pb-6 bg-[#c8303044] border border-[#ffffff22] rounded-xl shadow-md`}>
+
+                        <p className={"font-semibold"}>Your account is restricted!</p>
+                        <p>You won&#39;t be able to create any services, or authenticate to any service while you are restricted.</p>
+
+                        <div className={"absolute bottom-1 right-2"}>
+
+                            <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
+
+                        </div>
+
+                    </div> }
+
+                    { standing === 4 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-30 p-3 pb-6 bg-[#c8303044] border border-[#ffffff22] rounded-xl shadow-md`}>
+
+                        <p className={"font-semibold"}>Your account has been suspended.</p>
+                        <p>Your account has been permanently suspended by staff. You won&#39;t be able to create services, or authenticate with services.</p>
+
+                        <div className={"absolute bottom-1 right-2"}>
+
+                            <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
+
+                        </div>
+
+                    </div> }
 
                 </div>
 
