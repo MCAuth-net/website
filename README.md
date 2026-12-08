@@ -12,6 +12,9 @@
 ## What is MCAuth?
 Wow! It's really convenient that you asked that! MCAuth is basically a project that helps developers authenticate their users' minecraft accounts, without hosting their own server for that.
 
+## Why do/did I make this?
+Authenticating your users' Minecraft account is annoying, and expensive. You have to host a Minecraft server, code a plugin for it that manages authentication, and it shouldn't this be hard. That's why MCAuth exists! MCAuth lets you as a developer/server owner create a service, and use our servers to authenticate your users, for free!
+
 ## Does the project work?
 Nope! It's still under **heavy** development. As of writing this, only a handful of pages work.
 
