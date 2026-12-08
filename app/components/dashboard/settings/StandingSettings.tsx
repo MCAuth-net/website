@@ -1,14 +1,13 @@
 "use client"
 
-import SavingMenu from "@/app/components/saving/SavingMenu";
-import toast from "react-hot-toast";
 import GoogleIcon from "@/app/components/icons/GoogleIcon";
 import { Account } from "@/app/lib/types";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { getAccentColor } from "@/app/lib/settings";
-import Tooltip from "@/app/components/tooltip/Tooltip";
 
 export default function StandingSettings({ user, setUser, open, saving, setSaving, siteColor = getAccentColor(user) }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>>, open: boolean, saving: boolean, setSaving: Dispatch<SetStateAction<boolean>>, siteColor: string }) {
+
+    const standing: number = 0;
 
     return (
 
@@ -27,9 +26,9 @@ export default function StandingSettings({ user, setUser, open, saving, setSavin
 
                     <div className={"flex flex-col md:flex-row items-center justify-center p-3"}>
 
-                        <div className={"relative flex flex-col items-center justify-center w-25 h-25 bg-[#202020] border-5 border-[#2e2e2e] rounded-full shadow-md"}>
+                        <div className={`relative flex flex-col items-center justify-center w-25 h-25 bg-[#202020] border-5 border-[#${standing === 0 ? "f0c020" : "2e2e2e"}] rounded-full shadow-md`}>
 
-                            <GoogleIcon icon={"star"} className={"select-none scale-200 text-[#3e3e3e]"} />
+                            <GoogleIcon icon={"star"} className={`select-none scale-200 text-[#${standing === 0 ? "f0c020" : "3e3e3e"}]`} />
 
                             <div className={"absolute left-30 md:left-[50%] md:translate-x-[-50%] md:-bottom-10"}>
 
@@ -45,9 +44,9 @@ export default function StandingSettings({ user, setUser, open, saving, setSavin
 
                         </div>
 
-                        <div className={"relative flex flex-col items-center justify-center w-25 h-25 bg-[#202020] border-5 border-[#3c8527] rounded-full shadow-md"}>
+                        <div className={`relative flex flex-col items-center justify-center w-25 h-25 bg-[#202020] border-5 border-[#${standing === 1 ? "3c8527" : "2e2e2e"}] rounded-full shadow-md`}>
 
-                            <GoogleIcon icon={"thumb_up"} className={"select-none scale-200 text-[#3c8527]"} />
+                            <GoogleIcon icon={"thumb_up"} className={`select-none scale-200 text-[#${standing === 1 ? "3c8527" : "3e3e3e"}]`} />
 
                             <div className={"absolute left-30 md:left-[50%] md:translate-x-[-50%] md:-bottom-10"}>
 
@@ -63,9 +62,9 @@ export default function StandingSettings({ user, setUser, open, saving, setSavin
 
                         </div>
 
-                        <div className={"relative flex flex-col items-center justify-center w-25 h-25 bg-[#202020] border-5 border-[#2e2e2e] rounded-full shadow-md"}>
+                        <div className={`relative flex flex-col items-center justify-center w-25 h-25 bg-[#202020] border-5 border-[#${standing === 2 ? "f0c020" : "2e2e2e"}] rounded-full shadow-md`}>
 
-                            <GoogleIcon icon={"error"} className={"select-none scale-200 text-[#3e3e3e]"} />
+                            <GoogleIcon icon={"error"} className={`select-none scale-200 text-[#${standing === 2 ? "f0c020" : "3e3e3e"}]`} />
 
                             <div className={"absolute left-30 md:left-[50%] md:translate-x-[-50%] md:-bottom-10"}>
 
@@ -81,9 +80,9 @@ export default function StandingSettings({ user, setUser, open, saving, setSavin
 
                         </div>
 
-                        <div className={"relative flex flex-col items-center justify-center w-25 h-25 bg-[#202020] border-5 border-[#2e2e2e] rounded-full shadow-md"}>
+                        <div className={`relative flex flex-col items-center justify-center w-25 h-25 bg-[#202020] border-5 border-[#${standing === 3 ? "c83030" : "2e2e2e"}] rounded-full shadow-md`}>
 
-                            <GoogleIcon icon={"do_not_disturb_on"} className={"select-none scale-200 text-[#3e3e3e]"} />
+                            <GoogleIcon icon={"do_not_disturb_on"} className={`select-none scale-200 text-[#${standing === 3 ? "c83030" : "3e3e3e"}]`} />
 
                             <div className={"absolute left-30 md:left-[50%] md:translate-x-[-50%] md:-bottom-10"}>
 
@@ -99,9 +98,9 @@ export default function StandingSettings({ user, setUser, open, saving, setSavin
 
                         </div>
 
-                        <div className={"relative flex flex-col items-center justify-center w-25 h-25 bg-[#202020] border-5 border-[#2e2e2e] rounded-full shadow-md"}>
+                        <div className={`relative flex flex-col items-center justify-center w-25 h-25 bg-[#202020] border-5 border-[#${standing === 4 ? "c83030" : "2e2e2e"}] rounded-full shadow-md`}>
 
-                            <GoogleIcon icon={"cancel"} className={"select-none scale-200 text-[#3e3e3e]"} />
+                            <GoogleIcon icon={"cancel"} className={`select-none scale-200 text-[#${standing === 4 ? "c83030" : "3e3e3e"}]`} />
 
                             <div className={"absolute left-30 md:left-[50%] md:translate-x-[-50%] md:-bottom-10"}>
 
