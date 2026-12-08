@@ -8,6 +8,7 @@ import {useEffect, useState} from "react";
 import { Account } from "@/app/lib/types";
 import { getIfUser } from "@/app/lib/calls";
 import FAQElement from "@/app/components/faq-element/FAQElement";
+import Footer from "@/app/components/footer/Footer";
 
 export default function Home() {
 

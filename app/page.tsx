@@ -7,6 +7,7 @@ import { getAccentColor } from "@/app/lib/settings";
 import {useEffect, useState} from "react";
 import { Account } from "@/app/lib/types";
 import { getIfUser } from "@/app/lib/calls";
+import Footer from "@/app/components/footer/Footer";
 
 export default function Home() {
 
@@ -22,7 +23,7 @@ export default function Home() {
 
       <>
 
-          <div className={"mt-0 m-auto max-w-375 w-screen md:p-1 p-5"}>
+          <div className={"mt-0 m-auto max-w-375 w-screen md:p-0 p-5"}>
 
               <NavBar />
 
@@ -112,6 +113,8 @@ export default function Home() {
                   </div>
 
               </div>
+
+              <Footer />
 
           </div>
 
