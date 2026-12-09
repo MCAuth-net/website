@@ -382,7 +382,7 @@ export default function ServiceContent({ id }: { id: number }) {
                         </div>
 
                         <div
-                            className={"absolute -bottom-10 right-10 flex flex-row gap-2 p-2 bg-[#c83030dd] hover:bg-[#c83030] border border-[#ffffff22] rounded-md shadow-md duration-200 cursor-pointer"}
+                            className={"absolute -bottom-10 right-10 flex flex-row gap-2 p-2 bg-[#c83030dd] hover:bg-[#c83030] border border-[#ffffff22] rounded-md shadow-md duration-200 cursor-pointer select-none"}
                             onClick={() => {
 
                                 setDeleteOpen(true);
