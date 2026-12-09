@@ -1,7 +1,7 @@
 "use client"
 
-import NavBar from "@/app/components/navbar/NavBar";
-import Loading from "@/app/components/loading/Loading";
+import NavBar from "@/components/navbar/NavBar";
+import Loading from "@/components/loading/Loading";
 
 export default function NotFound() {
 

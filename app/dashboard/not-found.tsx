@@ -1,13 +1,13 @@
 "use client"
 
-import Sidebar from "@/app/components/dashboard/sidebar/Sidebar";
-import Topbar from "@/app/components/dashboard/topbar/Topbar";
-import Loading from "@/app/components/loading/Loading";
+import Sidebar from "@/components/dashboard/sidebar/Sidebar";
+import Topbar from "@/components/dashboard/topbar/Topbar";
+import Loading from "@/components/loading/Loading";
 import { useEffect, useState } from "react";
-import { Account } from "@/app/lib/types";
-import { requireUser } from "@/app/lib/calls";
-import { getAccentColor } from "@/app/lib/settings";
-import {useDashboard} from "@/app/components/context/DashboardContext";
+import { Account } from "@/lib/types";
+import { requireUser } from "@/lib/calls";
+import { getAccentColor } from "@/lib/settings";
+import {useDashboard} from "@/components/context/DashboardContext";
 
 export default function NotFound() {
 

@@ -1,11 +1,11 @@
 "use client"
 
-import NavBar from "@/app/components/navbar/NavBar";
-import Loading from "@/app/components/loading/Loading";
-import ServerSection from "@/app/components/server-section/ServerSection";
+import NavBar from "@/components/navbar/NavBar";
+import Loading from "@/components/loading/Loading";
+import ServerSection from "@/components/server-section/ServerSection";
 import LoginForm from "@/app/account/auth/LoginForm";
 import { useEffect } from "react";
-import { requireNoUser } from "@/app/lib/calls";
+import { requireNoUser } from "@/lib/calls";
 import "./auth.css";
 
 export default function Page() {

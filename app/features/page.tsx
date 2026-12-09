@@ -1,14 +1,14 @@
 "use client"
 
-import NavBar from "@/app/components/navbar/NavBar";
+import NavBar from "@/components/navbar/NavBar";
 import Link from "next/link";
-import Loading from "@/app/components/loading/Loading";
-import { getAccentColor } from "@/app/lib/settings";
+import Loading from "@/components/loading/Loading";
+import { getAccentColor } from "@/lib/settings";
 import {useEffect, useState} from "react";
-import { Account } from "@/app/lib/types";
-import { getIfUser } from "@/app/lib/calls";
-import FAQElement from "@/app/components/faq-element/FAQElement";
-import Footer from "@/app/components/footer/Footer";
+import { Account } from "@/lib/types";
+import { getIfUser } from "@/lib/calls";
+import FAQElement from "@/components/faq-element/FAQElement";
+import Footer from "@/components/footer/Footer";
 
 export default function Home() {
 

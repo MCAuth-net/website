@@ -1,4 +1,4 @@
-import SettingsContent from "@/app/components/dashboard/content/SettingsContent";
+import SettingsContent from "@/components/dashboard/content/SettingsContent";
 
 export default function Dashboard() {
 

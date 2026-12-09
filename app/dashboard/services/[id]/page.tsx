@@ -1,4 +1,4 @@
-import ServiceContent from "@/app/components/dashboard/content/ServiceContent";
+import ServiceContent from "@/components/dashboard/content/ServiceContent";
 
 export default async function Dashboard({ params }: { params: Promise<{ id: string }>; }) {
 

@@ -1,4 +1,4 @@
-import ServicesContent from "@/app/components/dashboard/content/ServicesContent";
+import ServicesContent from "@/components/dashboard/content/ServicesContent";
 
 export default function Dashboard() {
 

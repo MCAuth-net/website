@@ -1,10 +1,10 @@
 "use client"
 
 import toast from "react-hot-toast";
-import Menu2fa from "@/app/components/2fa-menu/2fa";
+import Menu2fa from "@/components/2fa-menu/2fa";
 import { useState } from "react";
-import { getIfUser, login, logout, requireUser } from "@/app/lib/calls";
-import { Account } from "@/app/lib/types";
+import { getIfUser, login, logout, requireUser } from "@/lib/calls";
+import { Account } from "@/lib/types";
 import {useRouter} from "next/navigation";
 
 export default function LoginForm() {

@@ -1,14 +1,14 @@
 "use client"
 
-import Sidebar from "@/app/components/dashboard/sidebar/Sidebar";
-import Topbar from "@/app/components/dashboard/topbar/Topbar";
-import RouteTopbar from "@/app/components/dashboard/topbar/RouteTopbar";
-import RouteLoading from "@/app/components/loading/RouteLoading";
-import { Account } from "@/app/lib/types";
+import Sidebar from "@/components/dashboard/sidebar/Sidebar";
+import Topbar from "@/components/dashboard/topbar/Topbar";
+import RouteTopbar from "@/components/dashboard/topbar/RouteTopbar";
+import RouteLoading from "@/components/loading/RouteLoading";
+import { Account } from "@/lib/types";
 import { Suspense, useEffect, useState } from "react";
-import { requireUser } from "@/app/lib/calls";
-import { DashboardProvider } from "@/app/components/context/DashboardContext";
-import { getAccentColor } from "@/app/lib/settings";
+import { requireUser } from "@/lib/calls";
+import { DashboardProvider } from "@/components/context/DashboardContext";
+import { getAccentColor } from "@/lib/settings";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
 
