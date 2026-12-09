@@ -22,7 +22,7 @@ export default function StandingSettings({ user, setUser, open, saving, setSavin
 
                 </div>
 
-                <div className={"flex flex-row md:flex-col items-center gap-2 min-h-50"}>
+                <div className={"flex flex-col items-start md:items-center gap-2 min-h-50"}>
 
                     <div className={"flex flex-col md:flex-row items-center justify-center p-3"}>
 
@@ -112,70 +112,74 @@ export default function StandingSettings({ user, setUser, open, saving, setSavin
 
                     </div>
 
-                    { standing === 0 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-30 p-3 pb-6 bg-[#f0c02044] border border-[#ffffff22] rounded-xl shadow-md`}>
+                    <div className={"relative"}>
 
-                        <p className={"font-semibold"}>Your account is in perfect condition!</p>
-                        <p>Only reputable people get this role, who meaningfully impacted the community! Thank you for helping improve MCAuth!</p>
+                        { standing === 0 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-50 md:min-h-30 p-3 pb-6 bg-[#f0c02044] border border-[#ffffff22] rounded-xl shadow-md`}>
 
-                        <div className={"absolute bottom-1 right-2"}>
+                            <p className={"font-semibold"}>Your account is in perfect condition!</p>
+                            <p>Only reputable people get this role, who meaningfully impacted the community! Thank you for helping improve MCAuth!</p>
 
-                            <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
+                            <div className={"absolute bottom-1 right-2"}>
 
-                        </div>
+                                <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
 
-                    </div> }
+                            </div>
 
-                    { standing === 1 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-30 p-3 pb-6 bg-[#3c852744] border border-[#ffffff22] rounded-xl shadow-md`}>
+                        </div> }
 
-                        <p className={"font-semibold"}>Your account is in good condition!</p>
-                        <p>Your account hasn&#39;t been involved in any drama recently. This is the role that people get by default.</p>
+                        { standing === 1 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-50 md:min-h-30 p-3 pb-6 bg-[#3c852744] border border-[#ffffff22] rounded-xl shadow-md`}>
 
-                        <div className={"absolute bottom-1 right-2"}>
+                            <p className={"font-semibold"}>Your account is in good condition!</p>
+                            <p>Your account hasn&#39;t been involved in any drama recently. This is the role that people get by default.</p>
 
-                            <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
+                            <div className={"absolute bottom-1 right-2"}>
 
-                        </div>
+                                <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
 
-                    </div> }
+                            </div>
 
-                    { standing === 2 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-30 p-3 pb-6 bg-[#f0c02044] border border-[#ffffff22] rounded-xl shadow-md`}>
+                        </div> }
 
-                        <p className={"font-semibold"}>Your account is limited!</p>
-                        <p>Your account has been limited by staff! This limit will go away, but you are not allowed to create any services.</p>
+                        { standing === 2 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-50 md:min-h-30 p-3 pb-6 bg-[#f0c02044] border border-[#ffffff22] rounded-xl shadow-md`}>
 
-                        <div className={"absolute bottom-1 right-2"}>
+                            <p className={"font-semibold"}>Your account is limited!</p>
+                            <p>Your account has been limited by staff! This limit will go away, but you are not allowed to create any services.</p>
 
-                            <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
+                            <div className={"absolute bottom-1 right-2"}>
 
-                        </div>
+                                <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
 
-                    </div> }
+                            </div>
 
-                    { standing === 3 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-30 p-3 pb-6 bg-[#c8303044] border border-[#ffffff22] rounded-xl shadow-md`}>
+                        </div> }
 
-                        <p className={"font-semibold"}>Your account is restricted!</p>
-                        <p>You won&#39;t be able to create any services, or authenticate to any service while you are restricted.</p>
+                        { standing === 3 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-50 md:min-h-30 p-3 pb-6 bg-[#c8303044] border border-[#ffffff22] rounded-xl shadow-md`}>
 
-                        <div className={"absolute bottom-1 right-2"}>
+                            <p className={"font-semibold"}>Your account is restricted!</p>
+                            <p>You won&#39;t be able to create any services, or authenticate to any service while you are restricted.</p>
 
-                            <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
+                            <div className={"absolute bottom-1 right-2"}>
 
-                        </div>
+                                <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
 
-                    </div> }
+                            </div>
 
-                    { standing === 4 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-30 p-3 pb-6 bg-[#c8303044] border border-[#ffffff22] rounded-xl shadow-md`}>
+                        </div> }
 
-                        <p className={"font-semibold"}>Your account has been suspended.</p>
-                        <p>Your account has been permanently suspended by staff. You won&#39;t be able to create services, or authenticate with services.</p>
+                        { standing === 4 && <div className={`relative flex flex-col gap-2 mt-10 w-full md:w-250 min-h-50 md:min-h-30 p-3 pb-6 bg-[#c8303044] border border-[#ffffff22] rounded-xl shadow-md`}>
 
-                        <div className={"absolute bottom-1 right-2"}>
+                            <p className={"font-semibold"}>Your account has been suspended.</p>
+                            <p>Your account has been permanently suspended by staff. You won&#39;t be able to create services, or authenticate with services.</p>
 
-                            <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
+                            <div className={"absolute bottom-1 right-2"}>
 
-                        </div>
+                                <p className={"text-sm font-semibold"}>Did we make a mistake? <a href={"https://dc.mcauth.net"} className={`text-blue-500 hover:underline`} target={"_blank"}>Contact us.</a></p>
 
-                    </div> }
+                            </div>
+
+                        </div> }
+
+                    </div>
 
                 </div>
 
