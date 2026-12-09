@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import { Service } from "@/app/lib/types";
 import { useEffect, useState } from "react";
 import Menu2fa from "@/app/components/2fa-menu/2fa";
+import DeleteServiceMenu from "@/app/components/dashboard/change-menu/DeleteServiceMenu";
 
 export default function ServiceContent({ id }: { id: number }) {
 
@@ -32,6 +33,9 @@ export default function ServiceContent({ id }: { id: number }) {
     const [defaultDescription, setDefaultDescription] = useState("");
 
     const [sudoMenu, setSudoMenu] = useState(false);
+
+    const [page, setPage] = useState(0);
+    const [deleteOpen, setDeleteOpen] = useState(false);
 
     useEffect(() => {
 
@@ -164,31 +168,6 @@ export default function ServiceContent({ id }: { id: number }) {
         }
 
     };
-
-    const handleDelete = async () => {
-
-        const isSudo = await MFACheck();
-        if (!isSudo) return false;
-
-        const deleteRequest = await deleteClient({ id: service?.id });
-
-        if (!deleteRequest.success) {
-
-            toast.error(deleteRequest.error || "Deletion failed.");
-
-        } else {
-
-            toast.success("Service deleted successfully!");
-
-            setTimeout(() => {
-
-                router.push("/dashboard/services");
-
-            }, 2000);
-
-        }
-
-    }
 
     const handleResetSecret = async () => {
 
@@ -404,9 +383,9 @@ export default function ServiceContent({ id }: { id: number }) {
 
                         <div
                             className={"absolute -bottom-10 right-10 flex flex-row gap-2 p-2 bg-[#c83030dd] hover:bg-[#c83030] border border-[#ffffff22] rounded-md shadow-md duration-200 cursor-pointer"}
-                            onClick={async () => {
+                            onClick={() => {
 
-                                await handleDelete();
+                                setDeleteOpen(true);
 
                             }}
                         >
@@ -422,6 +401,17 @@ export default function ServiceContent({ id }: { id: number }) {
                 </div>
 
             </div>
+
+            <DeleteServiceMenu
+                user={user}
+                setUser={setUser}
+                page={page}
+                setPage={setPage}
+                siteColor={siteColor}
+                deleteOpen={deleteOpen}
+                setDeleteOpen={setDeleteOpen}
+                service={service}
+            />
 
             <SavingMenu
                 user={user}
