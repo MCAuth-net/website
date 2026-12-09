@@ -153,7 +153,7 @@ export default function DashboardContent() {
 
                             <div className={"flex flex-col gap-0"}>
 
-                                { standing !== null && <p>See you account standing <a className={`text-[#${standing === 0 ? "f0c020" : standing === 1 ? "3c8527" : standing === 2 ? "f0c020" : standing === 3 ? "c83030" : standing === 4 ? "c83030" : ""}] hover:underline`} href={"/dashvoard/settings/instructions"}>here</a>.</p> }
+                                { standing !== null && <p>See you account standing <a className={`text-[#${standing === 0 ? "f0c020" : standing === 1 ? "3c8527" : standing === 2 ? "f0c020" : standing === 3 ? "c83030" : standing === 4 ? "c83030" : ""}] hover:underline`} href={"/dashboard/settings#standing"}>here</a>.</p> }
 
                             </div>
 

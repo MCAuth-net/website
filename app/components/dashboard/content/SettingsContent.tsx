@@ -20,6 +20,13 @@ export default function SettingsContent() {
 
         setTopBar("Settings");
 
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        if (window.location.hash === "#general") setId(0);
+        if (window.location.hash === "#appearance") setId(1);
+        if (window.location.hash === "#standing") setId(2);
+        if (window.location.hash === "#2fa") setId(3);
+        if (window.location.hash === "#sessions") setId(4);
+
     }, [setTopBar]);
 
     if (!user) return null;
