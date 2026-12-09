@@ -1,0 +1,12 @@
+{
+  "user": [
+    {
+      "name": "How to register to the website",
+      "path": "how-to-register"
+    },
+    {
+      "name": "How to connect an email address",
+      "path": "how-to-connect-email"
+    }
+  ]
+}
