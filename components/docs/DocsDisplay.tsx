@@ -58,7 +58,7 @@ export default function DocsDisplay({ docs_path }: { docs_path: string }) {
 
             </div>
 
-            <div className={"flex flex-start gap-2 text-start"}>
+            <div className={"flex flex-start gap-2 text-start w-full lg:w-200"}>
 
                 <ToMarkdown text={content} />
 
