@@ -9,9 +9,10 @@ import { getAccentColor } from "@/lib/settings";
 
 type Props = {
     text: string;
+    className?: string;
 }
 
-export default function ToMarkdown({ text }: Props) {
+export default function ToMarkdown({ text, className = "" }: Props) {
 
     const [user, setUser] = useState<Account | null>(null);
 
@@ -23,7 +24,7 @@ export default function ToMarkdown({ text }: Props) {
 
     return (
 
-        <div className={"markdown"}>
+        <div className={`markdown ${className}`}>
 
             <Markdown
                 remarkPlugins={[remarkGfm, remarkBreaks]}

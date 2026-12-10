@@ -24,21 +24,21 @@ Currently, registration through a Minecraft account, and logging in with set cre
 ## How can I register?
 You can register by joining our **authentication server in Minecraft**. You need to navigate to our [Login Page](https://mcauth.net/auth), and click the "Log in with Minecraft" button.
 
-<img src="images/login.png" width="300" alt="Login screen">
+<img src="public/images/login.png" width="300" alt="Login screen">
 
 <p>It'll show a menu like this, you need to click <strong>Copy address</strong>.</p>
 
-<img src="images/server-selector.png" width="300" alt="Server selector menu">
+<img src="public/images/server-selector.png" width="300" alt="Server selector menu">
 
 <p>Then, you need to join that server in a Minecraft client.</p>
 
-<img src="images/join-server.png" width="300" alt="Join server screen">
+<img src="public/images/join-server.png" width="300" alt="Join server screen">
 
 <p>(You need to click the <strong>Join Server</strong> button.)</p>
 
 <p>It should redirect you to our <strong>Dashboard</strong>, with your account created.</p>
 
-<img src="images/dashboard.png" width="300" alt="Dashboard">
+<img src="public/images/dashboard.png" width="300" alt="Dashboard">
 
 ## FAQ
 You can access our FAQ [here](https://mcauth.net/faq)
