@@ -12,7 +12,7 @@ export default function Footer() {
 
                     <div className={"flex flex-col items-center w-full md:w-150 p-2"}>
 
-                        <img src={"assets/logo.png"} alt={"Logo"} className={"select-none w-100"} />
+                        <img src={"/assets/logo.png"} alt={"Logo"} className={"select-none w-100"} />
 
                         <div className={"flex flex-wrap md:flex-row gap-2 items-center justify-center w-75 md:w-full"}>
 
