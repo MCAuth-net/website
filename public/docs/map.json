@@ -18,9 +18,17 @@
   {
     "name": "How to connect an email address",
     "description": "Learn how to connect your email address to your MCAuth account.",
-    "next": "",
+    "next": "how-to-set-2fa",
     "back": "how-to-set-password",
     "path": "how-to-connect-email",
+    "space": "user"
+  },
+  {
+    "name": "How to set up email 2fa",
+    "description": "A guide on setting up email 2fa",
+    "next": "",
+    "back": "how-to-connect-email",
+    "path": "how-to-set-2fa",
     "space": "user"
   }
 ]
