@@ -101,3 +101,10 @@
     background: #f9fafb;
 
 }
+
+.markdown img {
+
+    border-radius: 15px;
+    box-shadow: 0 5px 10px #00000022;
+
+}
