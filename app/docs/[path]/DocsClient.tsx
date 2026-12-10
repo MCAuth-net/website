@@ -22,11 +22,11 @@ export default function DocsClient({ path }: { path: string }) {
 
         <>
 
-            <div className={"flex flex-col gap-8 min-h-screen mt-0 m-auto max-w-375 w-screen md:p-0 p-5"}>
+            <div className={"flex flex-col gap-8 min-h-screen mt-0 m-auto max-w-375 w-screen"}>
 
                 <NavBar />
 
-                <div className={"flex flex-col flex-1 gap-8 items-center m-auto w-full lg:w-250 mt-30"}>
+                <div className={"flex flex-col flex-1 gap-8 items-center m-auto w-full lg:w-250 mt-30 p-5"}>
 
                     <DocsDisplay docs_path={path} />
 
