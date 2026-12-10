@@ -1,14 +1,16 @@
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
-import { changeEmail, confirmEmail, resendChangeEmail } from "@/lib/calls";
+import {changeEmail, confirmEmail, getUser, resendChangeEmail} from "@/lib/calls";
 import { Account } from "@/lib/types";
 import { Dispatch, SetStateAction, useState } from "react";
+import Menu2fa from "@/components/2fa-menu/2fa";
 
 const emailCheck = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
 export default function ChangeEmailMenu(
     {
         user,
+        setUser,
         defaultEmail,
         email,
         setEmail,
@@ -23,6 +25,7 @@ export default function ChangeEmailMenu(
     }:
     {
         user: Account,
+        setUser: Dispatch<SetStateAction<Account | null>>,
         defaultEmail: string,
         email: string,
         setEmail: Dispatch<SetStateAction<string | null>>;
@@ -41,6 +44,8 @@ export default function ChangeEmailMenu(
     const [codeError, setCodeError] = useState(false);
     const [canRefresh, setCanRefresh] = useState(true);
 
+    const [sudoMenu, setSudoMenu] = useState(false);
+
     const requiresPassword = !!user.password;
     const hasPassword = !!emailPassword && emailPassword.length > 0;
 
@@ -53,7 +58,7 @@ export default function ChangeEmailMenu(
     const isCodeEntered = code.length >= 6;
     const split = email?.split("@")
 
-    const changeEmailHandler = async () => {
+    const performChangeEmailHandler = async () => {
 
         setPage(-1);
 
@@ -74,6 +79,15 @@ export default function ChangeEmailMenu(
         }
 
     };
+
+    const changeEmailHandler = async () => {
+
+        const isSudo = await MFACheck();
+        if (!isSudo) return false;
+
+        return performChangeEmailHandler();
+
+    }
 
     const confirmEmailHandler = async () => {
 
@@ -116,6 +130,22 @@ export default function ChangeEmailMenu(
         }
 
     }
+
+    const MFACheck = async (): Promise<boolean> => {
+
+        const currentUser = await getUser();
+
+        if (!currentUser) return false;
+        if (!user["2fa"].includes("email")) return true;
+        if (!user.email) return false;
+
+        if (currentUser.sudo) return true;
+
+        setSudoMenu(true);
+
+        return false;
+
+    };
 
     return (
 
@@ -361,6 +391,29 @@ export default function ChangeEmailMenu(
                 </div>
 
             </div>
+
+            { sudoMenu && <Menu2fa user={user} setUser={setUser} siteColor={siteColor} onClose={() => {
+
+                setEditingEmail(true);
+                setTimeout(() => {
+
+                    setSudoMenu(false);
+                    toast.error("MFA Failed");
+
+                }, 200);
+
+            }}
+            onSuccess={async () => {
+
+                setEditingEmail(true);
+                await performChangeEmailHandler();
+                setTimeout(() => {
+
+                    setSudoMenu(false);
+
+                }, 200);
+
+            }} /> }
 
         </>
 

@@ -362,6 +362,7 @@ export default function GeneralSettings({ user, setUser, open, saving, setSaving
 
             <ChangeEmailMenu
                 user={user}
+                setUser={setUser}
                 defaultEmail={defaultEmail || ""}
                 email={email || ""}
                 setEmail={setEmail}

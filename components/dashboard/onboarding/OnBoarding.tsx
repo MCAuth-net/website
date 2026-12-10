@@ -543,6 +543,7 @@ export default function OnBoarding({ user, setUser, siteColor, setSiteColor }: {
 
             <ChangeEmailMenu
                 user={user}
+                setUser={setUser}
                 defaultEmail={defaultEmail || ""}
                 email={email || ""}
                 setEmail={setEmail}
