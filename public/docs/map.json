@@ -26,9 +26,17 @@
   {
     "name": "How to set up email 2fa",
     "description": "A guide on setting up email 2fa",
-    "next": "",
+    "next": "account-standing",
     "back": "how-to-connect-email",
     "path": "how-to-set-2fa",
+    "space": "user"
+  },
+  {
+    "name": "Account standing",
+    "description": "Learn about how account standing works, how you can keep your account safe.",
+    "next": "",
+    "back": "how-to-set-2fa",
+    "path": "account-standing",
     "space": "user"
   }
 ]
