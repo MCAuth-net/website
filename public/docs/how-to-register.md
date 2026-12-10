@@ -14,7 +14,7 @@ Visit our [Authentication Page](/auth) and click **Log in with Minecraft**.
 
 ![The "Log in with Minecraft" button](../images/login.png)
 
-## 4. Join the authentication server![img.png](img.png)
+## 4. Join the authentication server
 
 After clicking the login button, the website will provide you with a server address.
 
