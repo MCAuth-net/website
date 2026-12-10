@@ -50,7 +50,7 @@ export default function NavBar() {
 
                         <div className={"flex flex-row gap-1"}>
 
-                            <Link href="/public">
+                            <Link href="/">
                                 <Image
                                     src={"/assets/logo.png"}
                                     alt={"logo"}
