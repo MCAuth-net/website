@@ -26,7 +26,7 @@
 
 }
 
-.markdown a  {
+.markdown a:hover {
 
     text-decoration: underline;
 
