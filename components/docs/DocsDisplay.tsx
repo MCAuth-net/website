@@ -64,7 +64,7 @@ export default function DocsDisplay({ docs_path }: { docs_path: string }) {
 
             </div>
 
-            <div className={"flex flex-row gap-8 w-full lg:w-200"}>
+            <div className={"flex flex-col lg:flex-row gap-8 w-full lg:w-200"}>
 
                 { back !== "" && <div
                     className={"flex flex-row gap-4 items-center w-full lg:h-25 p-4 bg-[#1e1e1e] hover:bg-[#262626] border border-[#ffffff22] rounded-xl shadow-md duration-200 cursor-pointer"}
