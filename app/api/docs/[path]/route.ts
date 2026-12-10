@@ -10,7 +10,7 @@ export async function GET(
 
     const { path: docsPath } = await params;
 
-    const document = documents.user.find(
+    const document = documents.find(
         item => item.path === docsPath
     );
 
@@ -35,7 +35,9 @@ export async function GET(
 
         return NextResponse.json({
             title: document.name,
-            content
+            content,
+            next: document.next,
+            back: document.back
         });
 
     } catch {

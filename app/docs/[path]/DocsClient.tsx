@@ -26,7 +26,7 @@ export default function DocsClient({ path }: { path: string }) {
 
                 <NavBar />
 
-                <div className={"flex flex-col gap-8 items-center h-screen mt-30"}>
+                <div className={"flex flex-col gap-8 items-center m-auto w-full lg:w-250 h-screen mt-30"}>
 
                     <DocsDisplay docs_path={path} />
 

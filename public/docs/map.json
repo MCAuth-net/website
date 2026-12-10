@@ -1,12 +1,26 @@
-{
-  "user": [
-    {
-      "name": "How to register to the website",
-      "path": "how-to-register"
-    },
-    {
-      "name": "How to connect an email address",
-      "path": "how-to-connect-email"
-    }
-  ]
-}
+[
+  {
+    "name": "How to register to the website",
+    "description": "Learn how to register to the website using your Minecraft account.",
+    "next": "how-to-set-password",
+    "back": "",
+    "path": "how-to-register",
+    "space": "user"
+  },
+  {
+    "name": "How to set your password",
+    "description": "A guide on how you can set a password on your account.",
+    "next": "how-to-connect-email",
+    "back": "how-to-register",
+    "path": "how-to-set-password",
+    "space": "user"
+  },
+  {
+    "name": "How to connect an email address",
+    "description": "Learn how to connect your email address to your MCAuth account.",
+    "next": "",
+    "back": "how-to-set-password",
+    "path": "how-to-connect-email",
+    "space": "user"
+  }
+]
