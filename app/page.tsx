@@ -36,7 +36,7 @@ export default function Home() {
 
                       <Link
                           href={"/auth"}
-                          className={`relative bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] bottom-0 hover:bottom-0.5 pl-5 pr-5 pt-3 pb-3 !text-white rounded-sm`}
+                          className={`relative bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] bottom-0 hover:bottom-0.5 pl-5 pr-5 pt-3 pb-3 !text-white rounded-sm select-none`}
                       >
 
                           <p>Get started</p>
@@ -45,7 +45,7 @@ export default function Home() {
 
                       <Link
                           href={"/docs"}
-                          className={"relative bg-[#333333aa] hover:bg-[#333333cc] bottom-0 hover:bottom-0.5 pl-5 pr-5 pt-3 pb-3 !text-white rounded-sm"}
+                          className={"relative bg-[#333333aa] hover:bg-[#333333cc] bottom-0 hover:bottom-0.5 pl-5 pr-5 pt-3 pb-3 !text-white rounded-sm select-none"}
                       >
 
                           <p>Documentation</p>
@@ -75,7 +75,7 @@ export default function Home() {
                         <img
                             src={"/assets/arrow.png"}
                             alt={"Arrow"}
-                            className={"w-[75px] h-[64px] xl:rotate-0 rotate-90"}
+                            className={"w-[75px] h-[64px] xl:rotate-0 rotate-90 select-none"}
                         />
 
                         <div className={"flex flex-col gap-1 w-100 h-30 items-center border border-[#2e2e2e] p-5 rounded-xl shadow-xl"}>
@@ -93,7 +93,7 @@ export default function Home() {
                         <img
                             src={"/assets/arrow.png"}
                             alt={"Arrow"}
-                            className={"w-[75px] h-[64px] xl:rotate-0 rotate-90"}
+                            className={"w-[75px] h-[64px] xl:rotate-0 rotate-90 select-none"}
                         />
 
                         <div className={"flex flex-col gap-1 w-100 h-30 items-center border border-[#2e2e2e] p-5 rounded-xl shadow-xl"}>

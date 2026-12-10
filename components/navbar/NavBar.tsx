@@ -81,7 +81,7 @@ export default function NavBar() {
 
                                         <>
 
-                                            <Link className={`bg-[#${getAccentColor(user)}] hover:bg-[#${getAccentColor(user)}] pr-3 pl-3 pt-1 pb-1 !text-white rounded-md`} href="/dashboard">Dashboard</Link>
+                                            <Link className={`bg-[#${getAccentColor(user)}] hover:bg-[#${getAccentColor(user)}] pr-3 pl-3 pt-1 pb-1 !text-white rounded-md select-none`} href="/dashboard">Dashboard</Link>
 
                                         </>
 
@@ -93,8 +93,8 @@ export default function NavBar() {
 
                                         <>
 
-                                            <Link className={"button-secondary"} href="/auth">Log in</Link>
-                                            <Link className={`bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] pr-3 pl-3 pt-1 pb-1 !text-white rounded-md`} href="/auth">Get started</Link>
+                                            <Link className={"button-secondary select-none"} href="/auth">Log in</Link>
+                                            <Link className={`bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] pr-3 pl-3 pt-1 pb-1 !text-white rounded-md select-none`} href="/auth">Get started</Link>
 
                                         </>
 
