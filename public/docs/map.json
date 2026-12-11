@@ -34,9 +34,17 @@
   {
     "name": "Account standing",
     "description": "Learn about how account standing works, how you can keep your account safe.",
-    "next": "",
+    "next": "how-to-make-a-service",
     "back": "how-to-set-2fa",
     "path": "account-standing",
+    "space": "user"
+  },
+  {
+    "name": "How to make a service",
+    "description": "Learn how you can make a service",
+    "next": "",
+    "back": "account-standing",
+    "path": "how-to-make-a-service",
     "space": "user"
   }
 ]
