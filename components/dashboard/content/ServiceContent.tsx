@@ -31,13 +31,16 @@ export default function ServiceContent({ id }: { id: number }) {
 
     const [defaultName, setDefaultName] = useState("");
     const [defaultDescription, setDefaultDescription] = useState("");
+    const [defaultUrls, setDefaultUrls] = useState([""]);
 
     const [sudoMenu, setSudoMenu] = useState(false);
 
     const [page, setPage] = useState(0);
     const [deleteOpen, setDeleteOpen] = useState(false);
 
-    const [editing, setEditing] = useState(-1);
+    const [urls, setUrls] = useState([""]);
+    const [addingUrl, setAddingUrl] = useState(false);
+    const [addedUrl, setAddedUrl] = useState("");
 
     useEffect(() => {
 
@@ -90,6 +93,9 @@ export default function ServiceContent({ id }: { id: number }) {
         setDescription(service ? service.description : "");
         setDefaultDescription(service ? service.description : "");
 
+        setUrls(service ? service.redirect_uris : [""]);
+        setDefaultUrls(service ? service.redirect_uris : [""]);
+
         setTopBar(`Edit ${service.name}`);
 
         const key = `${service.id}_secret_token`;
@@ -112,10 +118,11 @@ export default function ServiceContent({ id }: { id: number }) {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setSaving(
             name !== defaultName ||
-            description !== defaultDescription
+            description !== defaultDescription ||
+            urls !== defaultUrls
         );
 
-    }, [name, description, defaultName, defaultDescription]);
+    }, [name, description, defaultName, defaultDescription, urls, defaultUrls]);
 
     const handlePfpChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 
@@ -149,6 +156,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
         setName(defaultName || "");
         setDescription(defaultDescription || "");
+        setUrls(defaultUrls || [""]);
 
     };
 
@@ -395,22 +403,67 @@ export default function ServiceContent({ id }: { id: number }) {
 
                             <div className={"flex flex-row gap-2 items-start p-1 w-full md:min-w-150 md:w-fit overflow-x-scroll h-11 bg-[#1a1a1a] rounded-md shadow-md border border-[#ffffff22]"}>
 
-                                <div className={"flex flex-col items-center justify-center h-full pl-1"}>
+                                <div
+                                    className={"flex flex-col items-center justify-center h-full pl-1"}
+                                    onClick={() => {
 
-                                    <GoogleIcon icon={"add"} className={"select-none text-white/70 hover:text-white duration-200 cursor-pointer"} />
+                                        setAddingUrl(!addingUrl);
+
+                                    }}
+                                >
+
+                                    <GoogleIcon icon={addingUrl ? "remove" : "add"} className={"select-none text-white/70 hover:text-white duration-200 cursor-pointer"} />
 
                                 </div>
 
-                                { service.redirect_uris.map((url, index) => (
+                                { addingUrl && <div className={"flex flex-row gap-2 items-center w-fit h-full pr-2 pl-2 bg-[#262626] border border-[#ffffff22] rounded-md shrink-0"}>
 
-                                    <div className={"flex flex-row gap-2 items-center w-fit h-full pr-2 pl-2 bg-[#262626] border border-[#ffffff22] rounded-md shrink-0"} key={index}>
+                                    <input
+                                        type={"text"}
+                                        className={"outline-0"}
+                                        placeholder={"http://localhost:3000/callback"}
+                                        value={addedUrl}
+                                        onChange={(e) => { setAddedUrl(e.target.value); }}
+                                    />
+
+                                    <div className={"relative flex flex-row items-center w-1"}>
+
+                                        <GoogleIcon
+                                            icon={"add"}
+                                            className={"absolute -left-2.5 select-none text-white/70 hover:text-white scale-50 duration-200 cursor-pointer"}
+                                            onClick={() => {
+
+                                                setAddingUrl(false);
+                                                setAddedUrl("");
+                                                setUrls([addedUrl, ...urls]);
+
+                                            }}
+                                        />
+
+                                    </div>
+
+                                </div> }
+
+                                { urls.map((url, index) => (
+
+                                    <div
+                                        className={"flex flex-row gap-2 items-center w-fit h-full pr-2 pl-2 bg-[#262626] border border-[#ffffff22] rounded-md shrink-0"}
+                                        key={index}
+                                    >
 
                                         <p>{ url }</p>
 
-                                        <div className={"relative flex flex-row items-center w-6"}>
+                                        <div className={"relative flex flex-row items-center w-1"}>
 
-                                            <GoogleIcon icon={"edit"} className={"absolute -left-2 select-none text-white/70 hover:text-white scale-50 duration-200 cursor-pointer"} onClick={() => { setEditing(1) }} />
-                                            <GoogleIcon icon={"close"} className={"absolute left-2 select-none text-white/70 hover:text-red-400 scale-50 duration-200 cursor-pointer"} />
+                                            <GoogleIcon
+                                                icon={"close"}
+                                                className={"absolute -left-2.5 select-none text-white/70 hover:text-red-400 scale-50 duration-200 cursor-pointer"}
+                                                onClick={() => {
+
+                                                    setUrls(prev => prev.filter((_, i) => i !== index));
+
+                                                }}
+                                            />
 
                                         </div>
 
