@@ -162,7 +162,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
     const handleSave = async () => {
 
-        const updateRequest = await updateClient({ id: service?.id, name, description });
+        const updateRequest = await updateClient({ id: service?.id, name, description, urls });
 
         if (!updateRequest.success) {
 
