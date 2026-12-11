@@ -37,6 +37,8 @@ export default function ServiceContent({ id }: { id: number }) {
     const [page, setPage] = useState(0);
     const [deleteOpen, setDeleteOpen] = useState(false);
 
+    const [editing, setEditing] = useState(-1);
+
     useEffect(() => {
 
         if (!user) return;
@@ -378,6 +380,45 @@ export default function ServiceContent({ id }: { id: number }) {
                             </div>
 
                             <p className={"flex flex-row gap-1 items-center mt-1"}><GoogleIcon icon={"person"} className={"select-none text-white/70"} /> 0 Individual Users</p>
+
+                        </div>
+
+                        <div className={"flex flex-col gap-2"}>
+
+                            <div className={"flex flex-col"}>
+
+                                <p>Callbacks</p>
+
+                                <p className={"text-sm text-white/75"}>Set the callback urls of the service.</p>
+
+                            </div>
+
+                            <div className={"flex flex-row gap-2 items-start p-1 w-full md:min-w-150 md:w-fit overflow-x-scroll h-11 bg-[#1a1a1a] rounded-md shadow-md border border-[#ffffff22]"}>
+
+                                <div className={"flex flex-col items-center justify-center h-full pl-1"}>
+
+                                    <GoogleIcon icon={"add"} className={"select-none text-white/70 hover:text-white duration-200 cursor-pointer"} />
+
+                                </div>
+
+                                { service.redirect_uris.map((url, index) => (
+
+                                    <div className={"flex flex-row gap-2 items-center w-fit h-full pr-2 pl-2 bg-[#262626] border border-[#ffffff22] rounded-md shrink-0"} key={index}>
+
+                                        <p>{ url }</p>
+
+                                        <div className={"relative flex flex-row items-center w-6"}>
+
+                                            <GoogleIcon icon={"edit"} className={"absolute -left-2 select-none text-white/70 hover:text-white scale-50 duration-200 cursor-pointer"} onClick={() => { setEditing(1) }} />
+                                            <GoogleIcon icon={"close"} className={"absolute left-2 select-none text-white/70 hover:text-red-400 scale-50 duration-200 cursor-pointer"} />
+
+                                        </div>
+
+                                    </div>
+
+                                ))}
+
+                            </div>
 
                         </div>
 
