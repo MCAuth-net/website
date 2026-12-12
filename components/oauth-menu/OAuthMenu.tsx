@@ -50,7 +50,7 @@ export default function OAuthMenu() {
 
                         <p className={"text-xl font-semibold"}>Sample Service</p>
 
-                        <div className={`font-semibold text-sm uppercase pr-1 pl-1 bg-[#${getAccentColor(user)}] rounded-md shadow-md`}>
+                        <div className={`font-semibold text-sm uppercase pr-1 pl-1 bg-[#${getAccentColor(user)}] rounded-md shadow-md select-none`}>
 
                             <p>App</p>
 
@@ -58,9 +58,9 @@ export default function OAuthMenu() {
 
                     </div>
 
-                    <div className={"flex flex-col gap-1 items-center"}>
+                    <div className={"flex flex-col gap-1 items-center select-none"}>
 
-                        <p className={"text-white/70 text-[16px]"}>wants to access your Minecraft account</p>
+                        <p className={"text-white/70 text-[16px]"}>wants to verify your Minecraft account</p>
 
                         <div className={"flex flex-row gap-2"}>
 
@@ -122,7 +122,7 @@ export default function OAuthMenu() {
 
                             <div className={"flex flex-row gap-1 items-center text-white/70"}>
 
-                                <GoogleIcon icon={"lock"} className={"select-none scale-75"} />
+                                <GoogleIcon icon={"lock"} className={"select-none scale-75"} type={"filled"} />
 
                                 <p className={"text-[12px] leading-4"}>The developer of Sample Service&#39;s privacy policy and terms of service apply to this application. MCAuth&#39;s <a className={`text-[#${siteColor}] hover:underline`} href={"/docs/terms-of-service"}>Privacy Policy</a> applies to data it receives.</p>
 
@@ -130,7 +130,7 @@ export default function OAuthMenu() {
 
                             <div className={"flex flex-row gap-1 items-center text-white/70"}>
 
-                                <GoogleIcon icon={"schedule"} className={"select-none scale-75"} />
+                                <GoogleIcon icon={"schedule"} className={"select-none scale-75"} type={"filled"} />
 
                                 <p className={"text-[12px] leading-4"}>Active since Dec 12, 2026</p>
 
@@ -138,7 +138,7 @@ export default function OAuthMenu() {
 
                             <div className={"flex flex-row gap-1 items-center text-white/70"}>
 
-                                <GoogleIcon icon={"person"} className={"select-none scale-75"} />
+                                <GoogleIcon icon={"person"} className={"select-none scale-75"} type={"filled"} />
 
                                 <p className={"text-[12px] leading-4"}>Used by 0 people</p>
 
@@ -146,7 +146,7 @@ export default function OAuthMenu() {
 
                             <div className={"flex flex-row gap-1 items-center text-white/70"}>
 
-                                <GoogleIcon icon={"shield"} className={"select-none scale-75"} />
+                                <GoogleIcon icon={"shield"} className={"select-none scale-75"} type={"filled"} />
 
                                 <p className={"text-[12px] leading-4"}>This service <span className={"font-bold"}>cannot</span> access your Minecraft account.</p>
 
