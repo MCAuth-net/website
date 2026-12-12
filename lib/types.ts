@@ -38,6 +38,8 @@ export type Service = {
     description: string;
     redirect_uris: string[];
     owner: number;
+    created: number;
+    used_by: number;
 }
 
 export type OAuthTokenResponse = {

@@ -108,3 +108,12 @@ export function getInitials(str: string) {
         .join('');
 
 }
+
+export function prettyNumber(value: number): string {
+
+    if (value >= 1_000_000) return `${value / 1_000_000}M`;
+    if (value >= 1_000) return `${value / 1_000}K`;
+
+    return `${value}`;
+
+}

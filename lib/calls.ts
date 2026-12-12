@@ -343,6 +343,36 @@ export async function changePfp(file: File): Promise<ServerResponse> {
 
 }
 
+export async function updateServicePfp(file: File): Promise<ServerResponse> {
+
+    const form = new FormData()
+    form.append("pfp", file)
+
+    const res = await fetch("https://api.mcauth.net/v1/client/pfp/update", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            accept: "application/json",
+        },
+        body: form,
+    });
+
+    try {
+
+        return await res.json();
+
+    } catch {
+
+        return {
+            success: false,
+            error: res.statusText,
+            sudo: false,
+        };
+
+    }
+
+}
+
 export async function getToken(): Promise<ServerResponse> {
 
     const res = await fetch("https://api.mcauth.net/v1/token", {
@@ -614,35 +644,45 @@ export async function listClients(): Promise<Service[] | ServerResponse> {
             name: "Sample Service",
             description: "This is a sample description ara ara",
             owner: 1,
-            redirect_uris: ["https://mcauth.net/callback"]
+            redirect_uris: ["https://mcauth.net/callback"],
+            created: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
         },
         {
             id: 2,
             name: "Cool Minecraft Network",
             description: "Single sign-on for the forums and the web store",
             owner: 1,
-            redirect_uris: ["https://forums.coolmc.net/auth/callback", "https://store.coolmc.net/callback"]
+            redirect_uris: ["https://forums.coolmc.net/auth/callback", "https://store.coolmc.net/callback"],
+            created: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
         },
         {
             id: 3,
             name: "Realm Dashboard",
             description: "Manage your realm from the browser",
             owner: 1,
-            redirect_uris: ["http://localhost:3000/callback"]
+            redirect_uris: ["http://localhost:3000/callback"],
+            created: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
         },
         {
             id: 4,
             name: "Speedrun Leaderboard",
             description: "Verified Minecraft usernames for submitted runs",
             owner: 1,
-            redirect_uris: ["https://speedrun.example.com/oauth/mcauth"]
+            redirect_uris: ["https://speedrun.example.com/oauth/mcauth"],
+            created: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
         },
         {
             id: 5,
             name: "Unfinished Bot",
             description: "",
             owner: 1,
-            redirect_uris: []
+            redirect_uris: [],
+            created: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
         }
     ];
 
@@ -982,35 +1022,45 @@ export async function getService(id: number): Promise<Service | null> {
             name: "Sample Service",
             description: "This is a sample description ara ara",
             owner: 1,
-            redirect_uris: ["https://mcauth.net/callback"]
+            redirect_uris: ["https://mcauth.net/callback"],
+            created: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
         },
         {
             id: 2,
             name: "Cool Minecraft Network",
             description: "Single sign-on for the forums and the web store",
             owner: 1,
-            redirect_uris: ["https://forums.coolmc.net/auth/callback", "https://store.coolmc.net/callback"]
+            redirect_uris: ["https://forums.coolmc.net/auth/callback", "https://store.coolmc.net/callback"],
+            created: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
         },
         {
             id: 3,
             name: "Realm Dashboard",
             description: "Manage your realm from the browser",
             owner: 1,
-            redirect_uris: ["http://localhost:3000/callback"]
+            redirect_uris: ["http://localhost:3000/callback"],
+            created: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
         },
         {
             id: 4,
             name: "Speedrun Leaderboard",
             description: "Verified Minecraft usernames for submitted runs",
             owner: 1,
-            redirect_uris: ["https://speedrun.example.com/oauth/mcauth"]
+            redirect_uris: ["https://speedrun.example.com/oauth/mcauth"],
+            created: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
         },
         {
             id: 5,
             name: "Unfinished Bot",
             description: "",
             owner: 1,
-            redirect_uris: []
+            redirect_uris: [],
+            created: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
         }
     ];
 

@@ -4,8 +4,8 @@ import GoogleIcon from "@/components/icons/GoogleIcon";
 import toast from "react-hot-toast";
 import SavingMenu from "@/components/saving/SavingMenu";
 import { useDashboard } from "@/components/context/DashboardContext";
-import {deleteClient, getService, getUser, updateClient, updateClientSecret} from "@/lib/calls";
-import { getAccentColor, getInitials } from "@/lib/settings";
+import {deleteClient, getService, getUser, updateClient, updateClientSecret, updateServicePfp} from "@/lib/calls";
+import {getAccentColor, getInitials, prettyNumber} from "@/lib/settings";
 import { useRouter } from "next/navigation";
 import { Service } from "@/lib/types";
 import { useEffect, useState } from "react";
@@ -22,6 +22,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
     const [pfpFile, setPfpFile] = useState<File | null>(null);
     const [pfpPreview, setPfpPreview] = useState<string | null>(null);
+    const [defaultPfp, setDefaultPfp] = useState<string | null>(null);
 
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
@@ -96,6 +97,27 @@ export default function ServiceContent({ id }: { id: number }) {
         setUrls(service ? service.redirect_uris : [""]);
         setDefaultUrls(service ? service.redirect_uris : [""]);
 
+        (async () => {
+
+            try {
+
+                const response = await fetch(
+                    `https://api.mcauth.net/v1/client/pfp?id=${encodeURIComponent(service.id)}`
+                );
+
+                if (!response.ok) return;
+
+                const blob = await response.blob();
+                setDefaultPfp(URL.createObjectURL(blob));
+
+            } catch (err) {
+
+                console.error("Failed to fetch profile picture:", err);
+
+            }
+
+        })();
+
         setTopBar(`Edit ${service.name}`);
 
         const key = `${service.id}_secret_token`;
@@ -119,10 +141,11 @@ export default function ServiceContent({ id }: { id: number }) {
         setSaving(
             name !== defaultName ||
             description !== defaultDescription ||
-            urls !== defaultUrls
+            urls !== defaultUrls ||
+            pfpPreview !== defaultPfp
         );
 
-    }, [name, description, defaultName, defaultDescription, urls, defaultUrls]);
+    }, [name, description, defaultName, defaultDescription, urls, defaultUrls, pfpPreview, defaultPfp]);
 
     const handlePfpChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 
@@ -157,10 +180,32 @@ export default function ServiceContent({ id }: { id: number }) {
         setName(defaultName || "");
         setDescription(defaultDescription || "");
         setUrls(defaultUrls || [""]);
+        setPfpFile(null);
+        setPfpPreview(null);
 
     };
 
     const handleSave = async () => {
+
+        if (pfpPreview !== defaultPfp && pfpFile) {
+
+            const pfpRequest = await updateServicePfp(pfpFile);
+
+            if (!pfpRequest.success) {
+
+                toast.error(pfpRequest.error || "Could not update service profile picture.");
+
+            } else {
+
+                toast.success("Profile picture updated successfully!");
+
+                setDefaultPfp(pfpPreview);
+                setPfpPreview(null);
+                setPfpFile(null);
+
+            }
+
+        }
 
         const updateRequest = await updateClient({ id: service?.id, name, description, redirect_uris: urls });
 
@@ -248,9 +293,14 @@ export default function ServiceContent({ id }: { id: number }) {
 
                             {
 
-                                pfpPreview === null ? <p className={"font-mono text-4xl select-none"}>{ getInitials(name) }</p> :
-
-                                    <img src={pfpPreview} alt={"Service profile picture"} className={"select-none w-full h-full"} />
+                                pfpPreview || defaultPfp ?
+                                    <img
+                                        src={pfpPreview || defaultPfp || ""}
+                                        alt={"Service profile picture"}
+                                        className={"select-none w-full h-full object-cover"}
+                                    />
+                                    :
+                                    <p className="font-mono text-4xl select-none">{getInitials(name)}</p>
 
                             }
 
@@ -383,11 +433,11 @@ export default function ServiceContent({ id }: { id: number }) {
 
                                 <p>Authorization count</p>
 
-                                <p className={"text-sm text-white/75"}>This is an approximated number of users that have OAuth2 authorizations for your service. These numbers are updated every 6 hours.</p>
+                                <p className={"text-sm text-white/75"}>The number of users who authenticated to this service.</p>
 
                             </div>
 
-                            <p className={"flex flex-row gap-1 items-center mt-1"}><GoogleIcon icon={"person"} className={"select-none text-white/70"} /> 0 Individual Users</p>
+                            <p className={"flex flex-row gap-1 items-center mt-1"}><GoogleIcon icon={"person"} className={"select-none text-white/70"} /> { prettyNumber(service.used_by) } Individual Users</p>
 
                         </div>
 
