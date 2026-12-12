@@ -38,30 +38,14 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-
     return (
-
         <html
             lang="en"
             className={`${googleSans.variable} ${instrumentSans.variable} ${schibstedGrotesk.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
         >
         <body className="min-h-full flex flex-col">
-
-        <Suspense fallback={null}>
-            <UserProviders>{children}</UserProviders>
-        </Suspense>
-
+        <Providers>{children}</Providers>
         </body>
         </html>
-
     );
-
-}
-
-async function UserProviders({ children }: { children: React.ReactNode }) {
-
-    const user = await getIfUser();
-
-    return <Providers initialUser={user}>{children}</Providers>;
-
 }

@@ -3,27 +3,55 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Toaster } from "react-hot-toast";
 import { LayoutProvider } from "@/components/context/LayoutContext";
+import { getIfUser } from "@/lib/calls";
 import { getAccentColor } from "@/lib/settings";
 import type { Account } from "@/lib/types";
 
-export function Providers({ initialUser, children }: { initialUser: Account | null; children: ReactNode; }) {
+export function Providers({ children }: { children: ReactNode }) {
 
-    const [user, setUser] = useState<Account | null>(initialUser);
-    const [siteColor, setSiteColor] = useState(() => getAccentColor(initialUser));
+    const [user, setUser] = useState<Account | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [siteColor, setSiteColor] = useState(() => getAccentColor(null));
 
     useEffect(() => {
 
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setUser(initialUser);
-        setSiteColor(getAccentColor(initialUser));
+        let cancelled = false;
 
-    }, [initialUser]);
+        (async () => {
+
+            try {
+
+                const freshUser = await getIfUser();
+                if (cancelled) return;
+
+                setUser(freshUser);
+                setSiteColor(getAccentColor(freshUser));
+
+            } catch (err) {
+
+                console.error("Failed to load user", err);
+
+            } finally {
+
+                if (!cancelled) setLoading(false);
+
+            }
+
+        })();
+
+        return () => {
+
+            cancelled = true;
+
+        };
+
+    }, []);
 
     return (
 
         <>
 
-            {user ? (
+            {loading ? null : user ? (
 
                 <LayoutProvider value={{ user, setUser, siteColor, setSiteColor }}>
 
@@ -57,7 +85,6 @@ export function Providers({ initialUser, children }: { initialUser: Account | nu
                         iconTheme: { primary: "#dc2626", secondary: "#fff" },
                     },
                 }}
-
             />
 
         </>
