@@ -93,7 +93,7 @@ export default function ServicesContent() {
 
                                 <div className={"absolute top-3.5 right-[50%] translate-x-[50%] flex flex-col items-center justify-center w-32 h-32 bg-[#2e2e2e] border border-[#ffffff22] rounded-xl"}>
 
-                                    <p className={"font-mono text-4xl select-none"}>{ getInitials(service.name) }</p>
+                                    <ServiceAvatar service={service} />
 
                                 </div>
 
@@ -129,5 +129,33 @@ export default function ServicesContent() {
         </>
 
     )
+
+}
+
+function ServiceAvatar({ service }: { service: Service }) {
+
+    const [failedId, setFailedId] = useState<number | null>(null);
+
+    if (failedId === service.id) {
+
+        return (
+
+            <p className="font-mono text-4xl select-none">
+                {getInitials(service.name)}
+            </p>
+
+        );
+
+    }
+
+    return (
+
+        <img
+            src={`https://api.mcauth.net/v1/client/pfp?id=${encodeURIComponent(service.id)}`}
+            alt={`${service.name} avatar`}
+            onError={() => setFailedId(service.id)}
+        />
+
+    );
 
 }
