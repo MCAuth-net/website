@@ -191,7 +191,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
         if (pfpFile) {
 
-            const pfpRequest = await updateServicePfp(pfpFile);
+            const pfpRequest = await updateServicePfp(service.id, pfpFile);
 
             if (!pfpRequest.success) {
 
