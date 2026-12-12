@@ -35,9 +35,9 @@ export default function OAuthMenu() {
                             <div className={"relative flex flex-col items-center justify-center text-4xl font-mono w-20 h-20 bg-[#2e2e2e] border border-[#ffffff22] rounded-full shadow-md"}>
 
                                 <img
-                                    src={user.pfp ? "https://api.mcauth.net/v1/profile/pfp" : "https://nmsr.jgj52.dev/face/Polokalap"}
+                                    src={user.pfp ? "https://api.mcauth.net/v1/profile/pfp" : "https://nmsr.jgj52.dev/face/Polokalap?w=72"}
                                     alt={"Polokalap's pfp"}
-                                    className={user.pfp ? "w-full h-full" : "w-18 h-18"}
+                                    className={user.pfp ? "" : "w-16 h-16"}
                                 />
 
                             </div>
