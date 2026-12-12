@@ -142,7 +142,7 @@ export default function ServiceContent({ id }: { id: number }) {
             name !== defaultName ||
             description !== defaultDescription ||
             urls !== defaultUrls ||
-            pfpPreview !== defaultPfp
+            (pfpPreview !== defaultPfp && defaultPfp !== null)
         );
 
     }, [name, description, defaultName, defaultDescription, urls, defaultUrls, pfpPreview, defaultPfp]);
@@ -187,7 +187,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
     const handleSave = async () => {
 
-        if (pfpPreview !== defaultPfp && pfpFile) {
+        if ((pfpPreview !== defaultPfp) && pfpFile && defaultPfp) {
 
             const pfpRequest = await updateServicePfp(pfpFile);
 
