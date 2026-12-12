@@ -343,9 +343,10 @@ export async function changePfp(file: File): Promise<ServerResponse> {
 
 }
 
-export async function updateServicePfp(file: File): Promise<ServerResponse> {
+export async function updateServicePfp(id: number, file: File): Promise<ServerResponse> {
 
     const form = new FormData()
+    form.append("id", `${id}`);
     form.append("pfp", file)
 
     const res = await fetch("https://api.mcauth.net/v1/client/pfp/update", {
