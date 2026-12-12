@@ -91,7 +91,7 @@ export default function ServicesContent() {
                                 key={service.id}
                             >
 
-                                <div className={"absolute top-3.5 right-[50%] translate-x-[50%] flex flex-col items-center justify-center w-32 h-32 bg-[#2e2e2e] border border-[#ffffff22] rounded-xl"}>
+                                <div className={"absolute top-3.5 right-[50%] translate-x-[50%] flex flex-col items-center justify-center w-32 h-32 bg-[#2e2e2e] border border-[#ffffff22] rounded-xl overflow-hidden"}>
 
                                     <ServiceAvatar service={service} />
 
