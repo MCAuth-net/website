@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Google_Sans, Instrument_Sans, Schibsted_Grotesk } fr
 import "./globals.css";
 import { Providers } from "./providers";
 import { getIfUser } from "@/lib/calls";
+import {Suspense} from "react";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -36,19 +37,31 @@ export const metadata: Metadata = {
     description: "what here",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-
-    const user = await getIfUser();
+export default function RootLayout({ children }: LayoutProps<"/">) {
 
     return (
+
         <html
             lang="en"
             className={`${googleSans.variable} ${instrumentSans.variable} ${schibstedGrotesk.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
         >
         <body className="min-h-full flex flex-col">
-        <Providers initialUser={user}>{children}</Providers>
+
+        <Suspense fallback={null}>
+            <UserProviders>{children}</UserProviders>
+        </Suspense>
+
         </body>
         </html>
+
     );
+
+}
+
+async function UserProviders({ children }: { children: React.ReactNode }) {
+
+    const user = await getIfUser();
+
+    return <Providers initialUser={user}>{children}</Providers>;
 
 }
