@@ -142,7 +142,7 @@ export default function ServiceContent({ id }: { id: number }) {
             name !== defaultName ||
             description !== defaultDescription ||
             urls !== defaultUrls ||
-            (pfpPreview !== defaultPfp && defaultPfp !== null)
+            pfpFile !== null
         );
 
     }, [name, description, defaultName, defaultDescription, urls, defaultUrls, pfpPreview, defaultPfp]);
@@ -187,7 +187,9 @@ export default function ServiceContent({ id }: { id: number }) {
 
     const handleSave = async () => {
 
-        if ((pfpPreview !== defaultPfp) && pfpFile && defaultPfp) {
+        if (!service) return;
+
+        if (pfpFile) {
 
             const pfpRequest = await updateServicePfp(pfpFile);
 
@@ -198,7 +200,6 @@ export default function ServiceContent({ id }: { id: number }) {
             } else {
 
                 toast.success("Profile picture updated successfully!");
-
                 setDefaultPfp(pfpPreview);
                 setPfpPreview(null);
                 setPfpFile(null);
