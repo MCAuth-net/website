@@ -24,40 +24,7 @@ export default function Page() {
 
                 <NavBar />
 
-                <div className={"flex flex-col mt-40"}>
-
-                    <div className={"relative flex flex-col gap-4 border border-[#2e2e2e] border-b-0 w-full md:w-110 m-auto text-center p-4 rounded-t-2xl items-center duration-200"}>
-
-                        <div>
-
-                            <h2 className={"text-4xl"}>Authenticate</h2>
-                            <p className={"text-white/50"}>You are logging into <b>MCAuth</b>.</p>
-
-                        </div>
-
-                        <ServerSection />
-
-                        <div className={"absolute -bottom-2.75 bg-[#111111] pl-3 pr-3 select-none"}>
-
-                            <p className={"uppercase text-sm text-white/30"}>or</p>
-
-                        </div>
-
-                    </div>
-
-                    <div className={"flex flex-col gap-6 border border-[#2e2e2e] w-full md:w-110 m-auto text-center p-4 rounded-b-2xl shadow-xl"}>
-
-                        <div>
-
-                            <h2 className={"text-2xl md:text-3xl"}>Already have an account?</h2>
-
-                        </div>
-
-                        <LoginForm />
-
-                    </div>
-
-                </div>
+                <LoginForm />
 
             </div>
 
