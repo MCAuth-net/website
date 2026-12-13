@@ -4,37 +4,60 @@ import GoogleIcon from "@/components/icons/GoogleIcon";
 import { getAccentColor, getInitials } from "@/lib/settings";
 import { Account } from "@/lib/types";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import "@/components/loading/Loading.css";
 
 const LOADING = 1.4 * 1000;
+const REDIRECT_TIME = 3 * 1000;
 
 export default function OAuthMenu({ user, siteColor }: { user: Account, siteColor: string }) {
 
-    const [isLoading, setIsLoading] = useState(true);
+    const router = useRouter();
+
+    const [page, setPage] = useState(0);
+    const [redirectTimer, setRedirectTimer] = useState(REDIRECT_TIME / 1000);
 
     useEffect(() => {
 
-        setTimeout(() => {
+        const timer = setTimeout(() => setPage(1), LOADING);
+        return () => clearTimeout(timer);
 
-            setIsLoading(false);
+    }, []);
 
-        }, LOADING);
+    useEffect(() => {
 
-    }, [isLoading]);
+        if (page !== 2 || redirectTimer <= 0) return;
+
+        const timer = setTimeout(() => setRedirectTimer(t => t - 1), 1000);
+        return () => clearTimeout(timer);
+
+    }, [page, redirectTimer]);
+
+    useEffect(() => {
+
+        if (page === 2 && redirectTimer <= 0) router.push("https://mcauth.net/callback");
+
+    }, [page, redirectTimer, router]);
+
+    const handleAuthorization = () => {
+
+        setPage(2); // TODO: Add logic
+
+    };
 
     return (
 
         <>
 
-                <div className={`absolute bottom-[50%] right-[50%] flex flex-col gap-2 items-center translate-[50%] w-110 ${isLoading ? "h-60" : "h-165"} p-6 bg-[#1a1a1a] border border-[#ffffff22] rounded-2xl shadow-md duration-300 transition-[height] overflow-hidden`}>
+                <div className={`absolute bottom-[50%] right-[50%] flex flex-col gap-2 items-center translate-[50%] w-110 ${page == 0 ? "h-60" : page == 1 ? "h-165" : "h-60"} p-6 bg-[#1a1a1a] border border-[#ffffff22] rounded-2xl shadow-md duration-300 transition-[height] overflow-hidden`}>
 
-                    <div className={`absolute inset-0 ${isLoading ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`}>
+                    <div className={`absolute inset-0 ${page == 0 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`}>
 
                         <div className={"absolute inset-0 m-auto bg-[#3c8527] w-20 h-20 loading-animation"} />
 
                     </div>
 
-                    <div className={`flex flex-col gap-2 items-center ${isLoading ? "opacity-0 pointer-events-none" : "opacity-100"} duration-300 transition-opacity`}>
+                    <div className={`flex flex-col gap-2 items-center ${page == 1 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`}>
 
                         <div className={`flex flex-row gap-2 items-center p-2 m-2 text-center select-none`}>
 
@@ -190,11 +213,37 @@ export default function OAuthMenu({ user, siteColor }: { user: Account, siteColo
 
                             <div
                                 className={`flex flex-col items-center justify-center bg-[#${siteColor}dd] hover:bg-[#${siteColor}] cursor-pointer border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full duration-200`}
+                                onClick={async () => {
+
+                                    await handleAuthorization();
+
+                                }}
                             >
 
                                 <p className={"text-lg font-semibold select-none"}>Authorize</p>
 
                             </div>
+
+                        </div>
+
+                    </div>
+
+                    <div className={`absolute flex flex-col gap-2 items-center justify-center w-full pr-6 pl-6 ${page == 2 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`}>
+
+                        <h1 className={"text-3xl font-semibold"}>Authorized successfully!</h1>
+
+                        <GoogleIcon icon={"check_circle"} className={"select-none scale-400 m-10"} />
+
+                        <div
+                            className={`flex flex-col items-center justify-center bg-[#${siteColor}dd] hover:bg-[#${siteColor}] cursor-pointer border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full duration-200`}
+                            onClick={async () => {
+
+                                router.push("https://mcauth.net/callback");
+
+                            }}
+                        >
+
+                            <p className={"text-lg font-semibold select-none"}>Redirecting in { redirectTimer }...</p>
 
                         </div>
 
