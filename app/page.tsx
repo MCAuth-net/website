@@ -31,7 +31,7 @@ export default function Home() {
 
                       <Link
                           href={"/auth"}
-                          className={`relative bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] bottom-0 hover:bottom-0.5 pl-5 pr-5 pt-3 pb-3 !text-white rounded-sm select-none`}
+                          className={`relative bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] bottom-0 hover:bottom-0.5 pl-5 pr-5 pt-3 pb-3 !text-white rounded-lg shadow-md select-none`}
                       >
 
                           <p>Get started</p>
@@ -40,7 +40,7 @@ export default function Home() {
 
                       <Link
                           href={"/docs"}
-                          className={"relative bg-[#333333aa] hover:bg-[#333333cc] bottom-0 hover:bottom-0.5 pl-5 pr-5 pt-3 pb-3 !text-white rounded-sm select-none"}
+                          className={"relative bg-[#333333aa] hover:bg-[#333333cc] border border-[#ffffff22] bottom-0 hover:bottom-0.5 pl-5 pr-5 pt-3 pb-3 !text-white rounded-lg shadow-md select-none"}
                       >
 
                           <p>Documentation</p>
