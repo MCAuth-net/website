@@ -26,7 +26,7 @@ export default function OAuthMenu({ user, siteColor }: { user: Account, siteColo
 
     useEffect(() => {
 
-        if (page !== 2 || redirectTimer <= 0) return;
+        if (page !== 2 && page !== 3 || redirectTimer <= 0) return;
 
         const timer = setTimeout(() => setRedirectTimer(t => t - 1), 1000);
         return () => clearTimeout(timer);
@@ -36,12 +36,19 @@ export default function OAuthMenu({ user, siteColor }: { user: Account, siteColo
     useEffect(() => {
 
         if (page === 2 && redirectTimer <= 0) router.push("https://mcauth.net/callback");
+        if (page === 3 && redirectTimer <= 0) router.push("https://mcauth.net/callback");
 
     }, [page, redirectTimer, router]);
 
-    const handleAuthorization = () => {
+    const handleAuthorization = async () => {
 
         setPage(2); // TODO: Add logic
+
+    };
+
+    const handleCancel = async () => {
+
+        setPage(3); // TODO: Add logic
 
     };
 
@@ -49,7 +56,7 @@ export default function OAuthMenu({ user, siteColor }: { user: Account, siteColo
 
         <>
 
-                <div className={`absolute bottom-[50%] right-[50%] flex flex-col gap-2 items-center translate-[50%] w-110 ${page == 0 ? "h-60" : page == 1 ? "h-165" : "h-60"} p-6 bg-[#1a1a1a] border border-[#ffffff22] rounded-2xl shadow-md duration-300 transition-[height] overflow-hidden`}>
+                <div className={`absolute bottom-[50%] right-[50%] flex flex-col gap-2 items-center translate-[50%] w-110 ${page == 0 ? "h-60" : page == 1 ? "h-165" : "h-70"} p-6 bg-[#1a1a1a] border border-[#ffffff22] rounded-2xl shadow-md duration-300 transition-[height] overflow-hidden`}>
 
                     <div className={`absolute inset-0 ${page == 0 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`}>
 
@@ -205,6 +212,11 @@ export default function OAuthMenu({ user, siteColor }: { user: Account, siteColo
 
                             <div
                                 className={`flex flex-col items-center justify-center bg-[#262626] hover:bg-[#2e2e2e] border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full cursor-pointer duration-200`}
+                                onClick={async () => {
+
+                                    await handleCancel();
+
+                                }}
                             >
 
                                 <p className={"text-lg select-none"}>Cancel</p>
@@ -230,9 +242,42 @@ export default function OAuthMenu({ user, siteColor }: { user: Account, siteColo
 
                     <div className={`absolute flex flex-col gap-2 items-center justify-center w-full pr-6 pl-6 ${page == 2 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`}>
 
-                        <h1 className={"text-3xl font-semibold"}>Authorized successfully!</h1>
+
+                        <div className={"flex flex-col gap-1 items-center"}>
+
+                            <h1 className={"text-3xl font-semibold"}>Authorized successfully!</h1>
+                            <p className={"text-white/70"}>You&#39;ll be redirected soon.</p>
+
+                        </div>
 
                         <GoogleIcon icon={"check_circle"} className={"select-none scale-400 m-10"} />
+
+                        <div
+                            className={`flex flex-col items-center justify-center bg-[#${siteColor}dd] hover:bg-[#${siteColor}] cursor-pointer border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full duration-200`}
+                            onClick={async () => {
+
+                                router.push("https://mcauth.net/callback");
+
+                            }}
+                        >
+
+                            <p className={"text-lg font-semibold select-none"}>Redirecting in { redirectTimer }...</p>
+
+                        </div>
+
+                    </div>
+
+                    <div className={`absolute flex flex-col gap-2 items-center justify-center w-full pr-6 pl-6 ${page == 3 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`}>
+
+
+                        <div className={"flex flex-col gap-1 items-center"}>
+
+                            <h1 className={"text-3xl font-semibold"}>Authorization failed!</h1>
+                            <p className={"text-white/70"}>Authorization to Sample Service failed.</p>
+
+                        </div>
+
+                        <GoogleIcon icon={"cancel"} className={"select-none scale-400 m-10"} />
 
                         <div
                             className={`flex flex-col items-center justify-center bg-[#${siteColor}dd] hover:bg-[#${siteColor}] cursor-pointer border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full duration-200`}
