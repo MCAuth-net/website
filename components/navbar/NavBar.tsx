@@ -81,7 +81,7 @@ export default function NavBar() {
 
                                         <>
 
-                                            <Link className={`bg-[#${getAccentColor(user)}] hover:bg-[#${getAccentColor(user)}] pr-3 pl-3 pt-1 pb-1 !text-white rounded-md select-none`} href="/dashboard">Dashboard</Link>
+                                            <Link className={`bg-[#${getAccentColor(user)}] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] pr-3 pl-3 pt-1 pb-1 !text-white rounded-md shadow-md select-none`} href="/dashboard">Dashboard</Link>
 
                                         </>
 
@@ -94,7 +94,7 @@ export default function NavBar() {
                                         <>
 
                                             <Link className={"button-secondary select-none"} href="/auth">Log in</Link>
-                                            <Link className={`bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] pr-3 pl-3 pt-1 pb-1 !text-white rounded-md select-none`} href="/auth">Get started</Link>
+                                            <Link className={`bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] pr-3 pl-3 pt-1 pb-1 !text-white rounded-md shadow-md select-none`} href="/auth">Get started</Link>
 
                                         </>
 
@@ -155,8 +155,8 @@ export default function NavBar() {
 
                                     <div className={"absolute bottom-25 flex flex-row gap-2 w-screen z-2 p-2 justify-between"}>
 
-                                        <Link className={`flex flex-row items-center justify-center text-xl bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] !text-white rounded-md w-full h-12`} href={"/auth"}>Get Started</Link>
-                                        <Link className={"flex flex-row items-center justify-center text-xl bg-[#333333aa] hover:bg-[#333333cc] !text-white rounded-md w-full h-12"} href={"/auth"}>Sign in</Link>
+                                        <Link className={`flex flex-row items-center justify-center text-xl bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] !text-white rounded-md shadow-md w-full h-12`} href={"/auth"}>Get Started</Link>
+                                        <Link className={"flex flex-row items-center justify-center text-xl bg-[#333333aa] hover:bg-[#333333cc] border border-[#ffffff22] !text-white rounded-md shadow-md w-full h-12"} href={"/auth"}>Sign in</Link>
 
                                     </div>
 
