@@ -5,9 +5,8 @@ import { getAccentColor, getInitials } from "@/lib/settings";
 import { Account } from "@/lib/types";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import "@/components/loading/Loading.css";
 
-const LOADING = 1.4 * 1000;
+const LOADING = 0.4;
 const REDIRECT_TIME = 3 * 1000;
 
 export default function OAuthMenu({ user, siteColor }: { user: Account, siteColor: string }) {
@@ -19,7 +18,7 @@ export default function OAuthMenu({ user, siteColor }: { user: Account, siteColo
 
     useEffect(() => {
 
-        const timer = setTimeout(() => setPage(1), LOADING);
+        const timer = setTimeout(() => setPage(1), LOADING * 1000);
         return () => clearTimeout(timer);
 
     }, []);
@@ -58,11 +57,7 @@ export default function OAuthMenu({ user, siteColor }: { user: Account, siteColo
 
                 <div className={`absolute bottom-[50%] right-[50%] flex flex-col gap-2 items-center translate-[50%] w-110 ${page == 0 ? "h-60" : page == 1 ? "h-165" : "h-70"} p-6 bg-[#1a1a1a] border border-[#ffffff22] rounded-2xl shadow-md duration-300 transition-[height] overflow-hidden`}>
 
-                    <div className={`absolute inset-0 ${page == 0 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`}>
-
-                        <div className={"absolute inset-0 m-auto bg-[#3c8527] w-20 h-20 loading-animation"} />
-
-                    </div>
+                    <div className={`absolute inset-0 ${page == 0 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`} />
 
                     <div className={`flex flex-col gap-2 items-center ${page == 1 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`}>
 

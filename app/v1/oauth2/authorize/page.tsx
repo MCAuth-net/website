@@ -4,6 +4,7 @@ import OAuthMenu from "@/components/oauth-menu/OAuthMenu";
 import LoginForm from "@/app/account/auth/LoginForm";
 import { useLayout } from "@/components/context/LayoutContext";
 import "./page.css";
+import Loading from "@/components/loading/Loading";
 
 export default function Page() {
 
@@ -21,6 +22,8 @@ export default function Page() {
 
                 </div>
 
+                <Loading seconds={1.4} />
+
             </>
 
         )
@@ -36,6 +39,8 @@ export default function Page() {
                  <OAuthMenu user={user} siteColor={siteColor} />
 
              </div>
+
+             <Loading seconds={0.4} />
 
          </>
 
