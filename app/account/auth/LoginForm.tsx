@@ -120,7 +120,7 @@ export default function LoginForm({ onSuccess, onFail, setExternalUser }: { onSu
 
             <div className={"flex flex-col mt-40"}>
 
-                <div className={"relative flex flex-col gap-4 border border-[#2e2e2e] border-b-0 w-full min-w-90 md:w-110 m-auto text-center p-4 rounded-t-2xl items-center duration-200"}>
+                <div className={"relative flex flex-col gap-4 border border-[#2e2e2e] border-b-0 w-90 md:w-110 m-auto text-center p-4 rounded-t-2xl items-center"}>
 
                     <div>
 
@@ -139,7 +139,7 @@ export default function LoginForm({ onSuccess, onFail, setExternalUser }: { onSu
 
                 </div>
 
-                <div className={"flex flex-col gap-6 border border-[#2e2e2e] w-full md:w-110 m-auto text-center p-4 rounded-b-2xl shadow-xl"}>
+                <div className={"flex flex-col gap-6 border border-[#2e2e2e] w-90 md:w-110 m-auto text-center p-4 rounded-b-2xl shadow-xl"}>
 
                     <div>
 
