@@ -101,6 +101,15 @@ export default function LoginForm({ onSuccess, onFail, setExternalUser }: { onSu
 
         }
 
+        if (setExternalUser) setExternalUser(freshUser);
+
+        if (onSuccess) {
+
+            onSuccess();
+            return;
+
+        }
+
         setTimeout(() => window.location.href = "/dashboard", 2000);
 
     };
