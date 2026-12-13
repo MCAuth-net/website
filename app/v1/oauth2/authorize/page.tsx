@@ -9,19 +9,15 @@ export default function Page() {
 
     const { user, setUser, loading, siteColor, setSiteColor } = useLayout();
 
-    if (!user) {
+    if (user) {
 
         return (
 
             <>
 
-                <div className={"relative flex flex-col gap-2 w-full h-screen"}>
+                <div className={"relative flex flex-col gap-2 w-full h-screen pt-40"}>
 
-                    <div className={"absolute bottom-[50%] right-[50%] translate-[50%] flex flex-col items-center justify-center mb-20"}>
-
-                        <LoginForm onSuccess={() => {}} onFail={() => {}} setExternalUser={setUser} />
-
-                    </div>
+                    <LoginForm onSuccess={() => {}} onFail={() => {}} setExternalUser={setUser} />
 
                 </div>
 
