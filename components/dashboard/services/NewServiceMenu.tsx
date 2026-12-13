@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 import { Account } from "@/lib/types";
 import { Dispatch, SetStateAction, useState } from "react";
 import { getAccentColor } from "@/lib/settings";
-import { createService } from "@/lib/calls";
+import {createService, updateServicePfp} from "@/lib/calls";
 import { useRouter } from "next/navigation";
 
 export default function NewServiceMenu(
@@ -75,6 +75,22 @@ export default function NewServiceMenu(
         } else {
 
             toast.success("Service created successfully!");
+
+            if (pfpFile && createRequest.id) {
+
+                const pfpRequest = await updateServicePfp(createRequest.id, pfpFile);
+
+                if (!pfpRequest.success) {
+
+                    toast.error(pfpRequest.error || "Couldn't set profile picture");
+
+                } else {
+
+                    toast.success("Profile picture set successfully!");
+
+                }
+
+            }
 
             sessionStorage.setItem(`${createRequest.id}_secret_token`, JSON.stringify({ value: `${createRequest.secret}`, exp: Date.now() + 60_000 }));
 
