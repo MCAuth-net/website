@@ -4,7 +4,8 @@ import { createContext, Dispatch, SetStateAction, useContext } from "react";
 import { Account } from "@/lib/types";
 
 type LayoutProvider = {
-    user: Account;
+    user: Account | null;
+    loading: boolean;
     setUser: Dispatch<SetStateAction<Account | null>>;
     siteColor: string;
     setSiteColor: Dispatch<SetStateAction<string>>;

@@ -51,19 +51,11 @@ export function Providers({ children }: { children: ReactNode }) {
 
         <>
 
-            {loading ? null : user ? (
+            <LayoutProvider value={{ user, loading, setUser, siteColor, setSiteColor }}>
 
-                <LayoutProvider value={{ user, setUser, siteColor, setSiteColor }}>
+                {children}
 
-                    {children}
-
-                </LayoutProvider>
-
-            ) : (
-
-                children
-
-            )}
+            </LayoutProvider>
 
             <Toaster
                 position="bottom-right"

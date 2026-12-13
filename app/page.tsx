@@ -8,16 +8,11 @@ import {useEffect, useState} from "react";
 import { Account } from "@/lib/types";
 import { getIfUser } from "@/lib/calls";
 import Footer from "@/components/footer/Footer";
+import {useLayout} from "@/components/context/LayoutContext";
 
 export default function Home() {
 
-    const [user, setUser] = useState<Account | null>(null);
-
-    useEffect(() => {
-
-        void getIfUser().then(setUser);
-
-    }, []);
+    const { user, setUser, siteColor, setSiteColor } = useLayout();
 
   return (
 

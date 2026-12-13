@@ -36,7 +36,7 @@ export default function OAuthMenu() {
 
                                 <img
                                     src={user.pfp ? "https://api.mcauth.net/v1/profile/pfp" : "https://nmsr.jgj52.dev/face/Polokalap?w=72"}
-                                    alt={"Polokalap's pfp"}
+                                    alt={`${ user.display_name }'s pfp`}
                                     className={user.pfp ? "" : "w-16 h-16"}
                                 />
 
