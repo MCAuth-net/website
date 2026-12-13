@@ -15,7 +15,7 @@ export default function Page() {
 
             <>
 
-                <div className={"relative flex flex-col gap-2 items-center justify-center w-full h-screen"}>
+                <div className={"relative flex flex-col gap-2 items-center justify-center w-full h-screen pb-30 md:p-1"}>
 
                     <LoginForm onSuccess={() => {}} onFail={() => {}} setExternalUser={setUser} />
 
