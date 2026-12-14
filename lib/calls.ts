@@ -1075,14 +1075,13 @@ export async function getService(id: number): Promise<Service | null> {
         return services.find(service => service.id === id) ?? null;
     }
 
-    const res = await fetch("https://api.mcauth.net/v1/client", {
+    const res = await fetch(`https://api.mcauth.net/v1/client?id=${id}`, {
         method: "GET",
         credentials: "include",
         headers: {
             Accept: "application/json",
         },
-        cache: "no-store",
-        body: JSON.stringify({ id })
+        cache: "no-store"
     });
 
     return res.json();
