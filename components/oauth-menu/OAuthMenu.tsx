@@ -9,6 +9,15 @@ import { useRouter } from "next/navigation";
 const LOADING = 0.4;
 const REDIRECT_TIME = 3 * 1000;
 
+const messages = [
+    "Read you a bedtime story",
+    "Leak secret documents on War Thunder forums",
+    "YEET THE CROISSANT",
+    "Argue with your microwave",
+    "Declare war on Luxembourg",
+    "Eat cereal with a fork"
+]
+
 export default function OAuthMenu({ user, siteColor, service }: { user: Account, siteColor: string, service: Service }) {
 
     const router = useRouter();
@@ -16,6 +25,7 @@ export default function OAuthMenu({ user, siteColor, service }: { user: Account,
     const [page, setPage] = useState(0);
     const [redirectTimer, setRedirectTimer] = useState(REDIRECT_TIME / 1000);
     const [servicePfp, setServicePfp] = useState<string | null>(null);
+    const [randomMessage, setRandomMessage] = useState("");
 
     const creation = new Date(service.created).toLocaleDateString("en-US", {
         month: "short",
@@ -45,6 +55,12 @@ export default function OAuthMenu({ user, siteColor, service }: { user: Account,
             }
 
         })();
+
+        if (messages.length === 0) return;
+
+        const randomIndex = Math.floor(Math.random() * messages.length);
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setRandomMessage(messages[randomIndex]);
 
         const timer = setTimeout(() => setPage(1), LOADING * 1000);
         return () => clearTimeout(timer);
@@ -83,7 +99,7 @@ export default function OAuthMenu({ user, siteColor, service }: { user: Account,
 
         <>
 
-                <div className={`absolute bottom-[50%] right-[50%] flex flex-col gap-2 items-center translate-[50%] w-110 ${page == 0 ? "h-60" : page == 1 ? "min-h-165" : "h-70"} p-6 bg-[#1a1a1a] border border-[#ffffff22] rounded-2xl shadow-md duration-300 transition-[height] overflow-hidden`}>
+                <div className={`absolute bottom-[50%] right-[50%] flex flex-col gap-2 items-center translate-[50%] w-full md:w-110 ${page == 0 ? "h-60" : page == 1 ? "min-h-165" : "h-70"} p-6 bg-[#1a1a1a] border border-[#ffffff22] rounded-2xl shadow-md duration-300 transition-[height] overflow-hidden`}>
 
                     <div className={`absolute inset-0 ${page == 0 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`} />
 
@@ -194,7 +210,7 @@ export default function OAuthMenu({ user, siteColor, service }: { user: Account,
 
                                     </div>
 
-                                    <p>Read you a bedtime story</p>
+                                    <p>{ randomMessage }</p>
 
                                 </div>
 
