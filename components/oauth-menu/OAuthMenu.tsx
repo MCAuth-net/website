@@ -1,7 +1,7 @@
 "use client"
 
 import GoogleIcon from "@/components/icons/GoogleIcon";
-import {getAccentColor, getInitials, prettyNumber} from "@/lib/settings";
+import {getAccentColor, getInitials, getScopeDescription, prettyNumber} from "@/lib/settings";
 import {Account, Service} from "@/lib/types";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -18,7 +18,7 @@ const messages = [
     "Eat cereal with a fork"
 ]
 
-export default function OAuthMenu({ user, siteColor, service }: { user: Account, siteColor: string, service: Service }) {
+export default function OAuthMenu({ user, siteColor, service, scopes }: { user: Account, siteColor: string, service: Service, scopes: string[] }) {
 
     const router = useRouter();
 
@@ -99,7 +99,7 @@ export default function OAuthMenu({ user, siteColor, service }: { user: Account,
 
         <>
 
-                <div className={`absolute bottom-[50%] right-[50%] flex flex-col gap-2 items-center translate-[50%] w-full sm:w-110 ${page == 0 ? "h-60" : page == 1 ? "min-h-165" : "h-70"} p-6 bg-[#1a1a1a] border border-[#ffffff22] rounded-2xl shadow-md duration-300 transition-[height] overflow-hidden`}>
+                <div className={`absolute bottom-[50%] right-[50%] flex flex-col gap-2 items-center translate-[50%] w-full sm:w-110 ${page == 0 ? "h-60" : page == 1 ? "min-h-155" : "h-70"} p-6 bg-[#1a1a1a] border border-[#ffffff22] rounded-2xl shadow-md duration-300 transition-[height] overflow-hidden`}>
 
                     <div className={`absolute inset-0 ${page == 0 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`} />
 
@@ -178,29 +178,33 @@ export default function OAuthMenu({ user, siteColor, service }: { user: Account,
 
                             <div className={"flex flex-col gap-3"}>
 
-                                <div className={"flex flex-row gap-2 items-center"}>
+                                { scopes.map((scope, index) => {
 
-                                    <div className={"flex flex-col items-center justify-center w-5 h-5 bg-[#7e7e7e] rounded-full"}>
+                                    const description = getScopeDescription(scope);
 
-                                        <GoogleIcon icon={"check"} className={"select-none text-[#1e1e1e] scale-75"} />
+                                    if (!description) return null;
 
-                                    </div>
+                                    return (
 
-                                    <p>Access your Minecraft username</p>
+                                        <div
+                                            className={"flex flex-row gap-2 items-center"}
+                                            key={index}
+                                        >
 
-                                </div>
+                                            <div
+                                                className={"flex flex-col items-center justify-center w-5 h-5 bg-[#7e7e7e] rounded-full"}>
 
-                                <div className={"flex flex-row gap-2 items-center"}>
+                                                <GoogleIcon icon={"check"} className={"select-none text-[#1e1e1e] scale-75"}/>
 
-                                    <div className={"flex flex-col items-center justify-center w-5 h-5 bg-[#7e7e7e] rounded-full"}>
+                                            </div>
 
-                                        <GoogleIcon icon={"check"} className={"select-none text-[#1e1e1e] scale-75"} />
+                                            <p>{ description }</p>
 
-                                    </div>
+                                        </div>
 
-                                    <p>Access your email address</p>
+                                    )
 
-                                </div>
+                                })}
 
                                 <div className={"flex flex-row gap-2 items-center opacity-50"}>
 

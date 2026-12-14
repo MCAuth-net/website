@@ -117,3 +117,20 @@ export function prettyNumber(value: number): string {
     return `${value}`;
 
 }
+
+export function getScopeDescription(scope: string): string | null {
+
+    switch (scope.toLowerCase()) {
+
+        case "ip":
+            return "Access your IP Address";
+
+        case "name":
+            return "Access your Minecraft details";
+
+        default:
+            return null;
+
+    }
+
+}
