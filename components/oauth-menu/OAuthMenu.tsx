@@ -85,7 +85,7 @@ export default function OAuthMenu({ user, siteColor, service }: { user: Account,
 
                         <div className={`flex flex-row gap-2 items-center p-2 m-2 text-center select-none`}>
 
-                            <div className={"relative flex flex-col items-center justify-center text-4xl font-mono w-20 h-20 bg-[#2e2e2e] border border-[#ffffff22] rounded-full shadow-md"}>
+                            <div className={"relative flex flex-col items-center justify-center text-4xl font-mono w-20 h-20 bg-[#2e2e2e] border border-[#ffffff22] rounded-full shadow-md overflow-hidden"}>
 
                                 {
                                     servicePfp ?
