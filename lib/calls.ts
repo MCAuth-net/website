@@ -1015,9 +1015,11 @@ export function getCountryName(code: string, locale: string = "en"): string | un
 
 }
 
+
 export async function getService(id: number): Promise<Service | null> {
 
-    const services = [
+    const services: Service[] = [
+
         {
             id: 1,
             name: "Sample Service",
@@ -1025,16 +1027,19 @@ export async function getService(id: number): Promise<Service | null> {
             owner: 1,
             redirect_uris: ["https://mcauth.net/callback"],
             created: Date.now() - 1000 * 60 * 2,
-            used_by: 4000
+            used_by: 4000,
         },
         {
             id: 2,
             name: "Cool Minecraft Network",
             description: "Single sign-on for the forums and the web store",
             owner: 1,
-            redirect_uris: ["https://forums.coolmc.net/auth/callback", "https://store.coolmc.net/callback"],
+            redirect_uris: [
+                "https://forums.coolmc.net/auth/callback",
+                "https://store.coolmc.net/callback",
+            ],
             created: Date.now() - 1000 * 60 * 2,
-            used_by: 4000
+            used_by: 4000,
         },
         {
             id: 3,
@@ -1043,7 +1048,7 @@ export async function getService(id: number): Promise<Service | null> {
             owner: 1,
             redirect_uris: ["http://localhost:3000/callback"],
             created: Date.now() - 1000 * 60 * 2,
-            used_by: 4000
+            used_by: 4000,
         },
         {
             id: 4,
@@ -1052,7 +1057,7 @@ export async function getService(id: number): Promise<Service | null> {
             owner: 1,
             redirect_uris: ["https://speedrun.example.com/oauth/mcauth"],
             created: Date.now() - 1000 * 60 * 2,
-            used_by: 4000
+            used_by: 4000,
         },
         {
             id: 5,
@@ -1061,25 +1066,45 @@ export async function getService(id: number): Promise<Service | null> {
             owner: 1,
             redirect_uris: [],
             created: Date.now() - 1000 * 60 * 2,
-            used_by: 4000
-        }
+            used_by: 4000,
+        },
+
     ];
 
     if (process.env.NEXT_PUBLIC_PRODUCTION === "false") {
-        return services.find((s) => s.id === id) ?? null;
+
+        return services.find(service => service.id === id) ?? null;
+
     }
 
-    const res = await fetch("https://api.mcauth.net/v1/clients", {
-        method: "GET",
-        credentials: "include",
-        headers: { accept: "application/json" },
-        cache: "no-store",
-    });
+    try {
 
-    if (!res.ok) return null;
+        const res = await fetch("https://api.mcauth.net/v1/clients", {
+            method: "GET",
+            credentials: "include",
+            headers: {
+                Accept: "application/json",
+            },
+            cache: "no-store",
+        });
 
-    const clients: Service[] = await res.json();
-    return clients.find((c) => c.id === id) ?? null;
+        if (!res.ok) {
+
+            console.error("Failed to fetch OAuth clients:", res.status);
+            return null;
+
+        }
+
+        const clients: Service[] = await res.json();
+
+        return clients.find(client => client.id === id) ?? null;
+
+    } catch (error) {
+
+        console.error("Error fetching OAuth client:", error);
+        return null;
+
+    }
 
 }
 

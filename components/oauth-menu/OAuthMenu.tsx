@@ -2,26 +2,48 @@
 
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import { getAccentColor, getInitials } from "@/lib/settings";
-import { Account } from "@/lib/types";
+import {Account, Service} from "@/lib/types";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 const LOADING = 0.4;
 const REDIRECT_TIME = 3 * 1000;
 
-export default function OAuthMenu({ user, siteColor }: { user: Account, siteColor: string }) {
+export default function OAuthMenu({ user, siteColor, service }: { user: Account, siteColor: string, service: Service }) {
 
     const router = useRouter();
 
     const [page, setPage] = useState(0);
     const [redirectTimer, setRedirectTimer] = useState(REDIRECT_TIME / 1000);
+    const [servicePfp, setServicePfp] = useState<string | null>(null);
 
     useEffect(() => {
+
+        (async () => {
+
+            try {
+
+                const response = await fetch(
+                    `https://api.mcauth.net/v1/client/pfp?id=${encodeURIComponent(service.id)}`
+                );
+
+                if (!response.ok) return;
+
+                const blob = await response.blob();
+                setServicePfp(URL.createObjectURL(blob));
+
+            } catch (err) {
+
+                console.error("Failed to fetch profile picture:", err);
+
+            }
+
+        })();
 
         const timer = setTimeout(() => setPage(1), LOADING * 1000);
         return () => clearTimeout(timer);
 
-    }, []);
+    }, [service.id]);
 
     useEffect(() => {
 
@@ -65,7 +87,16 @@ export default function OAuthMenu({ user, siteColor }: { user: Account, siteColo
 
                             <div className={"relative flex flex-col items-center justify-center text-4xl font-mono w-20 h-20 bg-[#2e2e2e] border border-[#ffffff22] rounded-full shadow-md"}>
 
-                                <p>{ getInitials("Sample Service") }</p>
+                                {
+                                    servicePfp ?
+                                        <img
+                                            src={servicePfp}
+                                            alt={"Service profile picture"}
+                                            className={"select-none w-full h-full object-cover"}
+                                        />
+                                            :
+                                        <p className="font-mono text-4xl select-none">{ getInitials(service.name) }</p>
+                                }
 
                             </div>
 

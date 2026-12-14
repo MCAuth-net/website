@@ -1,17 +1,19 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import {useEffect, useState, type ReactNode, Suspense} from "react";
 import { Toaster } from "react-hot-toast";
 import { LayoutProvider } from "@/components/context/LayoutContext";
 import { getIfUser } from "@/lib/calls";
 import { getAccentColor } from "@/lib/settings";
 import type { Account } from "@/lib/types";
+import {ReadonlyURLSearchParams, useSearchParams} from "next/navigation";
 
 export function Providers({ children }: { children: ReactNode }) {
 
     const [user, setUser] = useState<Account | null>(null);
     const [loading, setLoading] = useState(true);
     const [siteColor, setSiteColor] = useState(() => getAccentColor(null));
+    const [searchParams, setSearchParams] = useState<ReadonlyURLSearchParams | null>(null);
 
     useEffect(() => {
 
@@ -51,7 +53,7 @@ export function Providers({ children }: { children: ReactNode }) {
 
         <>
 
-            <LayoutProvider value={{ user, loading, setUser, siteColor, setSiteColor }}>
+            <LayoutProvider value={{ user, loading, setUser, siteColor, setSiteColor, searchParams }}>
 
                 {children}
 
@@ -79,8 +81,28 @@ export function Providers({ children }: { children: ReactNode }) {
                 }}
             />
 
+            <Suspense fallback={null}>
+
+                <SearchParamsSync onChange={setSearchParams} />
+
+            </Suspense>
+
         </>
 
     );
+
+}
+
+function SearchParamsSync({ onChange }: { onChange: (p: ReadonlyURLSearchParams) => void }) {
+
+    const searchParams = useSearchParams();
+
+    useEffect(() => {
+
+        onChange(searchParams);
+
+    }, [searchParams, onChange]);
+
+    return null;
 
 }
