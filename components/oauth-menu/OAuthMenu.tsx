@@ -99,7 +99,7 @@ export default function OAuthMenu({ user, siteColor, service }: { user: Account,
 
         <>
 
-                <div className={`absolute bottom-[50%] right-[50%] flex flex-col gap-2 items-center translate-[50%] w-full md:w-110 ${page == 0 ? "h-60" : page == 1 ? "min-h-165" : "h-70"} p-6 bg-[#1a1a1a] border border-[#ffffff22] rounded-2xl shadow-md duration-300 transition-[height] overflow-hidden`}>
+                <div className={`absolute bottom-[50%] right-[50%] flex flex-col gap-2 items-center translate-[50%] w-full sm:w-110 ${page == 0 ? "h-60" : page == 1 ? "min-h-165" : "h-70"} p-6 bg-[#1a1a1a] border border-[#ffffff22] rounded-2xl shadow-md duration-300 transition-[height] overflow-hidden`}>
 
                     <div className={`absolute inset-0 ${page == 0 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`} />
 
