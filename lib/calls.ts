@@ -1072,39 +1072,20 @@ export async function getService(id: number): Promise<Service | null> {
     ];
 
     if (process.env.NEXT_PUBLIC_PRODUCTION === "false") {
-
         return services.find(service => service.id === id) ?? null;
-
     }
 
-    try {
+    const res = await fetch("https://api.mcauth.net/v1/client", {
+        method: "GET",
+        credentials: "include",
+        headers: {
+            Accept: "application/json",
+        },
+        cache: "no-store",
+        body: JSON.stringify({ id })
+    });
 
-        const res = await fetch("https://api.mcauth.net/v1/clients", {
-            method: "GET",
-            credentials: "include",
-            headers: {
-                Accept: "application/json",
-            },
-            cache: "no-store",
-        });
-
-        if (!res.ok) {
-
-            console.error("Failed to fetch OAuth clients:", res.status);
-            return null;
-
-        }
-
-        const clients: Service[] = await res.json();
-
-        return clients.find(client => client.id === id) ?? null;
-
-    } catch (error) {
-
-        console.error("Error fetching OAuth client:", error);
-        return null;
-
-    }
+    return res.json();
 
 }
 
