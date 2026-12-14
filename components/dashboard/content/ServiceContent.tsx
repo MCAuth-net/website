@@ -11,6 +11,7 @@ import { Service } from "@/lib/types";
 import { useEffect, useState } from "react";
 import Menu2fa from "@/components/2fa-menu/2fa";
 import DeleteServiceMenu from "@/components/dashboard/change-menu/DeleteServiceMenu";
+import ServiceNavbar from "@/components/dashboard/services/ServiceNavbar";
 
 export default function ServiceContent({ id }: { id: number }) {
 
@@ -274,6 +275,8 @@ export default function ServiceContent({ id }: { id: number }) {
                 <p className={"text-white/70"}>What should we call your creation? What icon should it represent? Tell us here!</p>
 
                 <div className={"flex flex-col md:flex-row gap-10 justify-between w-full min-h-100 mt-10"}>
+
+                    <ServiceNavbar service={service} />
 
                     <div className={"flex flex-col gap-1"}>
 
