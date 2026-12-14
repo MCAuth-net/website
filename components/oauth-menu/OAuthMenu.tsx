@@ -17,12 +17,11 @@ export default function OAuthMenu({ user, siteColor, service }: { user: Account,
     const [redirectTimer, setRedirectTimer] = useState(REDIRECT_TIME / 1000);
     const [servicePfp, setServicePfp] = useState<string | null>(null);
 
-    const creation = new Date(service.created * 1000).toLocaleDateString('en-US', {
-        month: 'short',
-        day: '2-digit',
-        year: 'numeric',
-        timeZone: 'UTC',
-    }).replace(',', '');
+    const creation = new Date(service.created).toLocaleDateString("en-US", {
+        month: "short",
+        day: "2-digit",
+        year: "numeric"
+    });
 
     useEffect(() => {
 
