@@ -126,7 +126,7 @@ export default function OAuthMenu({ user, siteColor, service }: { user: Account,
 
                         <div className={"flex flex-row gap-2 items-center"}>
 
-                            <p className={"text-xl font-semibold"}>Sample Service</p>
+                            <p className={"text-xl font-semibold"}>{ service.name }</p>
 
                             <div className={`font-semibold text-sm uppercase pr-1 pl-1 bg-[#${getAccentColor(user)}] rounded-md shadow-md select-none`}>
 
@@ -152,7 +152,7 @@ export default function OAuthMenu({ user, siteColor, service }: { user: Account,
 
                         <div className={"flex flex-col gap-3 w-full p-4 pr-6 pl-6 pt-6 bg-[#2e2e2e] border border-[#ffffff22] rounded-xl"}>
 
-                            <p className={"text-sm font-medium"}>This will allow the developer of Sample Service to:</p>
+                            <p className={"text-sm font-medium"}>This will allow the developer of { service.name } to:</p>
 
                             <div className={"flex flex-col gap-3"}>
 
@@ -202,7 +202,7 @@ export default function OAuthMenu({ user, siteColor, service }: { user: Account,
 
                                     <GoogleIcon icon={"lock"} className={"select-none scale-75"} type={"filled"} />
 
-                                    <p className={"text-[12px] leading-4"}>The developer of Sample Service&#39;s privacy policy and terms of service apply to this application. MCAuth&#39;s <a className={`text-[#${siteColor}] hover:underline`} href={"/docs/terms-of-service"}>Privacy Policy</a> applies to data it receives.</p>
+                                    <p className={"text-[12px] leading-4"}>The developer of { service.name }&#39;s privacy policy and terms of service apply to this application. MCAuth&#39;s <a className={`text-[#${siteColor}] hover:underline`} href={"/docs/terms-of-service"}>Privacy Policy</a> applies to data it receives.</p>
 
                                 </div>
 
@@ -299,7 +299,7 @@ export default function OAuthMenu({ user, siteColor, service }: { user: Account,
                         <div className={"flex flex-col gap-1 items-center"}>
 
                             <h1 className={"text-3xl font-semibold"}>Authorization failed!</h1>
-                            <p className={"text-white/70"}>Authorization to Sample Service failed.</p>
+                            <p className={"text-white/70"}>Authorization to { service.name } failed.</p>
 
                         </div>
 
