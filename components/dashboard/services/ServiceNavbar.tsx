@@ -96,20 +96,18 @@ export default function ServiceNavbar({ service }: { service: Service }) {
 
                     <div className={"flex flex-row gap-2 items-center max-w-full"}>
 
-                        <div className={"relative flex flex-col items-center justify-center min-w-9 min-h-9 p-1 bg-[#2e2e2e] border border-[#ffffff22] rounded-full overflow-hidden"}>
+                        <div className={"relative flex flex-col items-center justify-center w-9 h-9 p-1 bg-[#2e2e2e] border border-[#ffffff22] rounded-full overflow-hidden"}>
 
-                            {
+                            <img
+                                src={`https://api.mcauth.net/v1/client/pfp?id=${encodeURIComponent(service.id)}`}
+                                alt={""}
+                                className={"absolute select-none w-full h-full object-cover z-1"}
+                                onError={(e) => {
+                                    e.currentTarget.style.display = "none";
+                                }}
+                            />
 
-                                servicePfp ?
-                                    <img
-                                        src={servicePfp || ""}
-                                        alt={"Service profile picture"}
-                                        className={"absolute select-none w-full h-full object-cover"}
-                                    />
-                                    :
-                                    <p className="font-mono text-md select-none">{getInitials(service.name)}</p>
-
-                            }
+                            <p className="font-mono text-md select-none">{getInitials(service.name)}</p>
 
                         </div>
 
