@@ -14,6 +14,9 @@ export default function OAuthContent() {
 
     const [service, setService] = useState<Service | null>(null);
     const [scopes, setScopes] = useState<string[] | null>(null);
+    const [redirect_uri, setRedirectUri] = useState<string | null>(null);
+    const [state, setState] = useState<string | null>(null);
+    const [code_challenge, setCodeChallenge] = useState<string | null>(null);
 
     useEffect(() => {
 
@@ -34,6 +37,10 @@ export default function OAuthContent() {
 
             setScopes(rawScopes.split(","));
 
+            setRedirectUri(searchParams.get("redirect_uri") || "");
+            setState(searchParams.get("state") || "");
+            setCodeChallenge(searchParams.get("code_challenge") || "");
+
         })();
 
     }, [searchParams]);
@@ -52,13 +59,41 @@ export default function OAuthContent() {
 
     }
 
-    if (!service || !scopes) {
+    if (!service || !scopes || !redirect_uri || !state || !code_challenge) {
 
         return (
 
             <>
 
-                <OAuthError title={service ? scopes ? "" : "Missing Scopes!" : "Missing Client!"} />
+                <OAuthError
+                    title={
+                        !service
+                        ? "Missing Client!"
+                        : !scopes
+                        ? "Missing Scopes!"
+                        : !redirect_uri
+                        ? "Missing Redirect URI!"
+                        : !state
+                        ? "Missing State!"
+                        : !code_challenge
+                        ? "Missing Code Challenge!"
+                        : "Missing Parameters!"
+                    }
+                />
+
+            </>
+
+        )
+
+    }
+
+    if (!service.redirect_uris.includes(redirect_uri)) {
+
+        return (
+
+            <>
+
+                <OAuthError title={"Invalid redirect uri!"} />
 
             </>
 
