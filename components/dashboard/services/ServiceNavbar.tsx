@@ -2,12 +2,12 @@
 
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import { Service } from "@/lib/types";
-import { useEffect, useRef, useState } from "react";
+import {Dispatch, SetStateAction, useEffect, useRef, useState} from "react";
 import { getInitials } from "@/lib/settings";
 import { listClients } from "@/lib/calls";
 import { useRouter } from "next/navigation";
 
-export default function ServiceNavbar({ service }: { service: Service }) {
+export default function ServiceNavbar({ service, page, setPage }: { service: Service, page: number, setPage: Dispatch<SetStateAction<number>> }) {
 
     const router = useRouter();
     const dropdownRef = useRef<HTMLDivElement>(null);
@@ -15,7 +15,15 @@ export default function ServiceNavbar({ service }: { service: Service }) {
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [servicePfp, setServicePfp] = useState<string | null>(null);
 
+    const [categoriesOpen, setCategoriesOpen] = useState<Record<number, boolean>>({});
+
     const [services, setServices] = useState<Service[]>([]);
+
+    const isOpen = (id: number): boolean => {
+
+        return categoriesOpen[id];
+
+    };
 
     useEffect(() => {
 
@@ -165,6 +173,64 @@ export default function ServiceNavbar({ service }: { service: Service }) {
                             )
 
                         })}
+
+                    </div>
+
+                </div>
+
+                <div className={"flex flex-col gap-2 mt-2"}>
+
+                    <div
+                        className={"relative flex flex-row gap-2 select-none p-1 cursor-pointer"}
+                        onClick={() => {
+
+                            setCategoriesOpen(prevState => ({
+                                ...prevState,
+                                0: !isOpen(0)
+                            }));
+
+                        }}
+                    >
+
+                        <GoogleIcon icon={"home"} type={"filled"} />
+
+                        <p className={`font-semibold`}>Overview</p>
+
+                        <div className={"absolute right-2"}>
+
+                            <GoogleIcon icon={"keyboard_arrow_down"} className={`${isOpen(0) ? "rotate-180" : ""}`} />
+
+                        </div>
+
+                    </div>
+
+                    <div className={`${isOpen(0) ? "hidden" : "flex"} flex-col gap-1 w-full`}>
+
+                        <div
+                            className={`flex flex-row gap-2 ${page === 0 ? "text-white bg-[#ffffff1a]" : "text-white/70"} p-2 pr-3 pl-3 w-full hover:bg-[#ffffff22] rounded-md select-none duration-200 cursor-pointer`}
+                            onClick={() => {
+
+                                setPage(0);
+
+                            }}
+                        >
+
+                            <p>General</p>
+
+                        </div>
+
+                        <div
+                            className={`flex flex-row gap-2 ${page === 1 ? "text-white bg-[#ffffff1a]" : "text-white/70"} p-2 pr-3 pl-3 w-full hover:bg-[#ffffff22] rounded-md select-none duration-200 cursor-pointer`}
+                            onClick={() => {
+
+                                setPage(1);
+
+                            }}
+                        >
+
+                            <p>OAuth</p>
+
+                        </div>
 
                     </div>
 
