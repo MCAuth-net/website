@@ -305,7 +305,7 @@ export default function ServiceOAuthMenu(
 
                                 <div className={`flex flex-col items-center justify-center w-5 h-5 ${isToggled("email") ? `bg-[#${siteColor}]` : ""} border border-[#ffffff22] rounded-sm duration-200`}>
 
-                                    <GoogleIcon icon={"check"} className={`scale-90 ${isToggled("email") ? "opacity-100" : "opacity-0"} duration-200`} />
+                                    <GoogleIcon icon={"check"} className={`${isToggled("email") ? "opacity-100 scale-90" : "opacity-0 scale-0"} duration-200`} />
 
                                 </div>
 
@@ -327,7 +327,7 @@ export default function ServiceOAuthMenu(
 
                                 <div className={`flex flex-col items-center justify-center w-5 h-5 ${isToggled("alts") ? `bg-[#${siteColor}]` : ""} border border-[#ffffff22] rounded-sm duration-200`}>
 
-                                    <GoogleIcon icon={"check"} className={`scale-90 ${isToggled("alts") ? "opacity-100" : "opacity-0"} duration-200`} />
+                                    <GoogleIcon icon={"check"} className={`${isToggled("alts") ? "opacity-100 scale-90" : "opacity-0 scale-0"} duration-200`} />
 
                                 </div>
 
@@ -349,7 +349,7 @@ export default function ServiceOAuthMenu(
 
                                 <div className={`flex flex-col items-center justify-center w-5 h-5 ${isToggled("ipinfo") ? `bg-[#${siteColor}]` : ""} border border-[#ffffff22] rounded-sm duration-200`}>
 
-                                    <GoogleIcon icon={"check"} className={`scale-90 ${isToggled("ipinfo") ? "opacity-100" : "opacity-0"} duration-200`} />
+                                    <GoogleIcon icon={"check"} className={`${isToggled("ipinfo") ? "opacity-100 scale-90" : "opacity-0 scale-0"} duration-200`} />
 
                                 </div>
 
