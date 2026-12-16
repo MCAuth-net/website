@@ -27,8 +27,7 @@ export default function ServiceOAuthMenu(
         urls: string[],
         setUrls: Dispatch<SetStateAction<string[]>>,
         MFACheck: () => Promise<boolean>
-    }
-    ) {
+    }) {
 
     const { user, setUser, siteColor, setSiteColor, setTopBar } = useDashboard();
     const router = useRouter();
@@ -41,6 +40,7 @@ export default function ServiceOAuthMenu(
     const [selectRedirectOpen, setSelectRedirectOpen] = useState(false);
     const [selectedUri, setSelectedUri] = useState<string | null>(null);
     const [selectedScopes, setSelectedScopes] = useState<Record<string, boolean>>({});
+    const [extraRows, setExtraRows] = useState(0);
 
     const handleResetSecret = async () => {
 
@@ -198,71 +198,30 @@ export default function ServiceOAuthMenu(
 
                 <div className={"flex flex-col gap-2"}>
 
-                    <div className={"flex flex-col"}>
+                    <div className={"flex flex-col gap-2 p-3 mt-3 bg-[#2e2e2e] border border-[#ffffff22] rounded-md shadow-md"}>
 
-                        <p>Callbacks</p>
+                        <div className={"flex flex-col"}>
 
-                        <p className={"text-sm text-white/75"}>Set the callback urls of the service.</p>
+                            <p className={"text-lg"}>Redirects</p>
 
-                    </div>
-
-                    <div className={"flex flex-row gap-2 items-start p-1 w-full md:min-w-150 md:w-fit overflow-x-scroll h-11 bg-[#1a1a1a] rounded-md shadow-md border border-[#ffffff22]"}>
-
-                        <div
-                            className={"flex flex-col items-center justify-center h-full pl-1"}
-                            onClick={() => {
-
-                                setAddingUrl(!addingUrl);
-
-                            }}
-                        >
-
-                            <GoogleIcon icon={addingUrl ? "remove" : "add"} className={"select-none text-white/70 hover:text-white duration-200 cursor-pointer"} />
+                            <p className={"text-sm text-white/75"}>You must specify atr least one URI for authentication to work. If you pass a URI in an OAuth request, it must exactly match one of the URIs you enter here.</p>
 
                         </div>
 
-                        { addingUrl && <div className={"flex flex-row gap-2 items-center w-fit h-full pr-2 pl-2 bg-[#262626] border border-[#ffffff22] rounded-md shrink-0"}>
+                        <div className={"flex flex-col gap-1 mt-3"}>
 
-                            <input
-                                type={"text"}
-                                className={"outline-0"}
-                                placeholder={"http://localhost:3000/callback"}
-                                value={addedUrl}
-                                onChange={(e) => { setAddedUrl(e.target.value); }}
-                            />
+                            { urls.map((url, index) => (
 
-                            <div className={"relative flex flex-row items-center w-1"}>
+                                <div className={"flex flex-row gap-2 items-center"} key={index}>
 
-                                <GoogleIcon
-                                    icon={"add"}
-                                    className={"absolute -left-2.5 select-none text-white/70 hover:text-white scale-50 duration-200 cursor-pointer"}
-                                    onClick={() => {
-
-                                        setAddingUrl(false);
-                                        setAddedUrl("");
-                                        setUrls([addedUrl, ...urls]);
-
-                                    }}
-                                />
-
-                            </div>
-
-                        </div> }
-
-                        { urls.map((url, index) => (
-
-                            <div
-                                className={"flex flex-row gap-2 items-center w-fit h-full pr-2 pl-2 bg-[#262626] border border-[#ffffff22] rounded-md shrink-0"}
-                                key={index}
-                            >
-
-                                <p>{ url }</p>
-
-                                <div className={"relative flex flex-row items-center w-1"}>
+                                    <input
+                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] border border-[#ffffff22] focus:border-[#ffffff33] rounded-md select-none outline-0`}
+                                        defaultValue={url}
+                                    />
 
                                     <GoogleIcon
                                         icon={"close"}
-                                        className={"absolute -left-2.5 select-none text-white/70 hover:text-red-400 scale-50 duration-200 cursor-pointer"}
+                                        className={"select-none cursor-pointer"}
                                         onClick={() => {
 
                                             setUrls(prev => prev.filter((_, i) => i !== index));
@@ -272,9 +231,60 @@ export default function ServiceOAuthMenu(
 
                                 </div>
 
-                            </div>
+                            ))}
 
-                        ))}
+                            { extraRows > 0 &&
+
+                                <div className={"flex flex-row gap-2 items-center"}>
+
+                                    <input
+                                        className={"flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] border border-[#ffffff22] focus:border-[#ffffff33] rounded-md select-none outline-0"}
+                                        defaultValue={""}
+                                        placeholder={"https://example.com/callback"}
+                                        onBlur={(e) => {
+
+                                            const value = e.currentTarget.value.trim();
+
+                                            if (!value) return;
+
+                                            setUrls(prev => [...prev, value]);
+                                            setExtraRows(0);
+
+                                            e.currentTarget.value = "";
+
+                                        }}
+                                    />
+
+                                    <GoogleIcon
+                                        icon={"close"}
+                                        className={"select-none cursor-pointer"}
+                                        onClick={() => {
+
+                                            setExtraRows(0);
+
+                                        }}
+                                    />
+
+                                </div>
+
+                            }
+
+                            { extraRows < 1 && <div
+                                className={`flex flex-row gap-1 items-center justify-center w-fit p-1 pr-2 pl-2 mt-2 bg-[#${siteColor}dd] hover:bg-[#${siteColor}] border border-[#ffffff22] rounded-md shadow-md duration-200 select-none cursor-pointer`}
+                                onClick={() => {
+
+                                    setExtraRows(prev => prev + 1);
+
+                                }}
+                            >
+
+                                <GoogleIcon icon={"add"} />
+
+                                <p>Add URI</p>
+
+                            </div> }
+
+                        </div>
 
                     </div>
 
