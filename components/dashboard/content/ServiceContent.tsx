@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import Menu2fa from "@/components/2fa-menu/2fa";
 import DeleteServiceMenu from "@/components/dashboard/change-menu/DeleteServiceMenu";
 import ServiceNavbar from "@/components/dashboard/services/ServiceNavbar";
+import ServiceOAuthMenu from "@/components/dashboard/services/ServiceOAuthMenu";
 
 export default function ServiceContent({ id }: { id: number }) {
 
@@ -29,7 +30,6 @@ export default function ServiceContent({ id }: { id: number }) {
     const [description, setDescription] = useState("");
 
     const [token, setToken] = useState("");
-    const [copied, setCopied] = useState(false);
 
     const [defaultName, setDefaultName] = useState("");
     const [defaultDescription, setDefaultDescription] = useState("");
@@ -41,8 +41,6 @@ export default function ServiceContent({ id }: { id: number }) {
     const [deleteOpen, setDeleteOpen] = useState(false);
     const [urls, setUrls] = useState([""]);
 
-    const [addingUrl, setAddingUrl] = useState(false);
-    const [addedUrl, setAddedUrl] = useState("");
     const [contentPage, setContentPage] = useState(0);
 
     useEffect(() => {
@@ -149,6 +147,22 @@ export default function ServiceContent({ id }: { id: number }) {
 
     }, [name, description, defaultName, defaultDescription, urls, defaultUrls, pfpPreview, defaultPfp]);
 
+    const MFACheck = async (): Promise<boolean> => {
+
+        const currentUser = await getUser();
+
+        if (!currentUser) return false;
+        if (!user["2fa"].includes("email")) return true;
+        if (!user.email) return false;
+
+        if (currentUser.sudo) return true;
+
+        setSudoMenu(true);
+
+        return false;
+
+    };
+
     const handlePfpChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 
         const file = e.target.files?.[0];
@@ -224,43 +238,6 @@ export default function ServiceContent({ id }: { id: number }) {
             setDefaultDescription(description);
 
         }
-
-    };
-
-    const handleResetSecret = async () => {
-
-        const isSudo = await MFACheck();
-        if (!isSudo) return false;
-
-        const resetRequest = await updateClientSecret({ id: service?.id });
-
-        if (!resetRequest.success) {
-
-            toast.error(resetRequest.error || "Client reset failed.");
-
-        } else {
-
-            toast.success("Secret reset successfully!");
-
-            setToken(resetRequest.secret ? resetRequest.secret : "");
-
-        }
-
-    }
-
-    const MFACheck = async (): Promise<boolean> => {
-
-        const currentUser = await getUser();
-
-        if (!currentUser) return false;
-        if (!user["2fa"].includes("email")) return true;
-        if (!user.email) return false;
-
-        if (currentUser.sudo) return true;
-
-        setSudoMenu(true);
-
-        return false;
 
     };
 
@@ -396,176 +373,15 @@ export default function ServiceContent({ id }: { id: number }) {
 
                     </div>
 
-                    <div className={`flex-col md:flex-row gap-10 w-full ${contentPage === 1 ? "opacity-100 flex" : "opacity-0 pointer-events-none hidden"} duration-200 transition-opacity`}>
-
-                        <div className={"flex flex-col gap-3 w-full"}>
-
-                            <div className={"flex flex-col gap-2"}>
-
-                                <div className={"flex flex-col"}>
-
-                                    <p>Secret token</p>
-
-                                    <p className={"text-sm text-white/75"}>This token is used to verify you own the Service, keep it a secret!</p>
-
-                                </div>
-
-                                { token !== "" && <div className={"flex flex-col"}>
-
-                                    <p>Token</p>
-
-                                    <p className={"text-sm text-white/75"}>This is a super secret token, do not share it with anyone!</p>
-
-                                </div> }
-
-                                <div className={"flex flex-row items-center gap-2"}>
-
-                                    { token !== "" && <>
-
-                                        <p className={"font-mono font-semibold"}>{ token }</p>
-
-                                        <div
-                                            className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}
-                                            onClick={async () => {
-
-                                                if (copied) return;
-
-                                                await navigator.clipboard.writeText(token);
-                                                setCopied(true);
-                                                toast.success("Token copied successfully!");
-
-                                                setTimeout(() => {
-
-                                                    setCopied(false);
-
-                                                }, 3000);
-
-                                            }}
-                                        >
-
-                                            <p className={"select-none"}>{ !copied ? "Copy" : "Copied" }</p>
-
-                                        </div>
-
-                                        <div
-                                            className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}
-                                            onClick={() => {
-
-                                                setToken("");
-
-                                            }}
-                                        >
-
-                                            <p className={"select-none"}>Hide</p>
-
-                                        </div>
-
-                                    </> }
-
-                                    { token === "" && <div
-                                        className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}
-                                        onClick={async () => {
-
-                                            await handleResetSecret();
-
-                                        }}
-                                    >
-
-                                        <p className={"select-none"}>Reset token</p>
-
-                                    </div> }
-
-                                </div>
-
-                            </div>
-
-                            <div className={"flex flex-col gap-2"}>
-
-                                <div className={"flex flex-col"}>
-
-                                    <p>Callbacks</p>
-
-                                    <p className={"text-sm text-white/75"}>Set the callback urls of the service.</p>
-
-                                </div>
-
-                                <div className={"flex flex-row gap-2 items-start p-1 w-full md:min-w-150 md:w-fit overflow-x-scroll h-11 bg-[#1a1a1a] rounded-md shadow-md border border-[#ffffff22]"}>
-
-                                    <div
-                                        className={"flex flex-col items-center justify-center h-full pl-1"}
-                                        onClick={() => {
-
-                                            setAddingUrl(!addingUrl);
-
-                                        }}
-                                    >
-
-                                        <GoogleIcon icon={addingUrl ? "remove" : "add"} className={"select-none text-white/70 hover:text-white duration-200 cursor-pointer"} />
-
-                                    </div>
-
-                                    { addingUrl && <div className={"flex flex-row gap-2 items-center w-fit h-full pr-2 pl-2 bg-[#262626] border border-[#ffffff22] rounded-md shrink-0"}>
-
-                                        <input
-                                            type={"text"}
-                                            className={"outline-0"}
-                                            placeholder={"http://localhost:3000/callback"}
-                                            value={addedUrl}
-                                            onChange={(e) => { setAddedUrl(e.target.value); }}
-                                        />
-
-                                        <div className={"relative flex flex-row items-center w-1"}>
-
-                                            <GoogleIcon
-                                                icon={"add"}
-                                                className={"absolute -left-2.5 select-none text-white/70 hover:text-white scale-50 duration-200 cursor-pointer"}
-                                                onClick={() => {
-
-                                                    setAddingUrl(false);
-                                                    setAddedUrl("");
-                                                    setUrls([addedUrl, ...urls]);
-
-                                                }}
-                                            />
-
-                                        </div>
-
-                                    </div> }
-
-                                    { urls.map((url, index) => (
-
-                                        <div
-                                            className={"flex flex-row gap-2 items-center w-fit h-full pr-2 pl-2 bg-[#262626] border border-[#ffffff22] rounded-md shrink-0"}
-                                            key={index}
-                                        >
-
-                                            <p>{ url }</p>
-
-                                            <div className={"relative flex flex-row items-center w-1"}>
-
-                                                <GoogleIcon
-                                                    icon={"close"}
-                                                    className={"absolute -left-2.5 select-none text-white/70 hover:text-red-400 scale-50 duration-200 cursor-pointer"}
-                                                    onClick={() => {
-
-                                                        setUrls(prev => prev.filter((_, i) => i !== index));
-
-                                                    }}
-                                                />
-
-                                            </div>
-
-                                        </div>
-
-                                    ))}
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
+                    <ServiceOAuthMenu
+                        service={service}
+                        contentPage={contentPage}
+                        token={token}
+                        setToken={setToken}
+                        urls={urls}
+                        setUrls={setUrls}
+                        MFACheck={MFACheck}
+                    />
 
                 </div>
 

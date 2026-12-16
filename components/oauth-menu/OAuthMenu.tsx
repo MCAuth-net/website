@@ -321,7 +321,6 @@ export default function OAuthMenu({ user, siteColor, service, scopes }: { user: 
 
                     <div className={`absolute flex flex-col gap-2 items-center justify-center w-full pr-6 pl-6 ${page == 3 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`}>
 
-
                         <div className={"flex flex-col gap-1 items-center"}>
 
                             <h1 className={"text-3xl font-semibold"}>Authorization failed!</h1>
