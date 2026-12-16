@@ -297,19 +297,63 @@ export default function ServiceOAuthMenu(
 
                                     setSelectedScopes(prevState => ({
                                         ...prevState,
-                                        "uuid": !prevState["uuid"]
+                                        "email": !prevState["email"]
                                     }));
 
                                 }}
                             >
 
-                                <div className={`flex flex-col items-center justify-center w-5 h-5 ${isToggled("uuid") ? `bg-[#${siteColor}]` : ""} border border-[#ffffff22] rounded-sm duration-200`}>
+                                <div className={`flex flex-col items-center justify-center w-5 h-5 ${isToggled("email") ? `bg-[#${siteColor}]` : ""} border border-[#ffffff22] rounded-sm duration-200`}>
 
-                                    <GoogleIcon icon={"check"} className={`scale-90 ${isToggled("uuid") ? "opacity-100" : "opacity-0"} duration-200`} />
+                                    <GoogleIcon icon={"check"} className={`scale-90 ${isToggled("email") ? "opacity-100" : "opacity-0"} duration-200`} />
 
                                 </div>
 
-                                <p>uuid</p>
+                                <p>email</p>
+
+                            </label>
+
+                            <label
+                                className={"flex flex-row gap-2 items-center w-fit cursor-pointer select-none"}
+                                onClick={() => {
+
+                                    setSelectedScopes(prevState => ({
+                                        ...prevState,
+                                        "alts": !prevState["alts"]
+                                    }));
+
+                                }}
+                            >
+
+                                <div className={`flex flex-col items-center justify-center w-5 h-5 ${isToggled("alts") ? `bg-[#${siteColor}]` : ""} border border-[#ffffff22] rounded-sm duration-200`}>
+
+                                    <GoogleIcon icon={"check"} className={`scale-90 ${isToggled("alts") ? "opacity-100" : "opacity-0"} duration-200`} />
+
+                                </div>
+
+                                <p>alts</p>
+
+                            </label>
+
+                            <label
+                                className={"flex flex-row gap-2 items-center w-fit cursor-pointer select-none"}
+                                onClick={() => {
+
+                                    setSelectedScopes(prevState => ({
+                                        ...prevState,
+                                        "ipinfo": !prevState["ipinfo"]
+                                    }));
+
+                                }}
+                            >
+
+                                <div className={`flex flex-col items-center justify-center w-5 h-5 ${isToggled("ipinfo") ? `bg-[#${siteColor}]` : ""} border border-[#ffffff22] rounded-sm duration-200`}>
+
+                                    <GoogleIcon icon={"check"} className={`scale-90 ${isToggled("ipinfo") ? "opacity-100" : "opacity-0"} duration-200`} />
+
+                                </div>
+
+                                <p>ipinfo</p>
 
                             </label>
 
@@ -321,6 +365,7 @@ export default function ServiceOAuthMenu(
 
                             <div
                                 className={"relative flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] border border-[#ffffff22] rounded-md cursor-pointer select-none"}
+                                ref={dropdownRef}
                                 onClick={() => {
 
                                     setSelectRedirectOpen(!selectRedirectOpen);
@@ -383,7 +428,7 @@ export default function ServiceOAuthMenu(
 
                         </div>
 
-                        { selectedUri && <div className={"flex flex-col gap-1 mt-3"}>
+                        { selectedUri && getScopes().length > 0 && <div className={"flex flex-col gap-1 mt-3"}>
 
                             <p className={"text-md font-semibold"}>Generated URL</p>
 
