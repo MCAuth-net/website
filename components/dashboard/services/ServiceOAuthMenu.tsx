@@ -279,6 +279,7 @@ export default function ServiceOAuthMenu(
                     </div>
 
                     <div className={"flex flex-col gap-2 p-3 mt-3 bg-[#2e2e2e] border border-[#ffffff22] rounded-md shadow-md"}>
+
                         <div className={"flex flex-col"}>
 
                             <p className={"text-lg"}>OAuth2 URL Generator</p>
@@ -363,64 +364,68 @@ export default function ServiceOAuthMenu(
 
                             <p className={"text-md font-semibold"}>Select redirect URI</p>
 
-                            <div
-                                className={"relative flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] border border-[#ffffff22] rounded-md cursor-pointer select-none"}
-                                ref={dropdownRef}
-                                onClick={() => {
+                            <div className={"relative"}>
 
-                                    setSelectRedirectOpen(!selectRedirectOpen);
+                                <div
+                                    className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] border border-[#ffffff22] ${selectRedirectOpen ? "rounded-t-md" : "rounded-md"} cursor-pointer select-none`}
+                                    ref={dropdownRef}
+                                    onClick={() => {
 
-                                }}
-                            >
+                                        setSelectRedirectOpen(!selectRedirectOpen);
 
-                                {
-                                    service.redirect_uris.length <= 0
-                                        ?
-                                        ( <p className={"text-white/70"}>No service found</p> )
-                                        :
-                                        ( <p>{ selectedUri || "Select" }</p> )
-                                }
+                                    }}
+                                >
 
-                                <div className={"absolute right-2 bottom-1/2 translate-y-[50%] flex flex-col select-none"}>
+                                    {
+                                        service.redirect_uris.length <= 0
+                                            ?
+                                            ( <p className={"text-white/70"}>No service found</p> )
+                                            :
+                                            ( <p>{ selectedUri || "Select" }</p> )
+                                    }
 
-                                    <GoogleIcon icon={"keyboard_arrow_down"} className={selectRedirectOpen ? "rotate-180" : ""} />
+                                    <div className={"absolute right-2 bottom-1/2 translate-y-[50%] flex flex-col select-none"}>
 
-                                </div>
+                                        <GoogleIcon icon={"keyboard_arrow_down"} className={selectRedirectOpen ? "rotate-180" : ""} />
 
-                                <div className={`absolute left-0 w-full h-min-10 max-h-30 bg-[#262626] border border-[#ffffff22] rounded-md shadow-md ${selectRedirectOpen ? "opacity-100 top-9.5" : "opacity-0 pointer-events-none top-9"} overflow-hidden overflow-y-scroll z-1 duration-200`}>
+                                    </div>
 
-                                    { service.redirect_uris.map((uri, index) => {
+                                    <div className={`absolute left-0 top-[39px] w-full h-min-10 max-h-30 bg-[#262626] border border-[#ffffff22] rounded-b-md shadow-md ${selectRedirectOpen ? "opacity-100" : "opacity-0 pointer-events-none"} overflow-hidden overflow-y-scroll z-1`}>
 
-                                        if (uri == selectedUri) return null;
+                                        { service.redirect_uris.map((uri, index) => {
 
-                                        return (
+                                            if (uri == selectedUri) return null;
 
-                                            <div
-                                                key={index}
-                                                className={"flex flex-row p-2 w-full h-10 hover:bg-[#ffffff22] duration-200 cursor-pointer"}
-                                                onClick={() => {
+                                            return (
 
-                                                    setSelectedUri(uri);
+                                                <div
+                                                    key={index}
+                                                    className={"flex flex-row p-2 w-full h-10 hover:bg-[#ffffff22] duration-200 cursor-pointer"}
+                                                    onClick={() => {
 
-                                                }}
-                                            >
+                                                        setSelectedUri(uri);
 
-                                                <p>{ uri }</p>
+                                                    }}
+                                                >
+
+                                                    <p>{ uri }</p>
+
+                                                </div>
+
+                                            )
+                                        })}
+
+                                        { service.redirect_uris.length - (selectedUri !== null ? 1 : 0) <= 0 && (
+
+                                            <div className={"flex flex-row p-2 w-full h-10 select-none"}>
+
+                                                <p className={"text-"}>No uris left...</p>
 
                                             </div>
 
-                                        )
-                                    })}
+                                        )}
 
-                                    { service.redirect_uris.length - (selectedUri !== null ? 1 : 0) <= 0 && (
-
-                                        <div className={"flex flex-row p-2 w-full h-10 select-none"}>
-
-                                            <p className={"text-"}>No uris left...</p>
-
-                                        </div>
-
-                                    )}
+                                    </div>
 
                                 </div>
 
