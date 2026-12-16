@@ -289,7 +289,7 @@ export default function ServiceOAuthMenu(
 
                         <p className={"text-md font-semibold"}>Scopes</p>
 
-                        <div className={"grid grid-cols-1 md:grid-cols-3 w-full min-h-15 p-3 pt-4 pb-4 bg-[#3e3e3e] border border-[#ffffff22] rounded-md"}>
+                        <div className={"grid grid-cols-1 md:grid-cols-3 gap-5 w-full min-h-15 p-3 pt-4 pb-4 bg-[#3e3e3e] border border-[#ffffff22] rounded-md"}>
 
                             <label
                                 className={"flex flex-row gap-2 items-center w-fit cursor-pointer select-none"}
