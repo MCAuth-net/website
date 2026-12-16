@@ -104,7 +104,7 @@ export default function ServiceNavbar({ service, page, setPage }: { service: Ser
 
                     <div className={"flex flex-row gap-2 items-center max-w-full"}>
 
-                        <div className={"relative flex flex-col items-center justify-center w-9 h-9 p-1 bg-[#2e2e2e] border border-[#ffffff22] rounded-full overflow-hidden"}>
+                        <div className={"relative flex flex-col items-center justify-center min-w-9 min-h-9 p-1 bg-[#2e2e2e] border border-[#ffffff22] rounded-full overflow-hidden"}>
 
                             <img
                                 src={`https://api.mcauth.net/v1/client/pfp?id=${encodeURIComponent(service.id)}`}
