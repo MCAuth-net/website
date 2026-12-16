@@ -216,6 +216,7 @@ export default function ServiceOAuthMenu(
 
                                     <input
                                         className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] border border-[#ffffff22] focus:border-[#ffffff33] rounded-md select-none outline-0`}
+                                        type={"text"}
                                         defaultValue={url}
                                     />
 
@@ -239,6 +240,7 @@ export default function ServiceOAuthMenu(
 
                                     <input
                                         className={"flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] border border-[#ffffff22] focus:border-[#ffffff33] rounded-md select-none outline-0"}
+                                        type={"text"}
                                         defaultValue={""}
                                         placeholder={"https://example.com/callback"}
                                         onBlur={(e) => {
