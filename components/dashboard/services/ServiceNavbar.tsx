@@ -78,7 +78,7 @@ export default function ServiceNavbar({ service, page, setPage }: { service: Ser
         <>
 
             <div
-                className={"relative flex flex-col gap-2 w-55 min-w-0 shrink-0"}
+                className={"relative flex flex-col gap-2 w-full md:w-55 min-w-0 shrink-0"}
                 ref={dropdownRef}
             >
 
