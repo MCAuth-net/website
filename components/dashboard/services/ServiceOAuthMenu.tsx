@@ -306,7 +306,7 @@ export default function ServiceOAuthMenu(
 
                                 <div className={`flex flex-col items-center justify-center w-5 h-5 ${isToggled("email") ? `bg-[#${siteColor}]` : ""} border border-[#ffffff22] rounded-sm duration-200`}>
 
-                                    <GoogleIcon icon={"check"} className={`${isToggled("email") ? "opacity-100 scale-90" : "opacity-0 scale-0"} duration-200`} />
+                                    <GoogleIcon icon={"check"} className={`${isToggled("email") ? "opacity-100 scale-80" : "opacity-0 scale-0"} duration-200`} />
 
                                 </div>
 
@@ -328,7 +328,7 @@ export default function ServiceOAuthMenu(
 
                                 <div className={`flex flex-col items-center justify-center w-5 h-5 ${isToggled("alts") ? `bg-[#${siteColor}]` : ""} border border-[#ffffff22] rounded-sm duration-200`}>
 
-                                    <GoogleIcon icon={"check"} className={`${isToggled("alts") ? "opacity-100 scale-90" : "opacity-0 scale-0"} duration-200`} />
+                                    <GoogleIcon icon={"check"} className={`${isToggled("alts") ? "opacity-100 scale-80" : "opacity-0 scale-0"} duration-200`} />
 
                                 </div>
 
@@ -350,7 +350,7 @@ export default function ServiceOAuthMenu(
 
                                 <div className={`flex flex-col items-center justify-center w-5 h-5 ${isToggled("ipinfo") ? `bg-[#${siteColor}]` : ""} border border-[#ffffff22] rounded-sm duration-200`}>
 
-                                    <GoogleIcon icon={"check"} className={`${isToggled("ipinfo") ? "opacity-100 scale-90" : "opacity-0 scale-0"} duration-200`} />
+                                    <GoogleIcon icon={"check"} className={`${isToggled("ipinfo") ? "opacity-100 scale-80" : "opacity-0 scale-0"} duration-200`} />
 
                                 </div>
 
@@ -390,7 +390,7 @@ export default function ServiceOAuthMenu(
 
                                     </div>
 
-                                    <div className={`absolute left-0 top-[39px] w-full h-min-10 max-h-30 bg-[#262626] border border-[#ffffff22] rounded-b-md shadow-md ${selectRedirectOpen ? "opacity-100" : "opacity-0 pointer-events-none"} overflow-hidden overflow-y-scroll z-1`}>
+                                    <div className={`absolute left-0 top-9.75 w-full h-min-10 max-h-30 bg-[#262626] border border-[#ffffff22] rounded-b-md shadow-md ${selectRedirectOpen ? "opacity-100" : "opacity-0 pointer-events-none"} overflow-hidden overflow-y-scroll z-1`}>
 
                                         { service.redirect_uris.map((uri, index) => {
 
