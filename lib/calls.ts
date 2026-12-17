@@ -8,6 +8,16 @@ import type {
     Session
 } from "./types.ts";
 
+export type TokenResponse = {
+    token: string;
+    mnemonic: string;
+};
+
+export type TokenCheckResponse = {
+    uuid: string;
+    name: string;
+};
+
 export const requireUser = async () => {
 
     const user = await getUser();
@@ -149,16 +159,14 @@ export async function changeEmail(email: string, password: string): Promise<Serv
 
 }
 
-export async function resendChangeEmail(email: string, password: string): Promise<ServerResponse> {
+export async function resendChangeEmail(): Promise<ServerResponse> {
 
     const res = await fetch("https://api.mcauth.net/v1/profile/change/email/resend", {
         method: "POST",
         credentials: "include",
         headers: {
-            "Content-Type": "application/json",
             accept: "application/json",
         },
-        body: JSON.stringify({ new_email: email, password }),
     });
 
     try {
@@ -238,7 +246,7 @@ export async function changeColor(color: string): Promise<ServerResponse> {
             "Content-Type": "application/json",
             accept: "application/json",
         },
-        body: JSON.stringify({ new_color: color }),
+        body: JSON.stringify({ new_color: color.toLowerCase() === "grey" ? "gray" : color.toLowerCase() }),
     });
 
     try {
@@ -374,7 +382,7 @@ export async function updateServicePfp(id: number, file: File): Promise<ServerRe
 
 }
 
-export async function getToken(): Promise<ServerResponse> {
+export async function getToken(): Promise<TokenResponse | ServerResponse> {
 
     const res = await fetch("https://api.mcauth.net/v1/token", {
         method: "GET",
@@ -400,7 +408,7 @@ export async function getToken(): Promise<ServerResponse> {
 
 }
 
-export async function checkToken(body: Record<string, unknown>): Promise<ServerResponse> {
+export async function checkToken(body: { token: string }): Promise<TokenCheckResponse | ServerResponse> {
 
     const res = await fetch("https://api.mcauth.net/v1/token/check", {
         method: "POST",
@@ -431,6 +439,19 @@ export async function checkToken(body: Record<string, unknown>): Promise<ServerR
 export async function getPfp(): Promise<Blob | null> {
 
     const res = await fetch("https://api.mcauth.net/v1/profile/pfp", {
+        method: "GET",
+        credentials: "include",
+    });
+
+    if (!res.ok) return null;
+
+    return await res.blob();
+
+}
+
+export async function getServicePfp(id: number): Promise<Blob | null> {
+
+    const res = await fetch(`https://api.mcauth.net/v1/client/pfp?id=${encodeURIComponent(id)}`, {
         method: "GET",
         credentials: "include",
     });
@@ -495,21 +516,23 @@ export async function change2FAMethods(body: string[]): Promise<ServerResponse> 
 
 }
 
-export async function set2FAApp(code?: string): Promise<ServerResponse> {
+export async function set2FAApp(): Promise<string | ServerResponse> {
 
     const res = await fetch("https://api.mcauth.net/v1/profile/2fa/app", {
         method: "PATCH",
         credentials: "include",
         headers: {
-            "Content-Type": "application/json",
             accept: "application/json",
         },
-        body: JSON.stringify({ code }),
     });
+
+    const text = await res.text();
+
+    if (res.ok) return text;
 
     try {
 
-        return await res.json();
+        return JSON.parse(text) as ServerResponse;
 
     } catch {
 
@@ -711,14 +734,15 @@ export async function listClients(): Promise<Service[] | ServerResponse> {
 
 }
 
-export async function readClient(id: string): Promise<ServerResponse> {
+export async function readClient(id: string): Promise<Service | ServerResponse> {
 
-    const res = await fetch(`https://api.mcauth.net/v1/client?id=${encodeURIComponent(id)}`, {
+    const res = await fetch(`https://api.mcauth.net/v1/client/info?id=${encodeURIComponent(id)}`, {
         method: "GET",
         credentials: "include",
         headers: {
             accept: "application/json",
         },
+        cache: "no-store",
     });
 
     try {
@@ -1075,7 +1099,7 @@ export async function getService(id: number): Promise<Service | null> {
         return services.find(service => service.id === id) ?? null;
     }
 
-    const res = await fetch(`https://api.mcauth.net/v1/client/info?id=${id}`, {
+    const res = await fetch(`https://api.mcauth.net/v1/client/info?id=${encodeURIComponent(id)}`, {
         method: "GET",
         credentials: "include",
         headers: {
@@ -1084,7 +1108,9 @@ export async function getService(id: number): Promise<Service | null> {
         cache: "no-store"
     });
 
-    return res.json();
+    if (!res.ok) return null;
+
+    return await res.json();
 
 }
 
@@ -1111,12 +1137,22 @@ export async function generateCodeChallenge(verifier: string): Promise<string> {
 
 }
 
+export function generateOAuthState(): string {
+
+    const bytes = new Uint8Array(32);
+
+    crypto.getRandomValues(bytes);
+
+    return base64Url(bytes);
+
+}
+
 export async function getOAuth2AuthorizeUrl(params: {
     client_id: string | number;
     redirect_uri: string;
     code_verifier: string;
+    state: string;
     scope?: string;
-    state?: string;
 }): Promise<string> {
 
     const query = new URLSearchParams({
@@ -1127,8 +1163,8 @@ export async function getOAuth2AuthorizeUrl(params: {
         code_challenge_method: "S256",
     });
 
-    if (params.scope) query.set("scope", params.scope);
-    if (params.state) query.set("state", params.state);
+    if (params.scope) query.set("scope", params.scope.replace(/,/g, " "));
+    query.set("state", params.state);
 
     return `https://api.mcauth.net/v1/oauth2/authorize?${query.toString()}`;
 

@@ -1,10 +1,9 @@
 "use client"
 
 import GoogleIcon from "@/components/icons/GoogleIcon";
-import {getAccentColor, getInitials, getScopeDescription, prettyNumber} from "@/lib/settings";
-import {Account, Service} from "@/lib/types";
+import { getAccentColor, getInitials, getScopeDescription, prettyNumber } from "@/lib/settings";
+import { Account, Service } from "@/lib/types";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 
 const LOADING = 0.4;
 const REDIRECT_TIME = 3 * 1000;
@@ -18,12 +17,34 @@ const messages = [
     "Eat cereal with a fork"
 ]
 
-export default function OAuthMenu({ user, siteColor, service, scopes }: { user: Account, siteColor: string, service: Service, scopes: string[] }) {
-
-    const router = useRouter();
+export default function OAuthMenu(
+    {
+        user,
+        siteColor,
+        service,
+        scopes,
+        redirectUri,
+        state,
+        codeChallenge,
+        responseType,
+        codeChallengeMethod,
+    }:
+    {
+        user: Account,
+        siteColor: string,
+        service: Service,
+        scopes: string[],
+        redirectUri?: string,
+        state?: string,
+        codeChallenge?: string,
+        responseType?: string,
+        codeChallengeMethod?: string,
+    }
+) {
 
     const [page, setPage] = useState(0);
     const [redirectTimer, setRedirectTimer] = useState(REDIRECT_TIME / 1000);
+    const [redirectTo, setRedirectTo] = useState<string | null>(null);
     const [servicePfp, setServicePfp] = useState<string | null>(null);
     const [randomMessage, setRandomMessage] = useState("");
 
@@ -69,7 +90,7 @@ export default function OAuthMenu({ user, siteColor, service, scopes }: { user: 
 
     useEffect(() => {
 
-        if (page !== 2 && page !== 3 || redirectTimer <= 0) return;
+        if (page !== 3 || redirectTimer <= 0) return;
 
         const timer = setTimeout(() => setRedirectTimer(t => t - 1), 1000);
         return () => clearTimeout(timer);
@@ -78,22 +99,87 @@ export default function OAuthMenu({ user, siteColor, service, scopes }: { user: 
 
     useEffect(() => {
 
-        if (page === 2 && redirectTimer <= 0) router.push("https://mcauth.net/callback");
-        if (page === 3 && redirectTimer <= 0) router.push("https://mcauth.net/callback");
+        if (page === 3 && redirectTimer <= 0 && redirectTo) {
 
-    }, [page, redirectTimer, router]);
+            window.location.assign(redirectTo);
 
-    const handleAuthorization = async () => {
+        }
 
-        setPage(2); // TODO: Add logic
+    }, [page, redirectTimer, redirectTo]);
+
+    const getAuthParams = () => {
+
+        const params = typeof window !== "undefined"
+            ? new URLSearchParams(window.location.search)
+            : new URLSearchParams();
+
+        return {
+            redirectUri: redirectUri ?? params.get("redirect_uri") ?? "",
+            state: state ?? params.get("state") ?? "",
+            codeChallenge: codeChallenge ?? params.get("code_challenge") ?? "",
+            responseType: responseType ?? params.get("response_type") ?? "code",
+            codeChallengeMethod: codeChallengeMethod ?? params.get("code_challenge_method") ?? "S256",
+            scope: scopes.length > 0 ? scopes.join(" ") : (params.get("scope") ?? ""),
+        };
 
     };
 
-    const handleCancel = async () => {
+    const handleAuthorization = () => {
 
-        setPage(3); // TODO: Add logic
+        const auth = getAuthParams();
+
+        if (!auth.redirectUri || !auth.state || !auth.codeChallenge || !auth.responseType || !auth.codeChallengeMethod) {
+
+            setPage(3);
+            return;
+
+        }
+
+        const query = new URLSearchParams({
+            client_id: String(service.id),
+            response_type: auth.responseType,
+            redirect_uri: auth.redirectUri,
+            scope: auth.scope,
+            state: auth.state,
+            code_challenge: auth.codeChallenge,
+            code_challenge_method: auth.codeChallengeMethod,
+        });
+
+        window.location.assign(`https://api.mcauth.net/v1/oauth2/authorize?${query.toString()}`);
 
     };
+
+    const handleCancel = () => {
+
+        const auth = getAuthParams();
+
+        if (!auth.redirectUri) {
+
+            setPage(3);
+            return;
+
+        }
+
+        try {
+
+            const url = new URL(auth.redirectUri);
+            url.searchParams.set("error", "access_denied");
+            url.searchParams.set("error_description", "The user denied the authorization request");
+
+            if (auth.state) url.searchParams.set("state", auth.state);
+
+            setRedirectTo(url.toString());
+
+        } catch {
+
+            setRedirectTo(null);
+
+        }
+
+        setPage(3);
+
+    };
+
 
     return (
 
@@ -292,33 +378,6 @@ export default function OAuthMenu({ user, siteColor, service, scopes }: { user: 
 
                     </div>
 
-                    <div className={`absolute flex flex-col gap-2 items-center justify-center w-full pr-6 pl-6 ${page == 2 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`}>
-
-
-                        <div className={"flex flex-col gap-1 items-center"}>
-
-                            <h1 className={"text-3xl font-semibold"}>Authorized successfully!</h1>
-                            <p className={"text-white/70"}>You&#39;ll be redirected soon.</p>
-
-                        </div>
-
-                        <GoogleIcon icon={"check_circle"} className={"select-none scale-400 m-10"} />
-
-                        <div
-                            className={`flex flex-col items-center justify-center bg-[#${siteColor}dd] hover:bg-[#${siteColor}] cursor-pointer border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full duration-200`}
-                            onClick={async () => {
-
-                                router.push("https://mcauth.net/callback");
-
-                            }}
-                        >
-
-                            <p className={"text-lg font-semibold select-none"}>Redirecting in { redirectTimer }...</p>
-
-                        </div>
-
-                    </div>
-
                     <div className={`absolute flex flex-col gap-2 items-center justify-center w-full pr-6 pl-6 ${page == 3 ? "opacity-100" : "opacity-0 pointer-events-none"} duration-300 transition-opacity`}>
 
                         <div className={"flex flex-col gap-1 items-center"}>
@@ -332,9 +391,9 @@ export default function OAuthMenu({ user, siteColor, service, scopes }: { user: 
 
                         <div
                             className={`flex flex-col items-center justify-center bg-[#${siteColor}dd] hover:bg-[#${siteColor}] cursor-pointer border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full duration-200`}
-                            onClick={async () => {
+                            onClick={() => {
 
-                                router.push("https://mcauth.net/callback");
+                                if (redirectTo) window.location.assign(redirectTo);
 
                             }}
                         >

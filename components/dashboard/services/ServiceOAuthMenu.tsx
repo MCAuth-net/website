@@ -4,7 +4,13 @@ import { getAccentColor } from "@/lib/settings";
 import { useDashboard } from "@/components/context/DashboardContext";
 import {Dispatch, SetStateAction, useEffect, useRef, useState} from "react";
 import toast from "react-hot-toast";
-import {getUser, updateClientSecret} from "@/lib/calls";
+import {
+    generateCodeChallenge,
+    generateCodeVerifier,
+    generateOAuthState,
+    getUser,
+    updateClientSecret
+} from "@/lib/calls";
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import {Service} from "@/lib/types";
 import {useRouter} from "next/navigation";
@@ -41,6 +47,7 @@ export default function ServiceOAuthMenu(
     const [selectedUri, setSelectedUri] = useState<string | null>(null);
     const [selectedScopes, setSelectedScopes] = useState<Record<string, boolean>>({});
     const [extraRows, setExtraRows] = useState(0);
+    const [pkce, setPkce] = useState<{ verifier: string; challenge: string; state: string } | null>(null);
 
     const handleResetSecret = async () => {
 
@@ -82,6 +89,45 @@ export default function ServiceOAuthMenu(
         return scopes;
 
     };
+
+    const scopes = getScopes();
+
+    const authorizeUrl = selectedUri && scopes.length > 0 && pkce
+        ? `https://mcauth.net/oauth2/authorize?${new URLSearchParams({
+            client_id: String(service.id),
+            response_type: "code",
+            redirect_uri: selectedUri,
+            scope: scopes.replace(/,/g, " "),
+            state: pkce.state,
+            code_challenge: pkce.challenge,
+            code_challenge_method: "S256",
+        }).toString()}`
+        : null;
+
+    useEffect(() => {
+
+        let cancelled = false;
+
+        (async () => {
+
+            const verifier = generateCodeVerifier();
+            const challenge = await generateCodeChallenge(verifier);
+
+            if (cancelled) return;
+
+            setPkce({
+                verifier,
+                challenge,
+                state: generateOAuthState(),
+            });
+
+        })();
+
+        return () => {
+            cancelled = true;
+        };
+
+    }, []);
 
     const handleCopy = async (text: string) => {
 
@@ -445,19 +491,19 @@ export default function ServiceOAuthMenu(
 
                         </div>
 
-                        { selectedUri && getScopes().length > 0 && <div className={"flex flex-col gap-1 mt-3"}>
+                        { authorizeUrl && pkce && <div className={"flex flex-col gap-1 mt-3"}>
 
                             <p className={"text-md font-semibold"}>Generated URL</p>
 
-                            <div className={"relative flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] border border-[#ffffff22] rounded-md"}>
+                            <div className={"relative flex flex-row items-center gap-2 w-full min-h-10 py-2 pr-10 pl-3 bg-[#262626] border border-[#ffffff22] rounded-md"}>
 
-                                <p>https://mcauth.net/oauth2/authorize?client={service.id}&redirect_uri={selectedUri}&scope={getScopes()}</p>
+                                <p className={"text-sm break-all"}>{authorizeUrl}</p>
 
                                 <div
-                                    className={`absolute right-2 flex flex-col items-center justify-center w-6 h-6 p-2 bg-[#${siteColor}] border border-[#ffffff22] select-none rounded-md cursor-pointer`}
+                                    className={`absolute right-2 top-2 flex flex-col items-center justify-center w-6 h-6 p-2 bg-[#${siteColor}] border border-[#ffffff22] select-none rounded-md cursor-pointer`}
                                     onClick={async () => {
 
-                                        await handleCopy(`https://mcauth.net/oauth2/authorize?client=${service.id}&redirect_uri=${selectedUri}&scope=${getScopes()}`);
+                                        await handleCopy(authorizeUrl);
 
                                     }}
                                 >
@@ -467,6 +513,29 @@ export default function ServiceOAuthMenu(
                                 </div>
 
                             </div>
+
+                            <p className={"text-md font-semibold mt-2"}>Code verifier</p>
+
+                            <div className={"relative flex flex-row items-center gap-2 w-full min-h-10 py-2 pr-10 pl-3 bg-[#262626] border border-[#ffffff22] rounded-md"}>
+
+                                <p className={"font-mono text-sm break-all"}>{pkce.verifier}</p>
+
+                                <div
+                                    className={`absolute right-2 top-2 flex flex-col items-center justify-center w-6 h-6 p-2 bg-[#${siteColor}] border border-[#ffffff22] select-none rounded-md cursor-pointer`}
+                                    onClick={async () => {
+
+                                        await handleCopy(pkce.verifier);
+
+                                    }}
+                                >
+
+                                    <GoogleIcon icon={"content_copy"} className={`scale-75`} />
+
+                                </div>
+
+                            </div>
+
+                            <p className={"text-sm text-white/75"}>Keep this verifier secret. Use it when exchanging the authorization code for an access token.</p>
 
                         </div> }
 

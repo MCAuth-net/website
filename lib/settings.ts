@@ -122,11 +122,17 @@ export function getScopeDescription(scope: string): string | null {
 
     switch (scope.toLowerCase()) {
 
-        case "ip":
+        case "ipinfo":
             return "Access your IP Address";
 
         case "name":
             return "Access your Minecraft details";
+
+        case "email":
+            return "Access your email address";
+
+        case "alts":
+            return "Access accounts using your IP";
 
         default:
             return null;

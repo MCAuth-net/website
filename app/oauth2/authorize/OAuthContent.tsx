@@ -17,6 +17,8 @@ export default function OAuthContent() {
     const [redirect_uri, setRedirectUri] = useState<string | null>(null);
     const [state, setState] = useState<string | null>(null);
     const [code_challenge, setCodeChallenge] = useState<string | null>(null);
+    const [response_type, setResponseType] = useState<string | null>(null);
+    const [code_challenge_method, setCodeChallengeMethod] = useState<string | null>(null);
 
     useEffect(() => {
 
@@ -24,7 +26,7 @@ export default function OAuthContent() {
 
             if (!searchParams) return;
 
-            const client = searchParams.get("client");
+            const client = searchParams.get("client_id") ?? searchParams.get("client");
 
             if (!client) return;
 
@@ -35,11 +37,13 @@ export default function OAuthContent() {
 
             if (!rawScopes) return;
 
-            setScopes(rawScopes.split(","));
+            setScopes(rawScopes.split(/[\s,]+/).filter(Boolean));
 
             setRedirectUri(searchParams.get("redirect_uri") || "");
             setState(searchParams.get("state") || "");
             setCodeChallenge(searchParams.get("code_challenge") || "");
+            setResponseType(searchParams.get("response_type") || "");
+            setCodeChallengeMethod(searchParams.get("code_challenge_method") || "");
 
         })();
 
@@ -59,31 +63,57 @@ export default function OAuthContent() {
 
     }
 
-    if (!service || !scopes || !redirect_uri || !state || !code_challenge) {
+    if (!service) {
 
-        return (
+        return <OAuthError title="Missing Client!" />;
 
-            <>
+    }
 
-                <OAuthError
-                    title={
-                        !service
-                        ? "Missing Client!"
-                        : !scopes
-                        ? "Missing Scopes!"
-                        : !redirect_uri
-                        ? "Missing Redirect URI!"
-                        : !state
-                        ? "Missing State!"
-                        : !code_challenge
-                        ? "Missing Code Challenge!"
-                        : "Missing Parameters!"
-                    }
-                />
+    if (!scopes) {
 
-            </>
+        return <OAuthError title="Missing Scopes!" />;
 
-        )
+    }
+
+    if (!redirect_uri) {
+
+        return <OAuthError title="Missing Redirect URI!" />;
+
+    }
+
+    if (!state) {
+
+        return <OAuthError title="Missing State!" />;
+
+    }
+
+    if (!code_challenge) {
+
+        return <OAuthError title="Missing Code Challenge!" />;
+
+    }
+
+    if (!code_challenge_method) {
+
+        return <OAuthError title="Missing Code Challenge Method!" />;
+
+    }
+
+    if (code_challenge_method !== "S256") {
+
+        return <OAuthError title="Invalid Code Challenge Method!" />;
+
+    }
+
+    if (!response_type) {
+
+        return <OAuthError title="Missing Response Type!" />;
+
+    }
+
+    if (response_type !== "code") {
+
+        return <OAuthError title="Unsupported Response Type!" />;
 
     }
 
@@ -105,7 +135,17 @@ export default function OAuthContent() {
 
         <>
 
-            <OAuthMenu user={user} siteColor={siteColor} service={service} scopes={scopes} />
+            <OAuthMenu
+                user={user}
+                siteColor={siteColor}
+                service={service}
+                scopes={scopes}
+                redirectUri={redirect_uri}
+                state={state}
+                codeChallenge={code_challenge}
+                responseType={response_type}
+                codeChallengeMethod={code_challenge_method}
+            />
 
         </>
 
