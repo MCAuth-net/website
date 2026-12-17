@@ -744,6 +744,44 @@ export type AuthorizedClient = {
 
 export async function listAuthorizedClients(): Promise<AuthorizedClient[] | ServerResponse> {
 
+    if (process.env.NEXT_PUBLIC_PRODUCTION === "false") return [
+        {
+            id: 1,
+            name: "Sample Service",
+            description: "This is a sample description ara ara",
+            authorized_at: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
+        },
+        {
+            id: 2,
+            name: "Cool Minecraft Network",
+            description: "Single sign-on for the forums and the web store",
+            authorized_at: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
+        },
+        {
+            id: 3,
+            name: "Realm Dashboard",
+            description: "Manage your realm from the browser",
+            authorized_at: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
+        },
+        {
+            id: 4,
+            name: "Speedrun Leaderboard",
+            description: "Verified Minecraft usernames for submitted runs",
+            authorized_at: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
+        },
+        {
+            id: 5,
+            name: "Unfinished Bot",
+            description: "",
+            authorized_at: Date.now() - 1000 * 60 * 2,
+            used_by: 4000
+        }
+    ];
+
     const res = await fetch("https://api.mcauth.net/v1/clients/authorized", {
         method: "GET",
         credentials: "include",
