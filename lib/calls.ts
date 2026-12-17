@@ -734,6 +734,41 @@ export async function listClients(): Promise<Service[] | ServerResponse> {
 
 }
 
+export type AuthorizedClient = {
+    id: number;
+    name: string;
+    description: string;
+    authorized_at: string | number;
+    used_by: number;
+};
+
+export async function listAuthorizedClients(): Promise<AuthorizedClient[] | ServerResponse> {
+
+    const res = await fetch("https://api.mcauth.net/v1/clients/authorized", {
+        method: "GET",
+        credentials: "include",
+        headers: {
+            accept: "application/json",
+        },
+        cache: "no-store",
+    });
+
+    try {
+
+        return await res.json();
+
+    } catch {
+
+        return {
+            success: false,
+            error: res.statusText,
+            sudo: false,
+        };
+
+    }
+
+}
+
 export async function readClient(id: string): Promise<Service | ServerResponse> {
 
     const res = await fetch(`https://api.mcauth.net/v1/client/info?id=${encodeURIComponent(id)}`, {

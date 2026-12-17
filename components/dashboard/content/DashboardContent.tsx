@@ -1,10 +1,11 @@
 "use client"
 
 import OnBoarding from "@/components/dashboard/onboarding/OnBoarding";
-import { Account } from "@/lib/types";
+import {Account, Service} from "@/lib/types";
 import { useDashboard } from "@/components/context/DashboardContext";
 import { Dispatch, SetStateAction, Suspense, useEffect, useState } from "react";
 import GoogleIcon from "@/components/icons/GoogleIcon";
+import {AuthorizedClient, listAuthorizedClients, listClients} from "@/lib/calls";
 
 function OnboardingGate({ user, setUser, siteColor, setSiteColor }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>>, siteColor: string, setSiteColor: Dispatch<SetStateAction<string>> }) {
 
@@ -35,7 +36,41 @@ export default function DashboardContent() {
 
     const { user, setUser, siteColor, setSiteColor, setTopBar } = useDashboard();
 
+    const [services, setServices] = useState<Service[] | null>([]);
+    const [auths, setAuths] = useState(0);
+    const [apps, setApps] = useState<AuthorizedClient[] | null>([]);
+
     const standing: number = 1;
+
+    useEffect(() => {
+
+        (async () => {
+
+            const clientsRequest = await listClients();
+
+            if (!("success" in clientsRequest)) {
+
+                setServices(clientsRequest);
+
+                clientsRequest.forEach((service) => {
+
+                    setAuths(prev => prev + service.used_by);
+
+                });
+
+            }
+
+            const authorizedApps = await listAuthorizedClients();
+
+            if (!("success" in authorizedApps)) {
+
+                setApps(authorizedApps);
+
+            }
+
+        })();
+
+    }, []);
 
     useEffect(() => {
 
@@ -93,7 +128,7 @@ export default function DashboardContent() {
                         <div className={"flex flex-col gap-1"}>
 
                             <h1 className={"font-semibold text-2xl"}>Services</h1>
-                            <p>You&#39;ve made 0 services</p>
+                            <p>You&#39;ve made { services ? services.length : 0 } services</p>
 
                         </div>
 
@@ -110,7 +145,7 @@ export default function DashboardContent() {
                         <div className={"flex flex-col gap-1"}>
 
                             <h1 className={"font-semibold text-2xl"}>Authentications</h1>
-                            <p>You&#39;ve authenticated 0 users</p>
+                            <p>You&#39;ve authenticated { auths } users</p>
 
                         </div>
 
@@ -127,7 +162,7 @@ export default function DashboardContent() {
                         <div className={"flex flex-col gap-1"}>
 
                             <h1 className={"font-semibold text-2xl"}>Applications</h1>
-                            <p>You&#39;ve logged into 0 apps</p>
+                            <p>You&#39;ve logged into { apps ? apps.length : 0 } apps</p>
 
                         </div>
 
