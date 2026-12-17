@@ -47,6 +47,7 @@ export default function OAuthMenu(
     const [redirectTo, setRedirectTo] = useState<string | null>(null);
     const [servicePfp, setServicePfp] = useState<string | null>(null);
     const [randomMessage, setRandomMessage] = useState("");
+    const [approved, setApproved] = useState(false);
 
     const creation = new Date(service.created).toLocaleDateString("en-US", {
         month: "short",
@@ -145,7 +146,9 @@ export default function OAuthMenu(
             code_challenge_method: auth.codeChallengeMethod,
         });
 
-        window.location.assign(`https://api.mcauth.net/v1/oauth2/authorize?${query.toString()}`);
+        setRedirectTo(`https://api.mcauth.net/v1/oauth2/authorize?${query.toString()}`);
+        setApproved(true);
+        setPage(3);
 
     };
 
@@ -352,7 +355,7 @@ export default function OAuthMenu(
                                 className={`flex flex-col items-center justify-center bg-[#262626] hover:bg-[#2e2e2e] border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full cursor-pointer duration-200`}
                                 onClick={async () => {
 
-                                    await handleCancel();
+                                    handleCancel();
 
                                 }}
                             >
@@ -365,7 +368,7 @@ export default function OAuthMenu(
                                 className={`flex flex-col items-center justify-center bg-[#${siteColor}dd] hover:bg-[#${siteColor}] cursor-pointer border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full duration-200`}
                                 onClick={async () => {
 
-                                    await handleAuthorization();
+                                    handleAuthorization();
 
                                 }}
                             >
@@ -382,12 +385,13 @@ export default function OAuthMenu(
 
                         <div className={"flex flex-col gap-1 items-center"}>
 
-                            <h1 className={"text-3xl font-semibold"}>Authorization failed!</h1>
-                            <p className={"text-white/70"}>Authorization to { service.name } failed.</p>
+                            <h1 className={"text-3xl font-semibold"}>{ approved ? "Authorizing..." : "Authorization failed!" }</h1>
+
+                            <p className={"text-white/70"}>{ approved ? `Continuing to ${service.name}.` : `Authorization to ${service.name} failed.` }</p>
 
                         </div>
 
-                        <GoogleIcon icon={"cancel"} className={"select-none scale-400 m-10"} />
+                        <GoogleIcon icon={approved ? "check_circle" : "cancel"} className={"select-none scale-400 m-10"} />
 
                         <div
                             className={`flex flex-col items-center justify-center bg-[#${siteColor}dd] hover:bg-[#${siteColor}] cursor-pointer border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full duration-200`}
