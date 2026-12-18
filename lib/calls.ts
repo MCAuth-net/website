@@ -670,7 +670,8 @@ export async function listClients(): Promise<Service[] | ServerResponse> {
             owner: 1,
             redirect_uris: ["https://mcauth.net/callback"],
             created: Date.now() - 1000 * 60 * 2,
-            used_by: 4000
+            used_by: 4000,
+            privacy_policy: "https://mcauth.net/privacy-policy"
         },
         {
             id: 2,
@@ -679,7 +680,8 @@ export async function listClients(): Promise<Service[] | ServerResponse> {
             owner: 1,
             redirect_uris: ["https://forums.coolmc.net/auth/callback", "https://store.coolmc.net/callback"],
             created: Date.now() - 1000 * 60 * 2,
-            used_by: 4000
+            used_by: 4000,
+            privacy_policy: "https://mcauth.net/privacy-policy"
         },
         {
             id: 3,
@@ -688,7 +690,8 @@ export async function listClients(): Promise<Service[] | ServerResponse> {
             owner: 1,
             redirect_uris: ["http://localhost:3000/callback"],
             created: Date.now() - 1000 * 60 * 2,
-            used_by: 4000
+            used_by: 4000,
+            privacy_policy: null
         },
         {
             id: 4,
@@ -697,7 +700,8 @@ export async function listClients(): Promise<Service[] | ServerResponse> {
             owner: 1,
             redirect_uris: ["https://speedrun.example.com/oauth/mcauth"],
             created: Date.now() - 1000 * 60 * 2,
-            used_by: 4000
+            used_by: 4000,
+            privacy_policy: null
         },
         {
             id: 5,
@@ -706,7 +710,8 @@ export async function listClients(): Promise<Service[] | ServerResponse> {
             owner: 1,
             redirect_uris: [],
             created: Date.now() - 1000 * 60 * 2,
-            used_by: 4000
+            used_by: 4000,
+            privacy_policy: null
         }
     ];
 
@@ -819,7 +824,12 @@ export async function listAuthorizedClients(): Promise<AuthorizedClient[] | Serv
 
 }
 
-export async function readClient(id: string): Promise<Service | ServerResponse> {
+export type ServiceDetails = Service & {
+    authorized_at: number;
+    scopes: string[];
+};
+
+export async function readClient(id: string): Promise<ServiceDetails | ServerResponse> {
 
     const res = await fetch(`https://api.mcauth.net/v1/client/info?id=${encodeURIComponent(id)}`, {
         method: "GET",
@@ -846,7 +856,7 @@ export async function readClient(id: string): Promise<Service | ServerResponse> 
 
 }
 
-export async function createService(name: string, description: string = ""): Promise<CreateServiceResponse> {
+export async function createService(name: string, description: string = "", privacyPolicy: string = ""): Promise<CreateServiceResponse> {
 
     const res = await fetch("https://api.mcauth.net/v1/client", {
         method: "POST",
@@ -855,7 +865,7 @@ export async function createService(name: string, description: string = ""): Pro
             "Content-Type": "application/json",
             accept: "application/json",
         },
-        body: JSON.stringify({ name, description }),
+        body: JSON.stringify({ name, description, privacy_policy: privacyPolicy }),
     });
 
     try {
@@ -878,7 +888,15 @@ export async function createService(name: string, description: string = ""): Pro
 
 }
 
-export async function updateClient(body: Record<string, unknown>): Promise<ServerResponse> {
+export type UpdateClientBody = {
+    id: number;
+    name?: string;
+    description?: string;
+    redirect_uris?: string[];
+    privacy_policy?: string | null;
+};
+
+export async function updateClient(body: UpdateClientBody): Promise<ServerResponse> {
 
     const res = await fetch("https://api.mcauth.net/v1/client", {
         method: "PATCH",
@@ -1125,9 +1143,9 @@ export function getCountryName(code: string, locale: string = "en"): string | un
 }
 
 
-export async function getService(id: number): Promise<Service | null> {
+export async function getService(id: number): Promise<ServiceDetails | null> {
 
-    const services: Service[] = [
+    const services: ServiceDetails[] = [
 
         {
             id: 1,
@@ -1137,6 +1155,9 @@ export async function getService(id: number): Promise<Service | null> {
             redirect_uris: ["https://mcauth.net/callback"],
             created: Date.now() - 1000 * 60 * 2,
             used_by: 4000,
+            privacy_policy: "https://mcauth.net/privacy-policy",
+            authorized_at: Date.now() - 1000 * 60 * 2,
+            scopes: ["email"],
         },
         {
             id: 2,
@@ -1149,6 +1170,9 @@ export async function getService(id: number): Promise<Service | null> {
             ],
             created: Date.now() - 1000 * 60 * 2,
             used_by: 4000,
+            privacy_policy: "https://mcauth.net/privacy-policy",
+            authorized_at: Date.now() - 1000 * 60 * 2,
+            scopes: ["email", "ipinfo"],
         },
         {
             id: 3,
@@ -1158,6 +1182,9 @@ export async function getService(id: number): Promise<Service | null> {
             redirect_uris: ["http://localhost:3000/callback"],
             created: Date.now() - 1000 * 60 * 2,
             used_by: 4000,
+            privacy_policy: null,
+            authorized_at: Date.now() - 1000 * 60 * 2,
+            scopes: ["email", "ipinfo", "alts"],
         },
         {
             id: 4,
@@ -1167,6 +1194,9 @@ export async function getService(id: number): Promise<Service | null> {
             redirect_uris: ["https://speedrun.example.com/oauth/mcauth"],
             created: Date.now() - 1000 * 60 * 2,
             used_by: 4000,
+            privacy_policy: null,
+            authorized_at: Date.now() - 1000 * 60 * 2,
+            scopes: ["email"],
         },
         {
             id: 5,
@@ -1176,6 +1206,9 @@ export async function getService(id: number): Promise<Service | null> {
             redirect_uris: [],
             created: Date.now() - 1000 * 60 * 2,
             used_by: 4000,
+            privacy_policy: null,
+            authorized_at: Date.now() - 1000 * 60 * 2,
+            scopes: ["email"],
         },
 
     ];

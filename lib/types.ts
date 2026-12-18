@@ -40,6 +40,7 @@ export type Service = {
     owner: number;
     created: number;
     used_by: number;
+    privacy_policy: string | null;
 }
 
 export type OAuthTokenResponse = {
