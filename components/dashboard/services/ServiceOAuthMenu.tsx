@@ -8,12 +8,13 @@ import {
     generateCodeChallenge,
     generateCodeVerifier,
     generateOAuthState,
-    getUser,
     updateClientSecret
 } from "@/lib/calls";
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import {Service} from "@/lib/types";
 import {useRouter} from "next/navigation";
+
+const URL_REGEX = /https?:\/\/(?:www\.)?[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}(?::\d{2,5})?(?:[\/?#][^\s]*)?/;
 
 export default function ServiceOAuthMenu(
     {
@@ -23,6 +24,8 @@ export default function ServiceOAuthMenu(
         setToken,
         urls,
         setUrls,
+        privacyPolicy,
+        setPrivacyPolicy,
         MFACheck
     }:
     {
@@ -32,12 +35,17 @@ export default function ServiceOAuthMenu(
         setToken: Dispatch<SetStateAction<string>>,
         urls: string[],
         setUrls: Dispatch<SetStateAction<string[]>>,
+        privacyPolicy: string,
+        setPrivacyPolicy: Dispatch<SetStateAction<string>>,
         MFACheck: () => Promise<boolean>
     }) {
 
     const { user, setUser, siteColor, setSiteColor, setTopBar } = useDashboard();
     const router = useRouter();
     const dropdownRef = useRef<HTMLDivElement>(null);
+
+    const isValid = URL_REGEX.test(privacyPolicy);
+    const [showError, setShowError] = useState(false);
 
     const [copied, setCopied] = useState(false);
     const [addingUrl, setAddingUrl] = useState(false);
@@ -243,6 +251,46 @@ export default function ServiceOAuthMenu(
                 </div>
 
                 <div className={"flex flex-col gap-2"}>
+
+                    <div className={"flex flex-col gap-2 p-3 mt-3 bg-[#2e2e2e] border border-[#ffffff22] rounded-md shadow-md"}>
+
+                        <div className={"flex flex-col"}>
+
+                            <p className={"text-lg"}>Privacy Policy</p>
+
+                            <p className={"text-sm text-white/75"}>Enter your service&#39;s privacy policy, so users can read it.</p>
+
+                        </div>
+
+                        <div className={"flex flex-col gap-1 mt-3"}>
+
+                                <div className={"flex flex-col"}>
+
+                                    <input
+                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0`}
+                                        type={"text"}
+                                        placeholder={"https://example.com/privacy-policy"}
+                                        onBlur={(e) => {
+
+                                            const value = e.target.value;
+
+                                            setPrivacyPolicy(value);
+
+                                        }}
+                                        onChange={(e) => {
+
+                                             setShowError(e.target.value.length > 0 && !URL_REGEX.test(e.target.value));
+
+                                        }}
+                                    />
+
+                                    { showError && <p className={"text-sm font-semibold text-red-500"}>Not a valid URL</p> }
+
+                                </div>
+
+                        </div>
+
+                    </div>
 
                     <div className={"flex flex-col gap-2 p-3 mt-3 bg-[#2e2e2e] border border-[#ffffff22] rounded-md shadow-md"}>
 

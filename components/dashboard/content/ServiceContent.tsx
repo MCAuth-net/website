@@ -15,6 +15,8 @@ import ServiceNavbar from "@/components/dashboard/services/ServiceNavbar";
 import ServiceOAuthMenu from "@/components/dashboard/services/ServiceOAuthMenu";
 import ServiceGeneralMenu from "@/components/dashboard/services/ServiceGeneralMenu";
 
+const URL_REGEX = /https?:\/\/(?:www\.)?[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}(?::\d{2,5})?(?:[\/?#][^\s]*)?/;
+
 export default function ServiceContent({ id }: { id: number }) {
 
     const { user, setUser, siteColor, setSiteColor, setTopBar } = useDashboard();
@@ -29,12 +31,14 @@ export default function ServiceContent({ id }: { id: number }) {
 
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
+    const [privacyPolicy, setPrivacyPolicy] = useState("");
 
     const [token, setToken] = useState("");
 
     const [defaultName, setDefaultName] = useState("");
     const [defaultDescription, setDefaultDescription] = useState("");
     const [defaultUrls, setDefaultUrls] = useState([""]);
+    const [defaultPrivacyPolicy, setDefaultPrivacyPolicy] = useState("");
 
     const [sudoMenu, setSudoMenu] = useState(false);
 
@@ -143,10 +147,11 @@ export default function ServiceContent({ id }: { id: number }) {
             name !== defaultName ||
             description !== defaultDescription ||
             urls !== defaultUrls ||
-            pfpFile !== null
+            pfpFile !== null ||
+            defaultPrivacyPolicy !== privacyPolicy && URL_REGEX.test(privacyPolicy)
         );
 
-    }, [name, description, defaultName, defaultDescription, urls, defaultUrls, pfpPreview, defaultPfp]);
+    }, [name, description, defaultName, defaultDescription, urls, defaultUrls, pfpPreview, defaultPfp, pfpFile, defaultPrivacyPolicy, privacyPolicy]);
 
     const MFACheck = async (): Promise<boolean> => {
 
@@ -255,6 +260,8 @@ export default function ServiceContent({ id }: { id: number }) {
                         setToken={setToken}
                         urls={urls}
                         setUrls={setUrls}
+                        privacyPolicy={privacyPolicy}
+                        setPrivacyPolicy={setPrivacyPolicy}
                         MFACheck={MFACheck}
                     />
 
