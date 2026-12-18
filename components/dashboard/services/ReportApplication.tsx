@@ -144,7 +144,7 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
 
                          <div className={"flex flex-row gap-2 items-center w-full h-20 0 p-1 pl-2 pr-2 border border-[#ffffff22] rounded-lg shadow-md"}>
 
-                             <div className={"relative flex flex-col items-center justify-center w-15 h-15 border border-[#ffffff22] rounded-full shadow-md"}>
+                             <div className={"relative flex flex-col items-center justify-center w-15 h-15 border border-[#ffffff22] rounded-full shadow-md overflow-hidden"}>
 
                                  <img
                                      src={`https://api.mcauth.net/v1/client/pfp?id=${service.id}`}
