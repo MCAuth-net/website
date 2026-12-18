@@ -1,0 +1,166 @@
+"use client"
+
+import GoogleIcon from "@/components/icons/GoogleIcon";
+import { getInitials } from "@/lib/settings";
+import { useEffect, useRef, useState } from "react";
+import { AuthorizedClient } from "@/lib/calls";
+import ReportApplication from "@/components/dashboard/services/ReportApplication";
+
+export default function ConnectedApplication({ service }: { service: AuthorizedClient }) {
+
+    const dropdownRef = useRef<HTMLDivElement>(null);
+
+    const [open, setOpen] = useState(false);
+    const [reporting, setReporting] = useState(false);
+
+    const formatted = new Date(service.authorized_at * 1000).toLocaleDateString("en-US", {
+        month: "2-digit",
+        day: "2-digit",
+        year: "numeric",
+        timeZone: "UTC",
+    });
+
+    useEffect(() => {
+
+        function handleClick(e: PointerEvent) {
+
+            if (
+                dropdownRef.current &&
+                !dropdownRef.current.contains(e.target as Node)
+            ) {
+                setOpen(false);
+            }
+
+        }
+
+        document.addEventListener("pointerdown", handleClick);
+
+        return () => {
+            document.removeEventListener("pointerdown", handleClick);
+        };
+
+    }, []);
+
+    return (
+
+        <>
+
+            <div className={"flex flex-col gap-2 w-full md:w-175 min-h-40 bg-[#2e2e2e] border border-[#ffffff22] rounded-md shadow-md overflow-hidden"}>
+
+                <div className={"relative flex flex-row gap-2 items-center bg-[#202020] border border-transparent border-b-[#ffffff22] p-2.5 pt-2 pb-2"}>
+
+                    <div className={"relative flex flex-col items-center justify-center h-12 w-12 bg-[#262626] border border-[#ffffff22] rounded-full shadow-md overflow-hidden"}>
+
+                        <img
+                             src={`https://api.mcauth.net/v1/client/pfp?id=${service.id}`}
+                             alt={""}
+                             className={"absolute object-cover"}
+                         />
+
+                        <p className={"font-mono text-[20px]"}>{ getInitials(service.name) }</p>
+
+                    </div>
+
+                    <div className={"flex flex-col mt-1 mb-1"}>
+
+                        <p className={"font-semibold"}>{ service.name }</p>
+                        <p className={"text-sm"}>Authorized on { formatted }</p>
+
+                    </div>
+
+                    <div ref={dropdownRef}>
+
+                        <div
+                            className={"absolute top-2 right-2 flex flex-col items-center justify-center p-0.5 bg-[#2e2e2eaa] hover:bg-[#2e2e2e] border border-[#ffffff22] rounded-md shadow-md select-none duration-200 cursor-pointer"}
+                            onClick={() => setOpen(!open)}
+                        >
+
+                            <GoogleIcon icon={"more_horiz"} className={"scale-75"} />
+
+                        </div>
+
+                        <div
+                            className={`absolute right-10 top-1 flex flex-col gap-1 w-30 p-1 bg-[#1a1a1a] border border-[#ffffff22] rounded-lg shadow-md ${open ? "opacity-100" : "opacity-0 pointer-events-none"} duration-200`}
+                        >
+
+                            <div className={"flex flex-row gap-1 p-2 pt-1 pb-1 hover:bg-[#2e2e2e] rounded-md cursor-pointer duration-200 select-none"}>
+
+                                <GoogleIcon icon={"content_copy"} />
+
+                                <p className={"text-[16px]"}>Copy ID</p>
+
+                            </div>
+
+                            <div
+                                className={"flex flex-row gap-1 p-2 pt-1 pb-1 hover:bg-[#2e2e2e] rounded-md cursor-pointer duration-200 select-none text-[#c83030]"}
+                                onClick={() => {
+
+                                    setReporting(true);
+
+                                }}
+                            >
+
+                                <GoogleIcon icon={"flag"} type={"filled"} />
+
+                                <p className={"text-[16px]"}>Report</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div className={"flex flex-col gap-2 p-2 pt-1"}>
+
+                    <p className={"font-semibold"}>This allows the developer of Sample Service to:</p>
+
+                    <div className={"flex flex-col gap-2 pr-1 pl-1"}>
+
+                        <div className={"flex flex-row gap-2 items-center"}>
+
+                            <div
+                                className={"flex flex-col items-center justify-center w-5 h-5 bg-[#7e7e7e] rounded-full"}>
+
+                                <GoogleIcon icon={"check"} className={"select-none text-[#1e1e1e] scale-75"}/>
+
+                            </div>
+
+                            <p>Access your Email address</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div className={"relative flex flex-row gap-2 items-center justify-between bg-[#202020] border border-transparent border-t-[#ffffff22] p-2"}>
+
+                    <div className={`flex flex-row gap-2 items-center justify-center p-1 pl-2 pr-2 bg-[#2a2a2a] hover:bg-[#363636] border border-[#ffffff22] rounded-md select-none cursor-pointer duration-200`}>
+
+                        <GoogleIcon icon={"book_4"} className={"scale-90"} />
+
+                        <p>Privacy Policy</p>
+
+                    </div>
+
+                    <div className={`flex flex-row gap-1 items-center justify-center p-1 pl-2 pr-2 bg-[#c83030dd] hover:bg-[#c83030] border border-[#ffffff22] rounded-md select-none cursor-pointer duration-200`}>
+
+                        <GoogleIcon icon={"logout"} className={"scale-90"} />
+
+                        <p>Deauthorize</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <ReportApplication open={reporting} setOpen={setReporting} service={service} />
+
+        </>
+
+    )
+
+}

@@ -738,7 +738,7 @@ export type AuthorizedClient = {
     id: number;
     name: string;
     description: string;
-    authorized_at: string | number;
+    authorized_at: number;
     used_by: number;
 };
 
