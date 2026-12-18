@@ -6,6 +6,7 @@ import { useDashboard } from "@/components/context/DashboardContext";
 import { Dispatch, SetStateAction, Suspense, useEffect, useState } from "react";
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import {AuthorizedClient, listAuthorizedClients, listClients} from "@/lib/calls";
+import {prettyNumber} from "@/lib/settings";
 
 function OnboardingGate({ user, setUser, siteColor, setSiteColor }: { user: Account, setUser: Dispatch<SetStateAction<Account | null>>, siteColor: string, setSiteColor: Dispatch<SetStateAction<string>> }) {
 
@@ -128,7 +129,7 @@ export default function DashboardContent() {
                         <div className={"flex flex-col gap-1"}>
 
                             <h1 className={"font-semibold text-2xl"}>Services</h1>
-                            <p>You&#39;ve made { services ? services.length : 0 } services</p>
+                            <p>You&#39;ve made { services ? prettyNumber(services.length) : 0 } services</p>
 
                         </div>
 
@@ -145,7 +146,7 @@ export default function DashboardContent() {
                         <div className={"flex flex-col gap-1"}>
 
                             <h1 className={"font-semibold text-2xl"}>Authentications</h1>
-                            <p>You&#39;ve authenticated { auths } users</p>
+                            <p>You&#39;ve authenticated { prettyNumber(auths) } users</p>
 
                         </div>
 
@@ -162,7 +163,7 @@ export default function DashboardContent() {
                         <div className={"flex flex-col gap-1"}>
 
                             <h1 className={"font-semibold text-2xl"}>Applications</h1>
-                            <p>You&#39;ve logged into { apps ? apps.length : 0 } apps</p>
+                            <p>You&#39;ve logged into { apps ? prettyNumber(apps.length) : 0 } apps</p>
 
                         </div>
 
