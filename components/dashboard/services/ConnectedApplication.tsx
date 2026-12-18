@@ -2,12 +2,14 @@
 
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import ReportApplication from "@/components/dashboard/services/ReportApplication";
-import { getInitials } from "@/lib/settings";
+import {getInitials, getScopeDescription} from "@/lib/settings";
 import { useEffect, useRef, useState } from "react";
 import { AuthorizedClient } from "@/lib/calls";
+import { useRouter } from "next/navigation";
 
 export default function ConnectedApplication({ service }: { service: AuthorizedClient }) {
 
+    const router = useRouter();
     const dropdownRef = useRef<HTMLDivElement>(null);
 
     const [open, setOpen] = useState(false);
@@ -114,22 +116,27 @@ export default function ConnectedApplication({ service }: { service: AuthorizedC
 
                 <div className={"flex flex-col gap-2 p-2 pt-1"}>
 
-                    <p className={"font-semibold"}>This allows the developer of Sample Service to:</p>
+                    <p className={"font-semibold"}>This allows the developer of { service.name } to:</p>
 
                     <div className={"flex flex-col gap-2 pr-1 pl-1"}>
 
-                        <div className={"flex flex-row gap-2 items-center"}>
-
+                        { service.scopes.map((scope, index) => (
                             <div
-                                className={"flex flex-col items-center justify-center w-5 h-5 bg-[#7e7e7e] rounded-full"}>
+                                className={"flex flex-row gap-2 items-center"}
+                                key={index}
+                            >
 
-                                <GoogleIcon icon={"check"} className={"select-none text-[#1e1e1e] scale-75"}/>
+                                <div
+                                    className={"flex flex-col items-center justify-center w-5 h-5 bg-[#7e7e7e] rounded-full"}>
+
+                                    <GoogleIcon icon={"check"} className={"select-none text-[#1e1e1e] scale-75"}/>
+
+                                </div>
+
+                                <p>{ getScopeDescription(scope) }</p>
 
                             </div>
-
-                            <p>Access your Email address</p>
-
-                        </div>
+                        ))}
 
                     </div>
 
@@ -137,7 +144,14 @@ export default function ConnectedApplication({ service }: { service: AuthorizedC
 
                 <div className={"relative flex flex-row gap-2 items-center justify-between bg-[#202020] border border-transparent border-t-[#ffffff22] p-2"}>
 
-                    <div className={`flex flex-row gap-2 items-center justify-center p-1 pl-2 pr-2 bg-[#2a2a2a] hover:bg-[#363636] border border-[#ffffff22] rounded-md select-none cursor-pointer duration-200`}>
+                    <div
+                        className={`flex flex-row gap-2 items-center justify-center p-1 pl-2 pr-2 bg-[#2a2a2a] border border-[#ffffff22] rounded-md ${service.privacy_policy ? "text-white cursor-pointer hover:bg-[#363636]" : "text-white/70 cursor-not-allowed"} select-none duration-200`}
+                        onClick={() => {
+
+                            if (service.privacy_policy) router.push(service.privacy_policy);
+
+                        }}
+                    >
 
                         <GoogleIcon icon={"book_4"} className={"scale-90"} />
 
