@@ -1,10 +1,10 @@
 "use client"
 
 import GoogleIcon from "@/components/icons/GoogleIcon";
+import ReportApplication from "@/components/dashboard/services/ReportApplication";
 import { getInitials } from "@/lib/settings";
 import { useEffect, useRef, useState } from "react";
 import { AuthorizedClient } from "@/lib/calls";
-import ReportApplication from "@/components/dashboard/services/ReportApplication";
 
 export default function ConnectedApplication({ service }: { service: AuthorizedClient }) {
 
@@ -57,7 +57,7 @@ export default function ConnectedApplication({ service }: { service: AuthorizedC
                              className={"absolute object-cover"}
                          />
 
-                        <p className={"font-mono text-[20px]"}>{ getInitials(service.name) }</p>
+                        <p className={"font-mono text-[20px] select-none"}>{ getInitials(service.name) }</p>
 
                     </div>
 

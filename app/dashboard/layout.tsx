@@ -42,7 +42,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
                 {user && <Sidebar user={user} open={open} setOpen={setOpen} />}
 
-                <div className="flex flex-col w-full h-full">
+                <div className="flex flex-col w-full h-screen">
 
                     <Suspense fallback={<Topbar text={topBar} open={open} setOpen={setOpen} />}>
 
@@ -50,7 +50,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
                     </Suspense>
 
-                    {children}
+                    <div className={"h-screen overflow-y-scroll"}>
+
+                        {children}
+
+                    </div>
 
                 </div>
 
