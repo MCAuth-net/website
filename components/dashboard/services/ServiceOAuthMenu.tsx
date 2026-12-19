@@ -44,11 +44,9 @@ export default function ServiceOAuthMenu(
     const router = useRouter();
     const dropdownRef = useRef<HTMLDivElement>(null);
 
-    const isPPValid = URL_REGEX.test(privacyPolicy || "");
     const [showPPError, setShowPPError] = useState(false);
-
-    const isRValid = URL_REGEX.test(urls.at(urls.length - 1) || "");
     const [showRError, setShowRError] = useState(false);
+    const [showError, setShowError] = useState<Record<number, boolean>>({});
 
     const [copied, setCopied] = useState(false);
     const [addingUrl, setAddingUrl] = useState(false);
@@ -270,7 +268,7 @@ export default function ServiceOAuthMenu(
                                 <div className={"flex flex-col"}>
 
                                     <input
-                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showPPError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0`}
+                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showPPError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0 duration-200`}
                                         type={"text"}
                                         placeholder={"https://example.com/privacy-policy"}
                                         defaultValue={privacyPolicy || ""}
@@ -308,53 +306,57 @@ export default function ServiceOAuthMenu(
 
                         <div className={"flex flex-col gap-1 mt-3"}>
 
-                            { urls.map((url, index) => (
+                            { urls.map((url, index) => {
 
-                                <div className={"flex flex-row gap-2 items-center"} key={index}>
+                                return (
 
-                                    <input
-                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showRError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0`}
-                                        type={"text"}
-                                        defaultValue={url}
-                                        onBlur={(e) => {
+                                    <div className={"flex flex-row gap-2 items-center"} key={index}>
 
-                                            const value = e.currentTarget.value.trim();
+                                        <input
+                                            className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showError[index] ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0 duration-200`}
+                                            type={"text"}
+                                            defaultValue={url}
+                                            onBlur={(e) => {
 
-                                            if (!value) return;
+                                                const value = e.currentTarget.value.trim();
 
-                                            setUrls(prev => [...prev, value]);
-                                            setExtraRows(0);
+                                                if (!value) return;
 
-                                            e.currentTarget.value = "";
+                                                setUrls(prev => prev.map((u, i) => (i === index ? value : u)));
 
-                                        }}
-                                        onChange={(e) => {
+                                            }}
+                                            onChange={(e) => {
 
-                                            setShowRError(e.target.value.length > 0 && !URL_REGEX.test(e.target.value));
+                                                const value = e.target.value;
+                                                const hasError = !URL_REGEX.test(value);
 
-                                        }}
-                                    />
+                                                setShowError(prev => ({ ...prev, [index]: hasError }));
 
-                                    <GoogleIcon
-                                        icon={"close"}
-                                        className={"select-none cursor-pointer"}
-                                        onClick={() => {
+                                            }}
+                                        />
 
-                                            setUrls(prev => prev.filter((_, i) => i !== index));
+                                        <GoogleIcon
+                                            icon={"close"}
+                                            className={"select-none cursor-pointer"}
+                                            onClick={() => {
 
-                                        }}
-                                    />
+                                                setUrls(prev => prev.filter((_, i) => i !== index));
 
-                                </div>
+                                            }}
+                                        />
 
-                            ))}
+                                    </div>
+
+                                )
+
+                            })}
 
                             { extraRows > 0 &&
 
                                 <div className={"flex flex-row gap-2 items-center"}>
 
                                     <input
-                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showRError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0`}
+                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showRError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0 duration-200`}
                                         type={"text"}
                                         defaultValue={""}
                                         placeholder={"https://example.com/callback"}
