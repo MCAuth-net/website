@@ -268,7 +268,7 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
 
                      </div>
 
-                     <div className={"relative flex flex-col gap-2 items-start justify-center w-full h-full select-none"}>
+                     <div className={"relative flex flex-col gap-2 items-start justify-center w-full h-30 md:h-full select-none"}>
 
                          <GoogleIcon icon={"check_circle"} className={"absolute left-[50%] translate-x-[-50%] text-white/70 scale-450"} />
 
