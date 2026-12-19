@@ -44,8 +44,11 @@ export default function ServiceOAuthMenu(
     const router = useRouter();
     const dropdownRef = useRef<HTMLDivElement>(null);
 
-    const isValid = URL_REGEX.test(privacyPolicy || "");
-    const [showError, setShowError] = useState(false);
+    const isPPValid = URL_REGEX.test(privacyPolicy || "");
+    const [showPPError, setShowPPError] = useState(false);
+
+    const isRValid = URL_REGEX.test(urls.at(urls.length - 1) || "");
+    const [showRError, setShowRError] = useState(false);
 
     const [copied, setCopied] = useState(false);
     const [addingUrl, setAddingUrl] = useState(false);
@@ -267,7 +270,7 @@ export default function ServiceOAuthMenu(
                                 <div className={"flex flex-col"}>
 
                                     <input
-                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0`}
+                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showPPError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0`}
                                         type={"text"}
                                         placeholder={"https://example.com/privacy-policy"}
                                         defaultValue={privacyPolicy || ""}
@@ -280,12 +283,12 @@ export default function ServiceOAuthMenu(
                                         }}
                                         onChange={(e) => {
 
-                                             setShowError(e.target.value.length > 0 && !URL_REGEX.test(e.target.value));
+                                             setShowPPError(e.target.value.length > 0 && !URL_REGEX.test(e.target.value));
 
                                         }}
                                     />
 
-                                    { showError && <p className={"text-sm font-semibold text-red-500"}>Not a valid URL</p> }
+                                    { showPPError && <p className={"text-sm font-semibold text-red-500"}>Not a valid URL</p> }
 
                                 </div>
 
@@ -310,7 +313,7 @@ export default function ServiceOAuthMenu(
                                 <div className={"flex flex-row gap-2 items-center"} key={index}>
 
                                     <input
-                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] border border-[#ffffff22] focus:border-[#ffffff33] rounded-md select-none outline-0`}
+                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showRError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0`}
                                         type={"text"}
                                         defaultValue={url}
                                     />
@@ -334,7 +337,7 @@ export default function ServiceOAuthMenu(
                                 <div className={"flex flex-row gap-2 items-center"}>
 
                                     <input
-                                        className={"flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] border border-[#ffffff22] focus:border-[#ffffff33] rounded-md select-none outline-0"}
+                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showRError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0`}
                                         type={"text"}
                                         defaultValue={""}
                                         placeholder={"https://example.com/callback"}
@@ -348,6 +351,11 @@ export default function ServiceOAuthMenu(
                                             setExtraRows(0);
 
                                             e.currentTarget.value = "";
+
+                                        }}
+                                        onChange={(e) => {
+
+                                            setShowRError(e.target.value.length > 0 && !URL_REGEX.test(e.target.value));
 
                                         }}
                                     />
@@ -365,6 +373,8 @@ export default function ServiceOAuthMenu(
                                 </div>
 
                             }
+
+                            { showRError && <p className={"text-sm font-semibold text-red-500"}>Not a valid URL</p> }
 
                             { extraRows < 1 && <div
                                 className={`flex flex-row gap-1 items-center justify-center w-fit p-1 pr-2 pl-2 mt-2 bg-[#${siteColor}dd] hover:bg-[#${siteColor}] border border-[#ffffff22] rounded-md shadow-md duration-200 select-none cursor-pointer`}
