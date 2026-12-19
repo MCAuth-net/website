@@ -54,7 +54,7 @@ export default function ConnectedApplication({ service, setServices }: { service
 
         } else {
 
-            setServices(prev => prev.filter((s) => s.id === service.id));
+            setServices(prev => prev.filter((s) => s.id !== service.id));
             toast.success("Deauthorized successfully!");
 
         }
