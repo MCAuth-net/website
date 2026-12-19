@@ -270,6 +270,7 @@ export default function ServiceOAuthMenu(
                                         className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0`}
                                         type={"text"}
                                         placeholder={"https://example.com/privacy-policy"}
+                                        defaultValue={privacyPolicy || ""}
                                         onBlur={(e) => {
 
                                             const value = e.target.value;
