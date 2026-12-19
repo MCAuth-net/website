@@ -2,10 +2,11 @@
 
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import ReportApplication from "@/components/dashboard/services/ReportApplication";
-import {getInitials, getScopeDescription} from "@/lib/settings";
+import { getInitials, getScopeDescription } from "@/lib/settings";
 import { useEffect, useRef, useState } from "react";
-import { AuthorizedClient } from "@/lib/calls";
+import {AuthorizedClient, deauthorizeClient} from "@/lib/calls";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export default function ConnectedApplication({ service }: { service: AuthorizedClient }) {
 
@@ -42,6 +43,22 @@ export default function ConnectedApplication({ service }: { service: AuthorizedC
         };
 
     }, []);
+
+    const handleDeauthorize = async () => {
+
+        const deauthorizeRequest = await deauthorizeClient(service.id);
+
+        if (!deauthorizeRequest.success) {
+
+            toast.error(deauthorizeRequest.error || "Couldn't deauthorize.");
+
+        } else {
+
+            toast.success("Deauthorized successfully!");
+
+        }
+
+    }
 
     return (
 
@@ -159,7 +176,14 @@ export default function ConnectedApplication({ service }: { service: AuthorizedC
 
                     </div>
 
-                    <div className={`flex flex-row gap-1 items-center justify-center p-1 pl-2 pr-2 bg-[#c83030dd] hover:bg-[#c83030] border border-[#ffffff22] rounded-md select-none cursor-pointer duration-200`}>
+                    <div
+                        className={`flex flex-row gap-1 items-center justify-center p-1 pl-2 pr-2 bg-[#c83030dd] hover:bg-[#c83030] border border-[#ffffff22] rounded-md select-none cursor-pointer duration-200`}
+                        onClick={async () => {
+
+                            await handleDeauthorize();
+
+                        }}
+                    >
 
                         <GoogleIcon icon={"logout"} className={"scale-90"} />
 

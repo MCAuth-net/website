@@ -824,6 +824,34 @@ export async function listAuthorizedClients(): Promise<AuthorizedClient[] | Serv
 
 }
 
+export async function deauthorizeClient(id: number): Promise<ServerResponse> {
+
+    const res = await fetch("https://api.mcauth.net/v1/clients/authorized", {
+        method: "DELETE",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json",
+            accept: "application/json",
+        },
+        body: JSON.stringify({ id }),
+    });
+
+    try {
+
+        return await res.json();
+
+    } catch {
+
+        return {
+            success: false,
+            error: res.statusText,
+            sudo: false,
+        };
+
+    }
+
+}
+
 export type ServiceDetails = Service & {
     authorized_at: number;
     scopes: string[];
