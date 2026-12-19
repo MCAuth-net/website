@@ -1,14 +1,10 @@
 "use client"
 
-import GoogleIcon from "@/components/icons/GoogleIcon";
-import NewServiceMenu from "@/components/dashboard/services/NewServiceMenu";
-import { getAccentColor, getInitials } from "@/lib/settings";
-import {useEffect, useRef, useState} from "react";
-import { useDashboard } from "@/components/context/DashboardContext";
-import { Service } from "@/lib/types";
-import {AuthorizedClient, listAuthorizedClients, listClients} from "@/lib/calls";
-import { useRouter } from "next/navigation";
 import ConnectedApplication from "@/components/dashboard/services/ConnectedApplication";
+import { useEffect, useRef, useState } from "react";
+import { useDashboard } from "@/components/context/DashboardContext";
+import { AuthorizedClient, listAuthorizedClients } from "@/lib/calls";
+import { useRouter } from "next/navigation";
 
 export default function AppsContent() {
 

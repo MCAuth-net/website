@@ -744,6 +744,7 @@ export type AuthorizedClient = {
     name: string;
     description: string;
     authorized_at: number;
+    created: number;
     used_by: number;
     privacy_policy: string | null;
     scopes: string[];
@@ -757,6 +758,7 @@ export async function listAuthorizedClients(): Promise<AuthorizedClient[] | Serv
             name: "Sample Service",
             description: "This is a sample description ara ara",
             authorized_at: Date.now() - 1000 * 60 * 2,
+            created: Date.now() - 1000 * 60 * 2,
             used_by: 4000,
             privacy_policy: "https://mcauth.net/privacy-policy",
             scopes: ["email"]
@@ -766,6 +768,7 @@ export async function listAuthorizedClients(): Promise<AuthorizedClient[] | Serv
             name: "Cool Minecraft Network",
             description: "Single sign-on for the forums and the web store",
             authorized_at: Date.now() - 1000 * 60 * 2,
+            created: Date.now() - 1000 * 60 * 2,
             used_by: 4000,
             privacy_policy: "https://mcauth.net/privacy-policy",
             scopes: ["email", "ipinfo"]
@@ -775,6 +778,7 @@ export async function listAuthorizedClients(): Promise<AuthorizedClient[] | Serv
             name: "Realm Dashboard",
             description: "Manage your realm from the browser",
             authorized_at: Date.now() - 1000 * 60 * 2,
+            created: Date.now() - 1000 * 60 * 2,
             used_by: 4000,
             privacy_policy: null,
             scopes: ["email", "ipinfo", "alts"]
@@ -784,6 +788,7 @@ export async function listAuthorizedClients(): Promise<AuthorizedClient[] | Serv
             name: "Speedrun Leaderboard",
             description: "Verified Minecraft usernames for submitted runs",
             authorized_at: Date.now() - 1000 * 60 * 2,
+            created: Date.now() - 1000 * 60 * 2,
             used_by: 4000,
             privacy_policy: null,
             scopes: ["email"]
@@ -793,6 +798,7 @@ export async function listAuthorizedClients(): Promise<AuthorizedClient[] | Serv
             name: "Unfinished Bot",
             description: "",
             authorized_at: Date.now() - 1000 * 60 * 2,
+            created: Date.now() - 1000 * 60 * 2,
             used_by: 4000,
             privacy_policy: null,
             scopes: ["email"]

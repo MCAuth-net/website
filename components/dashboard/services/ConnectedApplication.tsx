@@ -3,24 +3,32 @@
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import ReportApplication from "@/components/dashboard/services/ReportApplication";
 import toast from "react-hot-toast";
-import { getInitials, getScopeDescription } from "@/lib/settings";
+import {getInitials, getScopeDescription, prettyNumber} from "@/lib/settings";
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react";
 import { AuthorizedClient, deauthorizeClient } from "@/lib/calls";
 import { useRouter } from "next/navigation";
+import {useDashboard} from "@/components/context/DashboardContext";
 
 export default function ConnectedApplication({ service, setServices }: { service: AuthorizedClient, setServices: Dispatch<SetStateAction<AuthorizedClient[]>> }) {
 
+    const { user, setUser, siteColor, setSiteColor, setTopBar } = useDashboard();
     const router = useRouter();
     const dropdownRef = useRef<HTMLDivElement>(null);
 
     const [open, setOpen] = useState(false);
     const [reporting, setReporting] = useState(false);
 
-    const formatted = new Date(service.authorized_at * 1000).toLocaleDateString("en-US", {
+    const authenticated = new Date(service.authorized_at * 1000).toLocaleDateString("en-US", {
         month: "2-digit",
         day: "2-digit",
         year: "numeric",
         timeZone: "UTC",
+    });
+
+    const creation = new Date(service.created).toLocaleDateString("en-US", {
+        month: "short",
+        day: "2-digit",
+        year: "numeric"
     });
 
     useEffect(() => {
@@ -84,7 +92,7 @@ export default function ConnectedApplication({ service, setServices }: { service
                     <div className={"flex flex-col mt-1 mb-1"}>
 
                         <p className={"font-semibold"}>{ service.name }</p>
-                        <p className={"text-sm"}>Authorized on { formatted }</p>
+                        <p className={"text-sm"}>Authorized on { authenticated }</p>
 
                     </div>
 
@@ -155,6 +163,26 @@ export default function ConnectedApplication({ service, setServices }: { service
 
                             </div>
                         ))}
+
+                    </div>
+
+                </div>
+
+                <div className={"flex flex-col gap-1 p-2.5 pt-1 pb-1"}>
+
+                    <div className={"flex flex-row gap-1 items-center text-white/70"}>
+
+                        <GoogleIcon icon={"schedule"} className={"select-none"} type={"filled"} />
+
+                        <p>Active since { creation }</p>
+
+                    </div>
+
+                    <div className={"flex flex-row gap-1 items-center text-white/70"}>
+
+                        <GoogleIcon icon={"person"} className={"select-none"} type={"filled"} />
+
+                        <p>Used by { prettyNumber(service.used_by) } people</p>
 
                     </div>
 
