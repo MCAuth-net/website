@@ -69,6 +69,13 @@ export default function ConnectedApplication({ service, setServices }: { service
 
     }
 
+    const handleCopy = async (text: string) => {
+
+        await navigator.clipboard.writeText(text);
+        toast.success("Copied to clipboard!");
+
+    };
+
     return (
 
         <>
@@ -111,7 +118,15 @@ export default function ConnectedApplication({ service, setServices }: { service
                             className={`absolute right-10 top-1 flex flex-col gap-1 w-30 p-1 bg-[#1a1a1a] border border-[#ffffff22] rounded-lg shadow-md ${open ? "opacity-100" : "opacity-0 pointer-events-none"} duration-200`}
                         >
 
-                            <div className={"flex flex-row gap-1 p-2 pt-1 pb-1 hover:bg-[#2e2e2e] rounded-md cursor-pointer duration-200 select-none"}>
+                            <div
+                                className={"flex flex-row gap-1 p-2 pt-1 pb-1 hover:bg-[#2e2e2e] rounded-md cursor-pointer duration-200 select-none"}
+                                onClick={async () => {
+
+                                    await handleCopy(`${service.id}`);
+                                    setOpen(false);
+
+                                }}
+                            >
 
                                 <GoogleIcon icon={"content_copy"} />
 
@@ -124,6 +139,7 @@ export default function ConnectedApplication({ service, setServices }: { service
                                 onClick={() => {
 
                                     setReporting(true);
+                                    setOpen(false);
 
                                 }}
                             >

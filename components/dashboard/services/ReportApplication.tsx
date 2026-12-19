@@ -1,8 +1,8 @@
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import { Dispatch, SetStateAction, useState } from "react";
 import { AuthorizedClient } from "@/lib/calls";
-import {getInitials} from "@/lib/settings";
-import {useDashboard} from "@/components/context/DashboardContext";
+import { getInitials } from "@/lib/settings";
+import { useDashboard } from "@/components/context/DashboardContext";
 
 export default function ReportApplication({ open, setOpen, service }: { open: boolean, setOpen: Dispatch<SetStateAction<boolean>>, service: AuthorizedClient }) {
 
@@ -27,7 +27,13 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
                  onClick={() => {
 
                      setOpen(false);
-                     setType("");
+
+                     setTimeout(() => {
+
+                         setType("");
+                         setPage(0);
+
+                     }, 200);
 
                  }}
              ></div>
@@ -41,7 +47,13 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
                      onClick={() => {
 
                          setOpen(false);
-                         setType("");
+
+                         setTimeout(() => {
+
+                             setType("");
+                             setPage(0);
+
+                         }, 200);
 
                      }}
                  >
@@ -189,7 +201,12 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
                              onClick={() => {
 
                                  setPage(0);
-                                 setType("");
+
+                                 setTimeout(() => {
+
+                                     setType("");
+
+                                 }, 200);
 
                              }}
                          >
