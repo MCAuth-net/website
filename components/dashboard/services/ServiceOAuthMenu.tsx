@@ -35,8 +35,8 @@ export default function ServiceOAuthMenu(
         setToken: Dispatch<SetStateAction<string>>,
         urls: string[],
         setUrls: Dispatch<SetStateAction<string[]>>,
-        privacyPolicy: string,
-        setPrivacyPolicy: Dispatch<SetStateAction<string>>,
+        privacyPolicy: string | null,
+        setPrivacyPolicy: Dispatch<SetStateAction<string | null>>,
         MFACheck: () => Promise<boolean>
     }) {
 
@@ -44,7 +44,7 @@ export default function ServiceOAuthMenu(
     const router = useRouter();
     const dropdownRef = useRef<HTMLDivElement>(null);
 
-    const isValid = URL_REGEX.test(privacyPolicy);
+    const isValid = URL_REGEX.test(privacyPolicy || "");
     const [showError, setShowError] = useState(false);
 
     const [copied, setCopied] = useState(false);

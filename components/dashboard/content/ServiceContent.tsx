@@ -31,14 +31,14 @@ export default function ServiceContent({ id }: { id: number }) {
 
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
-    const [privacyPolicy, setPrivacyPolicy] = useState("");
+    const [privacyPolicy, setPrivacyPolicy] = useState<string | null>(null);
 
     const [token, setToken] = useState("");
 
     const [defaultName, setDefaultName] = useState("");
     const [defaultDescription, setDefaultDescription] = useState("");
     const [defaultUrls, setDefaultUrls] = useState([""]);
-    const [defaultPrivacyPolicy, setDefaultPrivacyPolicy] = useState("");
+    const [defaultPrivacyPolicy, setDefaultPrivacyPolicy] = useState<string | null>();
 
     const [sudoMenu, setSudoMenu] = useState(false);
 
@@ -99,6 +99,9 @@ export default function ServiceContent({ id }: { id: number }) {
         setDescription(service ? service.description : "");
         setDefaultDescription(service ? service.description : "");
 
+        setPrivacyPolicy(service.privacy_policy);
+        setDefaultPrivacyPolicy(service.privacy_policy);
+
         setUrls(service ? service.redirect_uris : [""]);
         setDefaultUrls(service ? service.redirect_uris : [""]);
 
@@ -148,7 +151,7 @@ export default function ServiceContent({ id }: { id: number }) {
             description !== defaultDescription ||
             urls !== defaultUrls ||
             pfpFile !== null ||
-            defaultPrivacyPolicy !== privacyPolicy && URL_REGEX.test(privacyPolicy)
+            defaultPrivacyPolicy !== privacyPolicy && URL_REGEX.test(privacyPolicy || "")
         );
 
     }, [name, description, defaultName, defaultDescription, urls, defaultUrls, pfpPreview, defaultPfp, pfpFile, defaultPrivacyPolicy, privacyPolicy]);
