@@ -38,11 +38,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         <DashboardProvider value={{ user, setUser, siteColor, setSiteColor, setTopBar }}>
 
-            <div className="flex flex-row">
+            <div className="flex flex-row md:h-screen">
 
                 {user && <Sidebar user={user} open={open} setOpen={setOpen} />}
 
-                <div className="flex flex-col w-full h-screen">
+                <div className="flex flex-col w-full md:h-screen">
 
                     <Suspense fallback={<Topbar text={topBar} open={open} setOpen={setOpen} />}>
 
