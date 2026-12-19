@@ -174,6 +174,7 @@ export default function ServiceContent({ id }: { id: number }) {
         setName(defaultName || "");
         setDescription(defaultDescription || "");
         setUrls(defaultUrls || [""]);
+        setPrivacyPolicy(defaultPrivacyPolicy || "");
         setPfpFile(null);
         setPfpPreview(null);
 
@@ -202,7 +203,7 @@ export default function ServiceContent({ id }: { id: number }) {
 
         }
 
-        const updateRequest = await updateClient({ id: service?.id, name, description, redirect_uris: urls });
+        const updateRequest = await updateClient({ id: service?.id, name, description, privacy_policy: privacyPolicy, redirect_uris: urls });
 
         if (!updateRequest.success) {
 
@@ -213,6 +214,7 @@ export default function ServiceContent({ id }: { id: number }) {
             toast.success("Updated successfully!");
 
             setDefaultName(name);
+            setDefaultName(privacyPolicy);
             setDefaultDescription(description);
 
         }
