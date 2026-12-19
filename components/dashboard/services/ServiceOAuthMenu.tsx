@@ -316,6 +316,23 @@ export default function ServiceOAuthMenu(
                                         className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showRError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0`}
                                         type={"text"}
                                         defaultValue={url}
+                                        onBlur={(e) => {
+
+                                            const value = e.currentTarget.value.trim();
+
+                                            if (!value) return;
+
+                                            setUrls(prev => [...prev, value]);
+                                            setExtraRows(0);
+
+                                            e.currentTarget.value = "";
+
+                                        }}
+                                        onChange={(e) => {
+
+                                            setShowRError(e.target.value.length > 0 && !URL_REGEX.test(e.target.value));
+
+                                        }}
                                     />
 
                                     <GoogleIcon
