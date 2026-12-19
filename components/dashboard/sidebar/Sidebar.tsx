@@ -63,7 +63,7 @@ export default function Sidebar({ user, open, setOpen }: { user: Account, open: 
                         }}
                     >
 
-                        <GoogleIcon icon={open ? "left_panel_open" : "left_panel_close"} className={"text-[#afafaf] select-none"} />
+                        <GoogleIcon icon={open ? "left_panel_close" : "left_panel_open"} className={"text-[#afafaf] select-none"} />
 
                     </div>
 
