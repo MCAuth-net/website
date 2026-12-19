@@ -318,7 +318,7 @@ export default function ServiceOAuthMenu(
                                             defaultValue={url}
                                             onBlur={(e) => {
 
-                                                const value = e.currentTarget.value.trim();
+                                                const value = e.currentTarget.value;
 
                                                 if (!value) return;
 

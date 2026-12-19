@@ -145,11 +145,15 @@ export default function ServiceContent({ id }: { id: number }) {
 
     useEffect(() => {
 
+        const urlsChanged =
+            urls.length !== defaultUrls.length ||
+            urls.some((u, i) => u !== defaultUrls[i]);
+
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setSaving(
             name !== defaultName ||
             description !== defaultDescription ||
-            urls !== defaultUrls ||
+            urlsChanged ||
             pfpFile !== null ||
             defaultPrivacyPolicy !== privacyPolicy && URL_REGEX.test(privacyPolicy || "")
         );
