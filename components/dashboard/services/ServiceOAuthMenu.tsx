@@ -268,7 +268,7 @@ export default function ServiceOAuthMenu(
                                 <div className={"flex flex-col"}>
 
                                     <input
-                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showPPError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0 duration-200 transition-[border]`}
+                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showPPError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0 duration-200 transition-[border-width]`}
                                         type={"text"}
                                         placeholder={"https://example.com/privacy-policy"}
                                         defaultValue={privacyPolicy || ""}
@@ -313,7 +313,7 @@ export default function ServiceOAuthMenu(
                                     <div className={"flex flex-row gap-2 items-center"} key={index}>
 
                                         <input
-                                            className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showError[index] ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0 duration-200 transition-[border]`}
+                                            className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showError[index] ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0 duration-200 transition-[border-width]`}
                                             type={"text"}
                                             defaultValue={url}
                                             onBlur={(e) => {
@@ -356,7 +356,7 @@ export default function ServiceOAuthMenu(
                                 <div className={"flex flex-row gap-2 items-center"}>
 
                                     <input
-                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showRError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0 duration-200 transition-[border]`}
+                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showRError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0 duration-200 transition-[border-width]`}
                                         type={"text"}
                                         defaultValue={""}
                                         placeholder={"https://example.com/callback"}
