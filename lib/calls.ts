@@ -669,7 +669,7 @@ export async function listClients(): Promise<Service[] | ServerResponse> {
             description: "This is a sample description ara ara",
             owner: 1,
             redirect_uris: ["https://mcauth.net/callback"],
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: "https://mcauth.net/privacy-policy"
         },
@@ -679,7 +679,7 @@ export async function listClients(): Promise<Service[] | ServerResponse> {
             description: "Single sign-on for the forums and the web store",
             owner: 1,
             redirect_uris: ["https://forums.coolmc.net/auth/callback", "https://store.coolmc.net/callback"],
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: "https://mcauth.net/privacy-policy"
         },
@@ -689,7 +689,7 @@ export async function listClients(): Promise<Service[] | ServerResponse> {
             description: "Manage your realm from the browser",
             owner: 1,
             redirect_uris: ["http://localhost:3000/callback"],
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: null
         },
@@ -699,7 +699,7 @@ export async function listClients(): Promise<Service[] | ServerResponse> {
             description: "Verified Minecraft usernames for submitted runs",
             owner: 1,
             redirect_uris: ["https://speedrun.example.com/oauth/mcauth"],
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: null
         },
@@ -709,7 +709,7 @@ export async function listClients(): Promise<Service[] | ServerResponse> {
             description: "",
             owner: 1,
             redirect_uris: [],
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: null
         }
@@ -744,7 +744,7 @@ export type AuthorizedClient = {
     name: string;
     description: string;
     authorized_at: number;
-    created: number;
+    created: string;
     used_by: number;
     privacy_policy: string | null;
     scopes: string[];
@@ -758,7 +758,7 @@ export async function listAuthorizedClients(): Promise<AuthorizedClient[] | Serv
             name: "Sample Service",
             description: "This is a sample description ara ara",
             authorized_at: Date.now() - 1000 * 60 * 2,
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: "https://mcauth.net/privacy-policy",
             scopes: ["email"]
@@ -768,7 +768,7 @@ export async function listAuthorizedClients(): Promise<AuthorizedClient[] | Serv
             name: "Cool Minecraft Network",
             description: "Single sign-on for the forums and the web store",
             authorized_at: Date.now() - 1000 * 60 * 2,
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: "https://mcauth.net/privacy-policy",
             scopes: ["email", "ipinfo"]
@@ -778,7 +778,7 @@ export async function listAuthorizedClients(): Promise<AuthorizedClient[] | Serv
             name: "Realm Dashboard",
             description: "Manage your realm from the browser",
             authorized_at: Date.now() - 1000 * 60 * 2,
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: null,
             scopes: ["email", "ipinfo", "alts"]
@@ -788,7 +788,7 @@ export async function listAuthorizedClients(): Promise<AuthorizedClient[] | Serv
             name: "Speedrun Leaderboard",
             description: "Verified Minecraft usernames for submitted runs",
             authorized_at: Date.now() - 1000 * 60 * 2,
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: null,
             scopes: ["email"]
@@ -798,7 +798,7 @@ export async function listAuthorizedClients(): Promise<AuthorizedClient[] | Serv
             name: "Unfinished Bot",
             description: "",
             authorized_at: Date.now() - 1000 * 60 * 2,
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: null,
             scopes: ["email"]
@@ -812,6 +812,34 @@ export async function listAuthorizedClients(): Promise<AuthorizedClient[] | Serv
             accept: "application/json",
         },
         cache: "no-store",
+    });
+
+    try {
+
+        return await res.json();
+
+    } catch {
+
+        return {
+            success: false,
+            error: res.statusText,
+            sudo: false,
+        };
+
+    }
+
+}
+
+export async function reportClient(id: number, reason: number): Promise<ServerResponse> {
+
+    const res = await fetch("https://api.mcauth.net/v1/clients/report", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json",
+            accept: "application/json",
+        },
+        body: JSON.stringify({ id, reason }),
     });
 
     try {
@@ -1187,7 +1215,7 @@ export async function getService(id: number): Promise<ServiceDetails | null> {
             description: "This is a sample description ara ara",
             owner: 1,
             redirect_uris: ["https://mcauth.net/callback"],
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: "https://mcauth.net/privacy-policy",
             authorized_at: Date.now() - 1000 * 60 * 2,
@@ -1202,7 +1230,7 @@ export async function getService(id: number): Promise<ServiceDetails | null> {
                 "https://forums.coolmc.net/auth/callback",
                 "https://store.coolmc.net/callback",
             ],
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: "https://mcauth.net/privacy-policy",
             authorized_at: Date.now() - 1000 * 60 * 2,
@@ -1214,7 +1242,7 @@ export async function getService(id: number): Promise<ServiceDetails | null> {
             description: "Manage your realm from the browser",
             owner: 1,
             redirect_uris: ["http://localhost:3000/callback"],
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: null,
             authorized_at: Date.now() - 1000 * 60 * 2,
@@ -1226,7 +1254,7 @@ export async function getService(id: number): Promise<ServiceDetails | null> {
             description: "Verified Minecraft usernames for submitted runs",
             owner: 1,
             redirect_uris: ["https://speedrun.example.com/oauth/mcauth"],
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: null,
             authorized_at: Date.now() - 1000 * 60 * 2,
@@ -1238,7 +1266,7 @@ export async function getService(id: number): Promise<ServiceDetails | null> {
             description: "",
             owner: 1,
             redirect_uris: [],
-            created: Date.now() - 1000 * 60 * 2,
+            created: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
             used_by: 4000,
             privacy_policy: null,
             authorized_at: Date.now() - 1000 * 60 * 2,

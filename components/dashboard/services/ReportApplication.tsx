@@ -1,15 +1,16 @@
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import { Dispatch, SetStateAction, useState } from "react";
-import { AuthorizedClient } from "@/lib/calls";
+import {AuthorizedClient, reportClient} from "@/lib/calls";
 import { getInitials } from "@/lib/settings";
 import { useDashboard } from "@/components/context/DashboardContext";
+import toast from "react-hot-toast";
 
 export default function ReportApplication({ open, setOpen, service }: { open: boolean, setOpen: Dispatch<SetStateAction<boolean>>, service: AuthorizedClient }) {
 
     const { user, setUser, siteColor, setSiteColor, setTopBar } = useDashboard();
 
     const [page, setPage] = useState(0);
-    const [type, setType] = useState("");
+    const [type, setType] = useState<number>(-1);
 
     const formatted = new Date(service.authorized_at * 1000).toLocaleDateString("en-US", {
         month: "2-digit",
@@ -17,6 +18,32 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
         year: "numeric",
         timeZone: "UTC",
     });
+
+    const handleReport = async () => {
+
+        if (type === 0) {
+
+            toast.success("Reported successfully!");
+            setPage(2);
+
+            return;
+
+        }
+
+        const reportRequest = await reportClient(service.id, type);
+
+        if (!reportRequest.success) {
+
+            toast.error(reportRequest.error || "Couldn't report service!");
+
+        } else {
+
+            toast.success("Reported successfully!");
+            setPage(2);
+
+        }
+
+    }
 
     return (
 
@@ -30,7 +57,7 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
 
                      setTimeout(() => {
 
-                         setType("");
+                         setType(-1);
                          setPage(0);
 
                      }, 200);
@@ -39,7 +66,7 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
              ></div>
 
              <div className={
-                      `fixed -bottom-300 right-[50%] translate-x-[50%] w-screen h-[85vh] md:bottom-[50%] md:right-[50%] md:translate-[50%] md:w-110 ${page == 0 ? "md:h-130" : page == 1 ? "md:h-100" : ""} rounded-t-2xl md:rounded-xl shadow-xl shadow-[#00000033] bg-[#1e1e1e] z-101 ${open ? "opacity-100 bottom-0" : "opacity-0 -bottom-300 md:bottom-0 pointer-events-none"} transition-[opacity,bottom] md:transition-[opacity,height] duration-200 border border-[#ffffff22]`
+                      `fixed -bottom-300 right-[50%] translate-x-[50%] w-screen h-[85vh] md:bottom-[50%] md:right-[50%] md:translate-[50%] md:w-110 ${page == 0 ? "md:h-130" : page == 1 ? "md:h-100" : page == 2 ? "md:h-80" : ""} rounded-t-2xl md:rounded-xl shadow-xl shadow-[#00000033] bg-[#1e1e1e] z-101 ${open ? "opacity-100 bottom-0" : "opacity-0 -bottom-300 md:bottom-0 pointer-events-none"} transition-[opacity,bottom] md:transition-[opacity,height] duration-200 border border-[#ffffff22]`
                   }>
 
                  <div
@@ -50,7 +77,7 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
 
                          setTimeout(() => {
 
-                             setType("");
+                             setType(-1);
                              setPage(0);
 
                          }, 200);
@@ -78,7 +105,7 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
                              onClick={() => {
 
                                  setPage(1);
-                                 setType("I don't like it");
+                                 setType(0);
 
                              }}
                          >
@@ -94,7 +121,7 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
                              onClick={() => {
 
                                  setPage(1);
-                                 setType("Spam");
+                                 setType(1);
 
                              }}
                          >
@@ -110,7 +137,7 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
                              onClick={() => {
 
                                  setPage(1);
-                                 setType("Harmful picture or description");
+                                 setType(2);
 
                              }}
                          >
@@ -126,7 +153,7 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
                              onClick={() => {
 
                                  setPage(1);
-                                 setType("Exposing private identifying information");
+                                 setType(3);
 
                              }}
                          >
@@ -186,7 +213,7 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
 
                                  <div className={`w-2 h-2 bg-[#${siteColor}] rounded-full`} />
 
-                                 <p>{ type }</p>
+                                 <p>{ type === 0 ? "I don't like it" : type === 1 ? "Spam" : type === 2 ? "Harmful picture or description" : type === 3 ? "Exposing private identifying information" : "?" }</p>
 
                              </div>
 
@@ -204,7 +231,7 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
 
                                  setTimeout(() => {
 
-                                     setType("");
+                                     setType(-1);
 
                                  }, 200);
 
@@ -219,12 +246,53 @@ export default function ReportApplication({ open, setOpen, service }: { open: bo
                              className={`flex flex-col items-center justify-center bg-[#c83030dd] hover:bg-[#c83030] cursor-pointer border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full duration-200`}
                              onClick={async () => {
 
-
+                                 await handleReport();
 
                              }}
                          >
 
                              <p className={"text-lg font-semibold select-none"}>Submit Report</p>
+
+                         </div>
+
+                     </div>
+
+                 </div>
+
+                 <div className={`absolute ${ page == 2 ? "opacity-100" : "opacity-0 pointer-events-none"} flex flex-col gap-1 items-center md:items-start md:justify-between md:p-8 md:pl-7 md:pr-7 md:mt-2 p-7 w-full h-full transition-[top,opacity] duration-300 overflow-hidden`}>
+
+                     <div className={"flex flex-col gap-2"}>
+
+                         <h1 className={"text-4xl md:text-[27px] font-semibold"}>Thank you for your report!</h1>
+                         <p className={"text-[17px] font-semibold"}>Thanks for helping with improving our platform!</p>
+
+                     </div>
+
+                     <div className={"relative flex flex-col gap-2 items-start justify-center w-full h-full select-none"}>
+
+                         <GoogleIcon icon={"check_circle"} className={"absolute left-[50%] translate-x-[-50%] text-white/70 scale-450"} />
+
+                     </div>
+
+                     <div className={"flex flex-row gap-2 justify-between w-full mt-10 md:mt-0"}>
+
+                         <div
+                             className={`flex flex-col items-center justify-center bg-[#${siteColor}] hover:bg-[#${siteColor}] border border-[#ffffff22] p-1 pr-2 pl-2 rounded-md text-sm w-full cursor-pointer duration-200`}
+                             onClick={() => {
+
+                                setOpen(false);
+
+                                 setTimeout(() => {
+
+                                     setType(-1);
+                                     setPage(0);
+
+                                 }, 200);
+
+                             }}
+                         >
+
+                             <p className={"text-lg select-none font-semibold"}>Close</p>
 
                          </div>
 

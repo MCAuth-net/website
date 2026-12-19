@@ -38,7 +38,7 @@ export type Service = {
     description: string;
     redirect_uris: string[];
     owner: number;
-    created: number;
+    created: string;
     used_by: number;
     privacy_policy: string | null;
 }
