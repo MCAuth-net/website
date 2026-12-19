@@ -51,6 +51,7 @@ export default function AppsContent() {
 
                         <ConnectedApplication
                             service={service}
+                            setServices={setServices}
                             key={service.id}
                         />
 

@@ -2,13 +2,13 @@
 
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import ReportApplication from "@/components/dashboard/services/ReportApplication";
-import { getInitials, getScopeDescription } from "@/lib/settings";
-import { useEffect, useRef, useState } from "react";
-import {AuthorizedClient, deauthorizeClient} from "@/lib/calls";
-import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import { getInitials, getScopeDescription } from "@/lib/settings";
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react";
+import { AuthorizedClient, deauthorizeClient } from "@/lib/calls";
+import { useRouter } from "next/navigation";
 
-export default function ConnectedApplication({ service }: { service: AuthorizedClient }) {
+export default function ConnectedApplication({ service, setServices }: { service: AuthorizedClient, setServices: Dispatch<SetStateAction<AuthorizedClient[]>> }) {
 
     const router = useRouter();
     const dropdownRef = useRef<HTMLDivElement>(null);
@@ -54,6 +54,7 @@ export default function ConnectedApplication({ service }: { service: AuthorizedC
 
         } else {
 
+            setServices(prev => prev.filter((s) => s.id === service.id));
             toast.success("Deauthorized successfully!");
 
         }
