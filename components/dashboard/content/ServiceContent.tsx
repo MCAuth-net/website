@@ -214,7 +214,7 @@ export default function ServiceContent({ id }: { id: number }) {
             toast.success("Updated successfully!");
 
             setDefaultName(name);
-            setDefaultName(privacyPolicy);
+            setDefaultPrivacyPolicy(privacyPolicy);
             setDefaultDescription(description);
 
         }
