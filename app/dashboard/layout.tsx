@@ -50,7 +50,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
                     </Suspense>
 
-                    <div className={"h-screen overflow-y-scroll"}>
+                    <div className={"overflow-y-scroll"}>
 
                         {children}
 
