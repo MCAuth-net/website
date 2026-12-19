@@ -94,14 +94,14 @@ export default function DashboardContent() {
 
                         <a
                             href={"/dashboard/services"}
-                            className={`bg-[#${siteColor}dd] hover:bg-[#${siteColor}] pr-3 pl-3 pt-1 pb-1 !text-white rounded-md duration-200 w-fit`}
+                            className={`bg-[#${siteColor}dd] hover:bg-[#${siteColor}] border border-[#ffffff22] pr-3 pl-3 pt-1 pb-1 !text-white rounded-md duration-200 w-fit select-none`}
                         >
                             Manage services
                         </a>
 
                         <a
                             href={"/docs"}
-                            className={"button-secondary w-fit"}
+                            className={"button-secondary w-fit select-none"}
                         >
                             Read the docs
                         </a>
