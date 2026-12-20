@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { getIfUser } from "@/lib/calls";
 import {Suspense} from "react";
+import localFont from "next/dist/compiled/@next/font/dist/local";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -32,6 +33,22 @@ const schibstedGrotesk = Schibsted_Grotesk({
     subsets: ["latin"],
 });
 
+const minecraftTen = localFont({
+    src: "./fonts/Minecraft-Tenv2.woff2",
+    variable: "--font-minecraft-ten",
+    weight: "400",
+    style: "normal",
+    display: "swap",
+});
+
+const materialSymbols = localFont({
+    src: "./fonts/material-symbols-outlined.woff2",
+    variable: "--font-material-symbols",
+    weight: "100 700",
+    style: "normal",
+    display: "block",
+});
+
 export const metadata: Metadata = {
     metadataBase: new URL(
         "https://mcauth.net"
@@ -49,11 +66,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html
             lang="en"
-            className={`${googleSans.variable} ${instrumentSans.variable} ${schibstedGrotesk.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
+            className={`${googleSans.variable} ${instrumentSans.variable} ${schibstedGrotesk.variable} ${geistSans.variable} ${geistMono.variable} ${minecraftTen.variable} ${materialSymbols.variable} h-full antialiased dark`}
         >
-        <body className="min-h-full flex flex-col">
-        <Providers>{children}</Providers>
-        </body>
+            <body className="min-h-full flex flex-col">
+                <Providers>{children}</Providers>
+            </body>
         </html>
     );
 }
