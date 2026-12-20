@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type {Metadata, Viewport} from "next";
 import { Geist, Geist_Mono, Google_Sans, Instrument_Sans, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
@@ -33,9 +33,17 @@ const schibstedGrotesk = Schibsted_Grotesk({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL(
+        "https://mcauth.net"
+    ),
     title: "MCAuth",
-    description: "what here",
+    description: "MCAuth is a platform made for website owners, and discord server owners to validate their users' Minecraft accounts.",
+
 };
+
+export const viewport: Viewport = {
+    themeColor: "#3c8527",
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
