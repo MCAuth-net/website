@@ -48,10 +48,6 @@ export default function ServiceOAuthMenu(
     const [showRError, setShowRError] = useState(false);
     const [showError, setShowError] = useState<Record<number, boolean>>({});
 
-    const [copied, setCopied] = useState(false);
-    const [addingUrl, setAddingUrl] = useState(false);
-    const [addedUrl, setAddedUrl] = useState("");
-
     const [selectRedirectOpen, setSelectRedirectOpen] = useState(false);
     const [selectedUri, setSelectedUri] = useState<string | null>(null);
     const [selectedScopes, setSelectedScopes] = useState<Record<string, boolean>>({});
@@ -182,7 +178,7 @@ export default function ServiceOAuthMenu(
 
                         </div>
 
-                        <div className={"grid grid-cols-1 md:grid-cols-3 gap-5 w-full"}>
+                        <div className={"grid grid-cols-1 md:grid-cols-2 gap-5 w-full"}>
 
                             <div className={"flex flex-col gap-1 w-full"}>
 
