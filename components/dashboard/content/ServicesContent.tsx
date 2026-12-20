@@ -44,7 +44,7 @@ export default function ServicesContent() {
 
         <>
 
-            { process.env.NEXT_PUBLIC_PRODUCTION === "true" && <div className={"fixed top-13 flex flex-col items-center justify-center backdrop-blur-[2px] w-full h-full z-10"}>
+            { /* process.env.NEXT_PUBLIC_PRODUCTION === "true" && <div className={"fixed top-13 flex flex-col items-center justify-center backdrop-blur-[2px] w-full h-full z-10"}>
 
                 <div className={"flex flex-col items-center"}>
 
@@ -54,7 +54,7 @@ export default function ServicesContent() {
 
                 </div>
 
-            </div> }
+            </div> */ }
 
             <div className={"relative lg:p-8 p-4 pr-5 pl-5 mt-6"}>
 
