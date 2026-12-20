@@ -174,84 +174,82 @@ export default function ServiceOAuthMenu(
 
                 <div className={"flex flex-col gap-2"}>
 
-                    <div className={"flex flex-col"}>
+                    <div className={"flex flex-col gap-2 p-3 mt-3 bg-[#2e2e2e] border border-[#ffffff22] rounded-md shadow-md"}>
 
-                        <p>Secret token</p>
+                        <div className={"flex flex-col"}>
 
-                        <p className={"text-sm text-white/75"}>This token is used to verify you own the Service, keep it a secret!</p>
+                            <p className={"text-lg"}>Service Information</p>
 
-                    </div>
+                        </div>
 
-                    { token !== "" && <div className={"flex flex-col"}>
+                        <div className={"grid grid-cols-1 md:grid-cols-3 gap-5 w-full"}>
 
-                        <p>Token</p>
+                            <div className={"flex flex-col gap-1 w-full"}>
 
-                        <p className={"text-sm text-white/75"}>This is a super secret token, do not share it with anyone!</p>
+                                <p className={"text-md font-semibold"}>Client ID</p>
 
-                    </div> }
+                                <div className={"relative flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] border border-[#ffffff22] focus:border-[#ffffff33] rounded-md outline-0 duration-200 transition-[border-width] cursor-not-allowed"}>
 
-                    <div className={"flex flex-row items-center gap-2"}>
+                                    <p className={"text-white/70"}>{ service.id }</p>
 
-                        { token !== "" && <>
+                                    <div
+                                        className={`absolute right-1.5 flex flex-col items-center justify-center w-7 h-7 bg-[#${siteColor}dd] hover:bg-[#${siteColor}] border border-[#ffffff22] rounded-md shadow-md z-1 duration-200 cursor-pointer select-none`}
+                                        onClick={async () => {
 
-                            <p className={"font-mono font-semibold"}>{ token }</p>
+                                            await handleCopy(`${service.id}`);
 
-                            <div
-                                className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}
-                                onClick={async () => {
+                                        }}
+                                    >
 
-                                    if (copied) return;
+                                        <GoogleIcon icon={"content_copy"} className={"scale-90"} />
 
-                                    await navigator.clipboard.writeText(token);
-                                    setCopied(true);
-                                    toast.success("Token copied successfully!");
+                                    </div>
 
-                                    setTimeout(() => {
-
-                                        setCopied(false);
-
-                                    }, 3000);
-
-                                }}
-                            >
-
-                                <p className={"select-none"}>{ !copied ? "Copy" : "Copied" }</p>
+                                </div>
 
                             </div>
 
-                            <div
-                                className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}
-                                onClick={() => {
+                            <div className={"flex flex-col gap-1 w-full"}>
 
-                                    setToken("");
+                                <p className={"text-md font-semibold"}>Secret Token</p>
 
-                                }}
-                            >
+                                <div className={"relative flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] border border-[#ffffff22] focus:border-[#ffffff33] rounded-md outline-0 duration-200 transition-[border-width] cursor-not-allowed"}>
 
-                                <p className={"select-none"}>Hide</p>
+                                    <p className={"text-white/70"}>{ token !== "" ? token : "Hidden for security" }</p>
+
+                                    <div
+                                        className={`absolute right-1.5 flex flex-col items-center justify-center w-7 h-7  border border-[#ffffff22] rounded-md shadow-md z-1 duration-200 ${token !== "" ? `cursor-pointer bg-[#${siteColor}dd] hover:bg-[#${siteColor}]` : "cursor-not-allowed bg-[#ffffff22]"} select-none`}
+                                        onClick={async () => {
+
+                                            if (token !== "") await handleCopy(token);
+
+                                        }}
+                                    >
+
+                                        <GoogleIcon icon={"content_copy"} className={`scale-90 ${token !== "" ? "" : "text-white/70"}`} />
+
+                                    </div>
+
+                                    { token === "" && <div
+                                        className={`absolute right-10 flex flex-col items-center justify-center w-7 h-7  border border-[#ffffff22] rounded-md shadow-md z-1 duration-200 cursor-pointer bg-[#${siteColor}dd] hover:bg-[#${siteColor}] select-none`}
+                                        onClick={async () => {
+
+                                            await handleResetSecret();
+
+                                        }}
+                                    >
+
+                                        <GoogleIcon icon={"refresh"} className={`scale-90`} />
+
+                                    </div> }
+
+                                </div>
 
                             </div>
 
-                        </> }
-
-                        { token === "" && <div
-                            className={`flex flex-col items-center justify-center p-2 pt-1 pb-1 w-fit bg-[#${getAccentColor(user)}dd] hover:bg-[#${getAccentColor(user)}] border border-[#ffffff22] rounded-md duration-200 cursor-pointer`}
-                            onClick={async () => {
-
-                                await handleResetSecret();
-
-                            }}
-                        >
-
-                            <p className={"select-none"}>Reset token</p>
-
-                        </div> }
+                        </div>
 
                     </div>
-
-                </div>
-
-                <div className={"flex flex-col gap-2"}>
 
                     <div className={"flex flex-col gap-2 p-3 mt-3 bg-[#2e2e2e] border border-[#ffffff22] rounded-md shadow-md"}>
 
@@ -265,30 +263,30 @@ export default function ServiceOAuthMenu(
 
                         <div className={"flex flex-col gap-1 mt-3"}>
 
-                                <div className={"flex flex-col"}>
+                            <div className={"flex flex-col"}>
 
-                                    <input
-                                        className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showPPError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0 duration-200 transition-[border-width]`}
-                                        type={"text"}
-                                        placeholder={"https://example.com/privacy-policy"}
-                                        defaultValue={privacyPolicy || ""}
-                                        onBlur={(e) => {
+                                <input
+                                    className={`flex flex-row items-center w-full h-10 pr-3 pl-3 bg-[#262626] ${showPPError ? "border-2 border-[#c83030] " : "border border-[#ffffff22] focus:border-[#ffffff33]"} rounded-md select-none outline-0 duration-200 transition-[border-width]`}
+                                    type={"text"}
+                                    placeholder={"https://example.com/privacy-policy"}
+                                    defaultValue={privacyPolicy || ""}
+                                    onBlur={(e) => {
 
-                                            const value = e.target.value;
+                                        const value = e.target.value;
 
-                                            setPrivacyPolicy(value);
+                                        setPrivacyPolicy(value);
 
-                                        }}
-                                        onChange={(e) => {
+                                    }}
+                                    onChange={(e) => {
 
-                                             setShowPPError(e.target.value.length > 0 && !URL_REGEX.test(e.target.value));
+                                        setShowPPError(e.target.value.length > 0 && !URL_REGEX.test(e.target.value));
 
-                                        }}
-                                    />
+                                    }}
+                                />
 
-                                    { showPPError && <p className={"text-sm font-semibold text-red-500"}>Not a valid URL</p> }
+                                { showPPError && <p className={"text-sm font-semibold text-red-500"}>Not a valid URL</p> }
 
-                                </div>
+                            </div>
 
                         </div>
 
