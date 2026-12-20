@@ -54,7 +54,7 @@ export default function SettingsContent() {
 
             </div> */ }
 
-            <div className={"relative flex md:flex-row flex-col gap-1 m-8 mt-5"}>
+            <div className={"relative flex md:flex-row flex-col gap-1 m-8 mt-5 h-screen"}>
 
                 <div className={"flex flex-col gap-3 p-2 pt-1 pb-1 rounded-md"}>
 
