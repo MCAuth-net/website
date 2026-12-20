@@ -4,7 +4,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { getIfUser } from "@/lib/calls";
 import {Suspense} from "react";
-import localFont from "next/dist/compiled/@next/font/dist/local";
+import localFont from "next/font/local";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -34,7 +34,7 @@ const schibstedGrotesk = Schibsted_Grotesk({
 });
 
 const minecraftTen = localFont({
-    src: "./fonts/Minecraft-Tenv2.woff2",
+    src: "../public/assets/fonts/Minecraft-Tenv2.woff2",
     variable: "--font-minecraft-ten",
     weight: "400",
     style: "normal",
@@ -42,7 +42,7 @@ const minecraftTen = localFont({
 });
 
 const materialSymbols = localFont({
-    src: "./fonts/material-symbols-outlined.woff2",
+    src: "../public/assets/fonts/material-symbols-outlined.woff2",
     variable: "--font-material-symbols",
     weight: "100 700",
     style: "normal",
