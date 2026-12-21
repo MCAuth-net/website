@@ -109,9 +109,9 @@ export default function Home() {
 
               </div>
 
-              <Footer />
-
           </div>
+
+          <Footer />
 
           <Loading seconds={2} />
 

@@ -50,9 +50,9 @@ export default function DocsClient({ path }: { path: string }) {
 
                 </div>
 
-                <Footer />
-
             </div>
+
+            <Footer />
 
             <Loading seconds={0.4} />
 

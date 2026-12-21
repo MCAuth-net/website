@@ -78,9 +78,9 @@ export default function Docs() {
 
                 </div>
 
-                <Footer />
-
             </div>
+
+            <Footer />
 
             <Loading seconds={0.4} />
 
